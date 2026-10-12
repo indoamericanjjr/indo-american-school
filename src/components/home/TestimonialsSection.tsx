@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Quote, Star } from "lucide-react";
+import { Quote, Star, Sparkles } from "lucide-react";
 
 const testimonials = [
   {
@@ -39,63 +39,63 @@ const TestimonialsSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="section-padding bg-gradient-to-br from-primary via-school-blue-dark to-school-navy relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 opacity-20 pattern-dots" />
-      <motion.div 
-        className="absolute top-20 left-20 w-96 h-96 bg-secondary/20 rounded-full blur-3xl hidden md:block"
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ duration: 10, repeat: Infinity }}
-      />
-      <motion.div 
-        className="absolute bottom-20 right-20 w-48 h-48 sm:w-72 sm:h-72 bg-primary-foreground/10 rounded-full blur-3xl"
-        animate={{ scale: [1, 1.3, 1] }}
-        transition={{ duration: 8, repeat: Infinity, delay: 2 }}
-      />
+    <section ref={ref} className="py-20 md:py-28 bg-[#0A0A0C] relative overflow-hidden text-white border-y border-white/10">
+      {/* Ambient Lighting & Radial Dots */}
+      <div className="absolute inset-0 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.04] pointer-events-none" />
+      <div className="absolute top-0 right-1/3 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container-custom relative">
+      <div className="container-custom relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 md:mb-16"
+          transition={{ duration: 0.7 }}
+          className="text-center mb-12 md:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 bg-secondary/20 text-secondary rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider mb-4 border border-secondary/30">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-secondary animate-pulse" />
-            Testimonials
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-[0.2em] font-semibold mb-4 shadow-inner mx-auto">
+            <Sparkles size={13} />
+            Voices of Trust
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-display font-bold text-primary-foreground mb-3 md:mb-4 px-2">
-            What Parents & Students <span className="text-secondary block sm:inline mt-1 sm:mt-0">Say</span>
+          <h2 className="font-heading font-extrabold text-white text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight mb-4">
+            Endorsed by Our <span className="ice-gradient-text">Parent Community</span>
           </h2>
-          <p className="text-base sm:text-lg text-primary-foreground/70 max-w-2xl mx-auto px-4">
-            Hear from our community about their experiences at Indo American School
+          <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed px-4">
+            Discover why generations of families across Jhajjar trust Indo American School for character building and academic mastery.
           </p>
         </motion.div>
 
-        {/* Testimonials Container - Horizontal scroll on mobile, Grid on desktop */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory pb-8 pt-4 -mx-4 px-4 sm:mx-0 sm:px-0 md:grid md:grid-cols-2 gap-4 md:gap-6 hide-scrollbar md:overflow-visible md:pb-0 md:pt-0">
+        {/* Testimonials Bento Grid */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory pb-8 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0 md:grid md:grid-cols-2 gap-5 md:gap-6 hide-scrollbar md:overflow-visible md:pb-0 pt-0">
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={testimonial.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
               className="group min-w-[280px] w-[85vw] sm:min-w-[350px] sm:w-[350px] md:w-auto snap-center shrink-0"
             >
-              <div className="glass-dark rounded-2xl md:rounded-3xl p-6 md:p-8 h-full flex flex-col hover:bg-primary-foreground/15 transition-all duration-300 border border-white/5 md:border-transparent">
-                <div className="mb-4 text-center">
-                  <h4 className="font-semibold text-primary-foreground text-base sm:text-lg">{testimonial.name}</h4>
-                  <p className="text-xs sm:text-sm text-primary-foreground/60 mt-0.5">{testimonial.role}</p>
-                  <div className="flex gap-0.5 mt-2 justify-center">
+              <div className="rounded-3xl p-6 sm:p-8 h-full flex flex-col bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-sky-400/40 hover:bg-white/[0.06] hover:-translate-y-1 transition-all duration-300 shadow-xl">
+                <div className="flex items-center justify-between mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-2xl bg-sky-500/10 text-sky-400 font-heading font-black flex items-center justify-center text-sm border border-sky-400/25 shadow-inner">
+                      {testimonial.name[0]}
+                    </div>
+                    <div>
+                      <h4 className="font-heading font-bold text-white text-sm sm:text-base">{testimonial.name}</h4>
+                      <p className="text-[11px] sm:text-xs text-sky-400/90 font-medium">{testimonial.role}</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} size={14} className="fill-secondary text-secondary" />
+                      <Star key={i} size={14} className="fill-sky-400 text-sky-400" />
                     ))}
                   </div>
                 </div>
-                <div className="relative flex-1 flex items-center">
-                  <Quote className="absolute -top-3 -left-2 text-secondary/20" size={32} />
-                  <p className="text-primary-foreground/85 pl-6 sm:pl-8 leading-relaxed italic text-sm sm:text-base">
+
+                <div className="relative flex-1 flex items-start">
+                  <Quote className="absolute -top-2 -left-1 text-sky-400/20 shrink-0" size={26} />
+                  <p className="text-slate-300 pl-7 leading-relaxed text-xs sm:text-sm font-normal italic">
                     "{testimonial.content}"
                   </p>
                 </div>
@@ -120,4 +120,3 @@ const TestimonialsSection = () => {
 };
 
 export default TestimonialsSection;
-

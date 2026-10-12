@@ -120,49 +120,75 @@ const Gallery = () => {
       </Helmet>
 
       <Layout>
-        <section className="bg-primary py-20 relative">
+        {/* Hero Section */}
+        <section className="relative min-h-[44vh] md:min-h-[50vh] flex items-center justify-center overflow-hidden bg-[#0A0A0C] py-16">
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(56,189,248,0.12)_1px,transparent_1px)] [background-size:28px_28px] opacity-25 pointer-events-none" />
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+
           {/* Breadcrumb */}
-          <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
-            <div className="flex items-center gap-2 text-primary-foreground/80 text-sm">
-              <Link to="/" className="flex items-center gap-1 hover:text-secondary transition-colors">
-                <Home size={14} />
+          <div className="absolute top-6 left-4 md:left-8 z-10">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white/70 text-xs font-medium">
+              <Link to="/" className="flex items-center gap-1 hover:text-sky-400 transition-colors">
+                <Home size={13} />
                 <span>Home</span>
               </Link>
-              <ChevronRightIcon size={14} />
-              <span className="text-primary-foreground font-medium">Gallery</span>
+              <ChevronRightIcon size={13} className="text-white/40" />
+              <span className="text-sky-400 font-semibold">Gallery</span>
             </div>
           </div>
 
-          <div className="container-custom text-center text-primary-foreground">
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">Photo Gallery</h1>
-            <p className="text-xl text-primary-foreground/80">Capturing moments of excellence</p>
+          <div className="container-custom text-center text-white relative z-10 max-w-3xl mx-auto py-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-[0.2em] font-semibold mb-4 shadow-inner">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              Visual Archives • Life at Indo American School
+            </div>
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight mb-4 text-white">
+              Campus Photo <span className="ice-gradient-text">Gallery</span>
+            </h1>
+            <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto font-normal leading-relaxed">
+              Moments of sporting triumph, creative brilliance, annual functions, and everyday joy at IAS.
+            </p>
           </div>
         </section>
 
-        <section className="section-padding">
+        <section className="section-padding py-16 bg-[#070709] border-t border-white/10">
           <div className="container-custom">
             {loading ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full"></div>
+              <div className="flex items-center justify-center py-20">
+                <div className="animate-spin w-10 h-10 border-4 border-sky-400 border-t-transparent rounded-full"></div>
               </div>
             ) : showCategorySelection ? (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center py-12"
+                className="text-center py-8"
               >
-                <h2 className="text-2xl md:text-3xl font-display font-bold mb-8">Choose a Category</h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-3">
+                  Step 1 of 2
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white mb-2">
+                  Select an Event Category
+                </h2>
+                <p className="text-slate-400 text-sm max-w-md mx-auto mb-10">
+                  Filter photographs by specific campus events and activities.
+                </p>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-3xl mx-auto">
                   {categories.map((category, i) => (
                     <motion.button
                       key={category}
-                      initial={{ opacity: 0, scale: 0.8 }}
+                      initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: i * 0.1 }}
+                      transition={{ delay: i * 0.08 }}
                       onClick={() => handleCategorySelect(category!)}
-                      className="bg-card hover:bg-primary hover:text-primary-foreground p-6 rounded-2xl shadow-lg border border-border transition-all duration-300"
+                      className="bg-[#121217] backdrop-blur-xl hover:bg-gradient-to-r hover:from-sky-400 hover:to-sky-300 hover:text-slate-950 p-6 rounded-2xl shadow-sm hover:shadow-xl border border-white/10 hover:border-sky-400/40 transition-all duration-300 text-center group cursor-pointer"
                     >
-                      <h3 className="font-semibold capitalize">{category}</h3>
+                      <h3 className="font-heading font-bold text-base capitalize text-white group-hover:text-slate-950">
+                        {category}
+                      </h3>
+                      <p className="text-[11px] uppercase tracking-wider text-slate-400 group-hover:text-slate-900 font-semibold mt-1">
+                        View albums →
+                      </p>
                     </motion.button>
                   ))}
                 </div>
@@ -171,47 +197,85 @@ const Gallery = () => {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center py-12"
+                className="text-center py-8"
               >
-                <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">Choose a Year</h2>
-                <p className="text-muted-foreground mb-8">Selected Category: <span className="font-semibold capitalize">{selectedCategory}</span></p>
-                <div className="grid grid-cols-3 md:grid-cols-5 gap-4 max-w-3xl mx-auto">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-3">
+                  Step 2 of 2
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white mb-2">
+                  Select Academic Year
+                </h2>
+                <p className="text-slate-400 text-sm mb-8">
+                  Filtering for <span className="font-bold text-sky-400 capitalize">{selectedCategory}</span>
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
                   {years.map((year, i) => (
                     <motion.button
                       key={year}
-                      initial={{ opacity: 0, scale: 0.8 }}
+                      initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: i * 0.05 }}
                       onClick={() => handleYearSelect(year!)}
-                      className="bg-card hover:bg-primary hover:text-primary-foreground p-4 rounded-xl shadow-lg border border-border transition-all duration-300"
+                      className="bg-[#121217] backdrop-blur-xl hover:bg-gradient-to-r hover:from-sky-400 hover:to-sky-300 hover:text-slate-950 p-5 rounded-2xl shadow-sm hover:shadow-xl border border-white/10 hover:border-sky-400/40 transition-all duration-300 group cursor-pointer"
                     >
-                      <h3 className="font-semibold">{year}</h3>
+                      <h3 className="font-heading font-bold text-lg text-white group-hover:text-slate-950">{year}</h3>
                     </motion.button>
                   ))}
                 </div>
-                <button onClick={resetSelection} className="mt-6 text-muted-foreground hover:text-primary transition-colors">← Back to Categories</button>
+                <button 
+                  onClick={resetSelection} 
+                  className="mt-8 text-xs uppercase tracking-wider font-bold text-sky-400 hover:underline cursor-pointer"
+                >
+                  ← Back to Categories
+                </button>
               </motion.div>
             ) : (
               <div>
-                <div className="flex items-center justify-between mb-8">
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-white/10">
                   <div>
-                    <h2 className="text-2xl md:text-3xl font-display font-bold">Gallery</h2>
-                    <p className="text-muted-foreground">Category: <span className="font-semibold capitalize">{selectedCategory}</span> | Year: <span className="font-semibold">{selectedYear}</span></p>
+                    <h2 className="text-2xl font-heading font-bold text-white">
+                      {selectedCategory} Albums
+                    </h2>
+                    <p className="text-xs uppercase tracking-wider text-slate-400 mt-0.5">
+                      Academic Year: <span className="text-sky-400 font-bold">{selectedYear}</span>
+                    </p>
                   </div>
-                  <button onClick={resetSelection} className="text-primary hover:text-primary/80 transition-colors">Change Selection</button>
+                  <button 
+                    onClick={resetSelection} 
+                    className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/5 border border-white/10 text-slate-200 hover:border-sky-400 hover:text-sky-400 transition-colors cursor-pointer"
+                  >
+                    Change Filter ✕
+                  </button>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                   {filteredImages.length === 0 ? (
-                    <div className="col-span-full text-center py-12">
-                      <p className="text-muted-foreground">No images found for the selected category and year</p>
+                    <div className="col-span-full text-center py-16 bg-[#121217] backdrop-blur-xl rounded-2xl border border-white/10">
+                      <p className="text-slate-300 text-sm">No photographs found for this category and year combination.</p>
+                      <button onClick={resetSelection} className="mt-3 text-sky-400 font-bold text-xs uppercase tracking-wider">
+                        Reset Selection
+                      </button>
                     </div>
                   ) : (
                     filteredImages.map((img, i) => (
-                      <Tilt key={img.id} tiltMaxAngleX={8} tiltMaxAngleY={8} scale={1.03} transitionSpeed={1500}>
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.05 }}
-                            className="aspect-square rounded-xl overflow-hidden cursor-pointer group shadow-md hover:shadow-xl hover:shadow-primary/20 transition-shadow duration-300" onClick={() => setLightbox(images.indexOf(img))}>
-                            <img src={`${img.image_url}?width=800&quality=80&format=webp`} alt={img.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                          </motion.div>
+                      <Tilt key={img.id} tiltMaxAngleX={6} tiltMaxAngleY={6} scale={1.03} transitionSpeed={1500}>
+                        <motion.div 
+                          initial={{ opacity: 0, y: 20 }} 
+                          animate={{ opacity: 1, y: 0 }} 
+                          transition={{ delay: i * 0.05 }}
+                          className="aspect-square rounded-2xl overflow-hidden cursor-pointer group shadow-sm hover:shadow-2xl border border-white/10 hover:border-sky-400/40 relative" 
+                          onClick={() => setLightbox(images.indexOf(img))}
+                        >
+                          <img 
+                            src={`${img.image_url}?width=800&quality=85&format=webp`} 
+                            alt={img.title} 
+                            loading="lazy" 
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <p className="text-white text-xs font-semibold truncate">{img.title}</p>
+                          </div>
+                        </motion.div>
                       </Tilt>
                     ))
                   )}
@@ -222,11 +286,31 @@ const Gallery = () => {
         </section>
 
         {lightbox !== null && (
-          <div className="fixed inset-0 bg-foreground/95 z-50 flex items-center justify-center p-4">
-            <button onClick={() => setLightbox(null)} className="absolute top-4 right-4 w-12 h-12 bg-primary-foreground/20 rounded-full flex items-center justify-center text-primary-foreground"><X size={24} /></button>
-            <button onClick={() => setLightbox((lightbox - 1 + images.length) % images.length)} className="absolute left-4 w-12 h-12 bg-primary-foreground/20 rounded-full flex items-center justify-center text-primary-foreground"><ChevronLeft size={24} /></button>
-            <button onClick={() => setLightbox((lightbox + 1) % images.length)} className="absolute right-4 w-12 h-12 bg-primary-foreground/20 rounded-full flex items-center justify-center text-primary-foreground"><ChevronRight size={24} /></button>
-            <img src={`${images[lightbox].image_url}?width=1200&quality=80&format=webp`} alt={images[lightbox].title} loading="lazy" className="max-w-full max-h-[80vh] object-contain rounded-lg" />
+          <div className="fixed inset-0 bg-[#0A0A0C]/95 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <button 
+              onClick={() => setLightbox(null)} 
+              className="absolute top-5 right-5 w-11 h-11 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors cursor-pointer"
+            >
+              <X size={22} />
+            </button>
+            <button 
+              onClick={() => setLightbox((lightbox - 1 + images.length) % images.length)} 
+              className="absolute left-5 w-11 h-11 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors cursor-pointer"
+            >
+              <ChevronLeft size={24} />
+            </button>
+            <button 
+              onClick={() => setLightbox((lightbox + 1) % images.length)} 
+              className="absolute right-5 w-11 h-11 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors cursor-pointer"
+            >
+              <ChevronRight size={24} />
+            </button>
+            <img 
+              src={`${images[lightbox].image_url}?width=1400&quality=90&format=webp`} 
+              alt={images[lightbox].title} 
+              loading="lazy" 
+              className="max-w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl border border-white/20" 
+            />
           </div>
         )}
       </Layout>

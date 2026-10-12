@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect, useCallback, memo } from "react";
-import { Bell, Calendar, ChevronRight, Megaphone, X } from "lucide-react";
+import { Bell, Calendar, ChevronRight, Megaphone, Clock, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -36,11 +36,11 @@ const AnnouncementMarquee = memo(({ announcements, events }: { announcements: An
   const resume = useCallback(() => setIsPaused(false), []);
 
   return (
-    <div className="bg-primary py-3 overflow-hidden">
+    <div className="bg-[#070709] py-3 overflow-hidden border-y border-white/10 text-slate-200">
       <div className="container-custom flex items-center gap-4">
-        <div className="flex items-center gap-2 bg-secondary text-secondary-foreground px-4 py-1.5 rounded-full shrink-0">
-          <Megaphone size={16} />
-          <span className="text-sm font-semibold">Latest</span>
+        <div className="flex items-center gap-2 bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 px-3.5 py-1 rounded-full shrink-0 shadow-md font-heading font-black">
+          <Megaphone size={13} className="stroke-[2.5]" />
+          <span className="text-[11px] uppercase tracking-wider">Live Circulars</span>
         </div>
         <div
           className="flex-1 overflow-hidden"
@@ -49,9 +49,10 @@ const AnnouncementMarquee = memo(({ announcements, events }: { announcements: An
         >
           <div className={`flex gap-12 ${isPaused ? "" : "marquee"}`}>
             {allItems.concat(allItems).map((item, index) => (
-              <span key={`${item.type}-${item.id}-${index}`} className="text-primary-foreground whitespace-nowrap text-sm flex items-center gap-2">
-                <span className="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
-                <span className="font-medium">{item.title}</span> - {item.description ? item.description.substring(0, 80) + '...' : ''}
+              <span key={`${item.type}-${item.id}-${index}`} className="text-slate-300 whitespace-nowrap text-xs md:text-sm flex items-center gap-2">
+                <span className="w-2 h-2 bg-sky-400 rounded-full animate-ping"></span>
+                <strong className="text-white font-semibold">{item.title}</strong>
+                {item.description ? <span className="text-slate-400 font-normal">— {item.description.substring(0, 80)}...</span> : ''}
               </span>
             ))}
           </div>
@@ -74,8 +75,8 @@ const AnnouncementsEvents = () => {
           fetch('/api/announcements').then(r => r.json()),
           fetch('/api/events').then(r => r.json()),
         ]);
-        setAnnouncements(announcementsRes);
-        setEvents(eventsRes);
+        setAnnouncements(Array.isArray(announcementsRes) ? announcementsRes : []);
+        setEvents(Array.isArray(eventsRes) ? eventsRes : []);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -86,132 +87,146 @@ const AnnouncementsEvents = () => {
   return (
     <>
       <AnnouncementMarquee announcements={announcements} events={events} />
-      
-      <section ref={ref} className="section-padding bg-muted/30">
-        <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Announcements */}
+
+      <section ref={ref} className="py-20 md:py-28 bg-[#0A0A0C] relative overflow-hidden text-white">
+        {/* Background Radial Dots & Hyper-Ice Ambient Glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.04] pointer-events-none" />
+        <div className="absolute top-1/4 right-10 w-[500px] h-[300px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-[450px] h-[280px] bg-indigo-600/10 rounded-full blur-[130px] pointer-events-none" />
+
+        <div className="container-custom relative z-10">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14">
+            {/* Announcements Column */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6 }}
               className="flex flex-col"
             >
-              <div className="flex items-center gap-3 mb-6 md:mb-8">
-                <div className="w-10 h-10 md:w-12 md:h-12 bg-primary rounded-xl flex items-center justify-center shadow-sm">
-                  <Bell className="text-primary-foreground w-5 h-5 md:w-6 md:h-6" />
+              <div className="flex items-center gap-3.5 mb-6 md:mb-8">
+                <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center shadow-lg">
+                  <Bell className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground leading-none">Announcements</h2>
-                  <p className="text-muted-foreground text-xs sm:text-sm mt-1">Latest news and updates</p>
+                  <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white leading-tight">
+                    Official <span className="ice-gradient-text">Circulars</span>
+                  </h2>
+                  <p className="text-slate-400 text-xs sm:text-sm mt-0.5">Academic notices, board updates & directives</p>
                 </div>
               </div>
 
-              <div className="space-y-3 md:space-y-4 flex-1">
+              <div className="space-y-3.5 flex-1">
                 {announcements.slice(0, 4).map((announcement, index) => (
                   <Link key={announcement.id} to="/announcements" className="block">
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 15 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                      className="bg-card rounded-xl p-4 md:p-5 shadow-sm hover:shadow-md transition-all border border-border group cursor-pointer"
+                      transition={{ duration: 0.35, delay: index * 0.08 }}
+                      className="bg-white/[0.03] backdrop-blur-xl rounded-2xl p-4 md:p-5 shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all border border-white/10 hover:border-sky-400/40 hover:bg-white/[0.06] group cursor-pointer"
                     >
-                    <div className="flex items-start justify-between gap-3 md:gap-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1.5 md:mb-2 flex-wrap">
-                          {announcement.urgent && (
-                            <span className="px-2 py-0.5 bg-destructive/10 text-destructive text-[10px] sm:text-xs font-bold rounded uppercase tracking-wider">
-                              URGENT
+                      <div className="flex items-start justify-between gap-3 md:gap-4">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2 flex-wrap">
+                            {announcement.urgent && (
+                              <span className="px-2.5 py-0.5 bg-rose-500/20 text-rose-400 text-[10px] font-extrabold rounded-full uppercase tracking-wider border border-rose-500/40">
+                                Urgent
+                              </span>
+                            )}
+                            <span className="text-[11px] text-slate-400 font-semibold">
+                              {new Date(announcement.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
                             </span>
-                          )}
-                          <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">{new Date(announcement.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                          </div>
+                          <h3 className="font-heading font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors mb-1.5 leading-snug">
+                            {announcement.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-400 line-clamp-2 leading-relaxed">{announcement.description}</p>
                         </div>
-                        <h3 className="font-semibold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors mb-1.5 leading-snug">
-                          {announcement.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed">{announcement.description}</p>
+                        <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors mt-1">
+                          <ChevronRight className="text-slate-400 group-hover:text-slate-950 transition-colors" size={16} />
+                        </div>
                       </div>
-                      <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center shrink-0 group-hover:bg-primary/10 transition-colors mt-1">
-                        <ChevronRight className="text-slate-400 group-hover:text-primary transition-colors" size={16} />
-                      </div>
-                    </div>
                     </motion.div>
                   </Link>
                 ))}
               </div>
 
-              <Button asChild variant="outline" className="mt-6 w-full py-6 md:py-5 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                <Link to="/announcements">View All Announcements</Link>
+              <Button asChild variant="outline" className="mt-6 w-full py-6 rounded-2xl border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-sky-400/40 text-white font-bold text-sm transition-colors">
+                <Link to="/announcements">Browse All Circulars</Link>
               </Button>
             </motion.div>
 
-            {/* Events - Redesigned for mobile */}
+            {/* Events Column */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6 }}
-              className="mt-4 lg:mt-0 flex flex-col"
+              className="mt-8 lg:mt-0 flex flex-col"
             >
-              <div className="flex items-center gap-3 mb-6 md:mb-8">
-                <div className="w-10 h-10 md:w-12 md:h-12 bg-secondary rounded-xl flex items-center justify-center shadow-sm">
-                  <Calendar className="text-secondary-foreground w-5 h-5 md:w-6 md:h-6" />
+              <div className="flex items-center gap-3.5 mb-6 md:mb-8">
+                <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center shadow-lg">
+                  <Calendar className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground leading-none">Upcoming Events</h2>
-                  <p className="text-muted-foreground text-xs sm:text-sm mt-1">Mark your calendars</p>
+                  <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white leading-tight">
+                    Campus <span className="ice-gradient-text">Calendar</span>
+                  </h2>
+                  <p className="text-slate-400 text-xs sm:text-sm mt-0.5">Upcoming competitions, celebrations & holidays</p>
                 </div>
               </div>
 
-              <div className="space-y-3 md:space-y-4 flex-1">
-                {events.map((event, index) => (
+              <div className="space-y-3.5 flex-1">
+                {events.slice(0, 4).map((event, index) => (
                   <Link key={event.id} to="/events" className="block">
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 15 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                      className="bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-border group cursor-pointer flex flex-col sm:flex-row"
+                      transition={{ duration: 0.35, delay: index * 0.08 }}
+                      className="bg-white/[0.03] backdrop-blur-xl rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all border border-white/10 hover:border-sky-400/40 hover:bg-white/[0.06] group cursor-pointer flex flex-col sm:flex-row"
                     >
-                      {/* Event Image - full width on very small screens, side by side on sm+ */}
-                      <div className="w-full sm:w-32 h-32 sm:h-auto shrink-0 relative overflow-hidden">
+                      {/* Event Image */}
+                      <div className="w-full sm:w-36 h-36 sm:h-auto shrink-0 relative overflow-hidden bg-white/5">
                         <img
                           src={event.image_url ? `${event.image_url}` : "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&quality=80&format=webp"}
                           alt={event.title}
                           loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        {/* Overlay Date Badge on mobile image */}
-                        <div className="absolute top-2 left-2 sm:hidden bg-background/90 backdrop-blur text-foreground px-2 py-1 rounded-md text-[10px] font-bold flex items-center gap-1.5 shadow-sm border border-border/50">
-                           <Calendar size={10} className="text-secondary"/>
-                           <span>{event.date}</span>
-                        </div>
                       </div>
-                      
-                      <div className="flex-1 p-4 flex flex-col justify-center">
-                        <div className="hidden sm:flex items-center gap-2 text-[10px] md:text-xs text-muted-foreground mb-1.5 font-medium">
-                          <Calendar size={12} className="text-secondary" />
-                          <span className="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full font-semibold">{event.date}</span>
-                          <span>•</span>
-                          <span>{event.time}</span>
-                        </div>
-                        {/* Mobile time display since date is on image */}
-                        <div className="flex sm:hidden items-center gap-1.5 text-[10px] text-muted-foreground mb-1.5 font-medium">
-                          <span className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">{event.time}</span>
-                          <span className="px-2 py-0.5 rounded-md text-primary bg-primary/5 line-clamp-1">{event.venue}</span>
+
+                      <div className="flex-1 p-4 md:p-5 flex flex-col justify-center">
+                        <div className="flex items-center gap-2 text-xs text-slate-400 mb-2 font-medium flex-wrap">
+                          <span className="bg-sky-500/10 text-sky-400 px-2.5 py-0.5 rounded-full font-bold text-[11px] border border-sky-400/25">
+                            {event.date}
+                          </span>
+                          {event.time && (
+                            <>
+                              <span className="text-white/20">•</span>
+                              <span className="text-slate-400 font-semibold flex items-center gap-1">
+                                <Clock size={11} />
+                                {event.time}
+                              </span>
+                            </>
+                          )}
                         </div>
 
-                        <h3 className="font-bold text-sm sm:text-base text-foreground group-hover:text-secondary transition-colors mb-1 leading-snug">
+                        <h3 className="font-heading font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors mb-1.5 leading-snug">
                           {event.title}
                         </h3>
-                        <p className="hidden sm:block text-[11px] md:text-xs text-muted-foreground mb-2 font-medium bg-slate-50 dark:bg-slate-900/50 w-fit px-2 py-0.5 rounded border border-slate-100 dark:border-slate-800">📍 {event.venue}</p>
-                        <p className="text-xs text-muted-foreground line-clamp-2 md:line-clamp-1 leading-relaxed">{event.description}</p>
+                        {event.venue && (
+                          <p className="text-[11px] text-slate-400 mb-2 font-medium flex items-center gap-1">
+                            <MapPin size={11} className="text-sky-400" />
+                            {event.venue}
+                          </p>
+                        )}
+                        <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">{event.description}</p>
                       </div>
                     </motion.div>
                   </Link>
                 ))}
               </div>
 
-              <Button asChild variant="outline" className="mt-6 w-full py-6 md:py-5 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                <Link to="/events">View All Events</Link>
+              <Button asChild variant="outline" className="mt-6 w-full py-6 rounded-2xl border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-sky-400/40 text-white font-bold text-sm transition-colors">
+                <Link to="/events">Explore Full Events Calendar</Link>
               </Button>
             </motion.div>
           </div>
@@ -222,5 +237,3 @@ const AnnouncementsEvents = () => {
 };
 
 export default memo(AnnouncementsEvents);
-
-

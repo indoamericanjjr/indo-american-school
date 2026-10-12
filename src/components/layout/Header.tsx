@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, Mail, MapPin, ChevronDown, Facebook, Instagram, Youtube, ShieldCheck, LayoutDashboard, Users, GraduationCap, UserPlus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "/indo-logo.webp";
+import logo from "@/assets/optimized/indo-logo.webp";
 
 interface NavLink {
   name: string;
@@ -97,45 +97,44 @@ const Header = () => {
 
   return (
     <>
-      {/* Top Bar - Scrolls away naturally with page */}
-      <div className="bg-primary text-primary-foreground w-full relative z-40">
-        <div className="container-custom py-1 sm:py-2">
+      {/* Top Prestige Bar */}
+      <div className="bg-[#0C0D11] text-slate-300 w-full relative z-40 border-b border-white/5 text-xs">
+        <div className="container-custom py-1.5 sm:py-2">
           <div className="flex flex-row justify-center sm:justify-between items-center gap-2 sm:gap-4">
-            {/* School Info - Hidden on mobile for smaller bar */}
-            <div className="hidden sm:block flex-1 sm:flex-none text-left w-auto">
-              <div className="flex flex-row items-center justify-start gap-2 text-sm">
-                <span className="font-semibold">CBSE Affiliated School</span>
-                <span className="text-primary-foreground/60 hidden sm:inline">•</span>
-                <span className="text-primary-foreground/80 hidden sm:inline">Excellence Since 2002</span>
-              </div>
+            {/* School Accreditations Badge */}
+            <div className="hidden sm:flex items-center gap-2.5 text-xs text-slate-300">
+              <span className="inline-flex items-center gap-1.5 font-bold text-sky-400 tracking-wider uppercase text-[11px]">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping" />
+                CBSE Affiliated (530459)
+              </span>
+              <span className="text-white/20">•</span>
+              <span className="text-slate-400 font-medium">Excellence in Education Since 2002</span>
             </div>
 
-            {/* Contact Info */}
-            <div className="flex items-center justify-center sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto py-0.5 sm:py-0">
-              <a href="tel:+919813288030" className="flex items-center gap-1 sm:gap-1.5 hover:text-secondary transition-colors group text-[10px] sm:text-xs md:text-sm">
-                <div className="hidden sm:flex w-5 h-5 md:w-6 md:h-6 rounded-full bg-secondary/20 items-center justify-center group-hover:bg-secondary/30 transition-colors">
-                  <Phone size={8} className="sm:w-2.5 sm:h-2.5 md:w-3 md:h-3" />
+            {/* Direct Contact Links */}
+            <div className="flex items-center justify-center sm:justify-end gap-4 w-full sm:w-auto py-0.5 sm:py-0">
+              <a href="tel:+919813288030" className="flex items-center gap-1.5 text-slate-300 hover:text-sky-400 transition-colors group text-[11px] sm:text-xs font-medium">
+                <div className="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-sky-400/20 group-hover:text-sky-400 transition-colors">
+                  <Phone size={10} />
                 </div>
-                <Phone size={10} className="sm:hidden" />
                 <span>+91 98132 88030</span>
               </a>
-              <span className="text-primary-foreground/20 hidden sm:inline">|</span>
-              <a href="mailto:american.indo2@gmail.com" className="flex items-center gap-1 sm:gap-1.5 hover:text-secondary transition-colors group text-[10px] sm:text-xs md:text-sm">
-                <div className="hidden sm:flex w-5 h-5 md:w-6 md:h-6 rounded-full bg-secondary/20 items-center justify-center group-hover:bg-secondary/30 transition-colors">
-                  <Mail size={8} className="sm:w-2.5 sm:h-2.5 md:w-3 md:h-3" />
+              <span className="text-white/20 hidden sm:inline">|</span>
+              <a href="mailto:american.indo2@gmail.com" className="hidden sm:flex items-center gap-1.5 text-slate-300 hover:text-sky-400 transition-colors group text-xs font-medium">
+                <div className="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-sky-400/20 group-hover:text-sky-400 transition-colors">
+                  <Mail size={10} />
                 </div>
-                <Mail size={10} className="sm:hidden" />
                 <span>american.indo2@gmail.com</span>
               </a>
             </div>
 
-            {/* Right Side - Location & Social */}
-            <div className="flex items-center gap-4">
-              <div className="hidden md:flex items-center gap-1.5 text-primary-foreground/80 text-sm">
-                <MapPin size={14} />
+            {/* Location & Social Icons */}
+            <div className="hidden md:flex items-center gap-4">
+              <div className="flex items-center gap-1.5 text-slate-400 text-xs">
+                <MapPin size={12} className="text-sky-400" />
                 <span>Jhajjar, Haryana</span>
               </div>
-              <div className="hidden sm:flex items-center gap-1">
+              <div className="flex items-center gap-1.5 pl-2 border-l border-white/10">
                 {[
                   { icon: Facebook, href: "https://www.facebook.com/indoamericanjjr/" },
                   { icon: Instagram, href: "https://www.instagram.com/indo_american_school_jhajjar/" },
@@ -146,9 +145,9 @@ const Header = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-7 h-7 rounded-full bg-primary-foreground/10 hover:bg-secondary flex items-center justify-center transition-all duration-300 hover:scale-110 will-change-transform"
+                    className="w-6 h-6 rounded-full bg-white/5 hover:bg-sky-400 hover:text-slate-950 flex items-center justify-center text-slate-300 transition-all duration-300 hover:scale-110"
                   >
-                    <social.icon size={12} />
+                    <social.icon size={11} />
                   </a>
                 ))}
               </div>
@@ -157,34 +156,37 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Main Navbar - Stays sticky at top */}
+      {/* Main Luxury Sticky Navbar */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled
-          ? "bg-card/95 backdrop-blur-xl shadow-md border-b border-slate-200/50 dark:border-slate-800/50"
-          : "bg-card border-b border-transparent"
+          ? "bg-[#0A0A0C]/95 backdrop-blur-2xl shadow-2xl shadow-black/60 border-b border-white/10 py-1 text-white"
+          : "bg-[#0A0A0C]/85 backdrop-blur-xl border-b border-white/10 py-2.5 text-white"
           }`}
       >
-        {/* Main Header Nav */}
         <div className="w-full">
           <div className="container-custom">
-            <div className="flex items-center justify-between py-2 sm:py-3 md:py-4">
-              {/* Logo */}
-              <Link to="/" className="flex items-center gap-3">
-                <div className="relative">
+            <div className="flex items-center justify-between">
+              {/* Brand Logo & Title */}
+              <Link to="/" className="flex items-center gap-3.5 group">
+                <div className="relative flex items-center justify-center p-1 sm:p-1.5 rounded-2xl bg-white/[0.03] border border-white/10 group-hover:border-sky-400/40 group-hover:bg-sky-400/[0.04] transition-all duration-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] group-hover:shadow-[0_0_20px_rgba(56,189,248,0.2)]">
                   <img
                     src={logo}
                     alt="Indo American School"
-                    loading="lazy"
-                    className="w-12 sm:w-16 md:w-20 h-auto object-contain"
+                    loading="eager"
+                    className="w-11 sm:w-14 md:w-16 h-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div className="block">
-                  <h1 className="font-display text-base sm:text-lg md:text-xl font-bold text-primary leading-tight">
-                    Indo American School
-                  </h1>
-                  <p className="text-[9px] sm:text-[10px] text-muted-foreground flex items-center gap-1 opacity-80">
-                    <span className="w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full bg-secondary animate-pulse"></span>
-                    Excellence in Education Since 2002
+                  <div className="flex items-center gap-2">
+                    <span className="font-heading font-black text-lg sm:text-xl md:text-2xl text-white tracking-tight leading-none group-hover:text-sky-400 transition-colors">
+                      INDO AMERICAN
+                    </span>
+                    <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-400/15 text-sky-400 border border-sky-400/30">
+                      CBSE
+                    </span>
+                  </div>
+                  <p className="text-[10px] sm:text-[11px] font-semibold text-slate-400 tracking-wide uppercase mt-0.5">
+                    Senior Secondary School • Jhajjar
                   </p>
                 </div>
               </Link>
@@ -208,7 +210,7 @@ const Header = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="rounded-full border-primary/20 hover:bg-primary hover:text-primary-foreground font-bold transition-all duration-300 will-change-transform shadow-sm hover:shadow-md"
+                          className="rounded-full border-sky-400/40 text-sky-400 hover:bg-sky-400 hover:text-slate-950 font-bold transition-all shadow-sm bg-sky-400/10"
                         >
                           {link.name}
                         </Button>
@@ -218,49 +220,49 @@ const Header = () => {
                         to={link.path}
                         aria-haspopup={link.subLinks ? "menu" : undefined}
                         aria-expanded={link.subLinks ? activeDropdown === link.name : undefined}
-                        className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 will-change-transform flex items-center gap-1 group ${location.pathname === link.path
-                          ? "text-primary bg-primary/5"
-                          : "text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5"
+                        className={`relative px-3.5 py-2 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center gap-1 group ${location.pathname === link.path
+                          ? "text-sky-400 bg-white/[0.08] shadow-sm"
+                          : "text-slate-200 hover:text-sky-400 hover:bg-white/5"
                           }`}
                       >
                         {link.name}
                         {link.subLinks && (
                           <ChevronDown
                             size={14}
-                            className={`transition-transform duration-300 opacity-60 group-hover:opacity-100 ${activeDropdown === link.name ? "rotate-180" : ""}`}
+                            className={`transition-transform duration-200 opacity-60 group-hover:opacity-100 ${activeDropdown === link.name ? "rotate-180 text-sky-400" : ""}`}
                           />
                         )}
                         {location.pathname === link.path && (
                           <motion.div
                             layoutId="activeNav"
-                            className="absolute bottom-0 left-4 right-4 h-0.5 bg-primary rounded-t-full"
+                            className="absolute bottom-0 left-3 right-3 h-0.5 bg-gradient-to-r from-sky-400 to-sky-200 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]"
                             transition={{ duration: 0.3 }}
                           />
                         )}
                       </Link>
                     )}
 
-                    {/* Dropdown Menu */}
+                    {/* Premium Glass Dropdown Menu */}
                     <AnimatePresence>
                       {link.subLinks && activeDropdown === link.name && (
                         <motion.div
-                          initial={{ opacity: 0, y: 15, scale: 0.95 }}
+                          initial={{ opacity: 0, y: 12, scale: 0.96 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                          transition={{ duration: 0.2, type: "spring", stiffness: 300, damping: 25 }}
-                          className="absolute top-[110%] left-0 bg-card shadow-2xl rounded-2xl overflow-hidden min-w-[240px] border border-border/60 backdrop-blur-xl z-50 p-2"
+                          exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                          transition={{ duration: 0.18, ease: "easeOut" }}
+                          className="absolute top-[115%] left-0 bg-[#0E0F14]/95 backdrop-blur-2xl shadow-2xl rounded-2xl overflow-hidden min-w-[260px] border border-white/10 z-50 p-2.5 text-white"
                         >
                           <div className="flex flex-col gap-1">
                             {link.subLinks.map((subLink) => (
                               <Link
                                 key={subLink.name}
                                 to={subLink.path}
-                                className="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl hover:bg-primary/5 transition-all group"
+                                className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl hover:bg-white/10 text-slate-300 hover:text-sky-400 transition-all group"
                               >
-                                <div className="w-6 h-6 rounded-md bg-accent/50 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
+                                <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 group-hover:bg-slate-950 transition-colors" />
                                 </div>
-                                <span className="text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">
+                                <span className="group-hover:text-sky-400 transition-colors">
                                   {subLink.name}
                                 </span>
                               </Link>
@@ -273,40 +275,23 @@ const Header = () => {
                 ))}
               </nav>
 
-              {/* CTA & Mobile Menu Toggle */}
-              <div className="flex items-center gap-2 sm:gap-4">
-                {/* Search / Command Palette Trigger */}
-                <button
-                  onClick={() => {
-                    document.dispatchEvent(
-                      new KeyboardEvent("keydown", {
-                        key: "k",
-                        metaKey: true,
-                      })
-                    );
-                  }}
-                  className="p-2 sm:p-2.5 rounded-full bg-slate-100/50 hover:bg-slate-200 text-slate-600 hover:text-primary dark:bg-slate-800/50 dark:hover:bg-slate-700 transition-colors relative flex items-center justify-center group border border-transparent hover:border-border/50"
-                  aria-label="Open global search"
-                >
-                  <Search size={18} className="sm:w-5 sm:h-5 transition-transform group-hover:scale-110" />
-                  <div className="hidden md:flex ml-2 items-center gap-0.5 opacity-60">
-                    <span className="text-[10px] font-sans border border-slate-300 dark:border-slate-600 rounded px-1 min-w-[18px] text-center">⌘</span>
-                    <span className="text-[10px] font-sans border border-slate-300 dark:border-slate-600 rounded px-1.5 min-w-[18px] text-center">K</span>
-                  </div>
-                </button>
-
+              {/* Quick Actions & Mobile Toggle */}
+              <div className="flex items-center gap-2 sm:gap-3">
+                {/* Admission 2026-27 Prismatic Button */}
                 <Button
                   asChild
-                  className="hidden lg:flex bg-gradient-to-r from-primary to-blue-700 hover:from-primary hover:to-primary text-primary-foreground font-bold rounded-full px-7 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300 hover:-translate-y-0.5"
+                  className="hidden sm:inline-flex bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 hover:from-white hover:to-sky-300 text-slate-950 font-black rounded-full px-5 py-2 shadow-lg shadow-sky-400/20 hover:shadow-sky-400/35 transition-all duration-300 hover:scale-105 text-xs uppercase tracking-wider"
                 >
-                  <Link to="/admissions">Apply Now</Link>
+                  <Link to="/admissions">
+                    Admissions 2026-27
+                  </Link>
                 </Button>
 
                 {/* Mobile Menu Button */}
                 <button
-                  className="lg:hidden p-2 sm:p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors relative"
+                  className="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors"
                   onClick={() => setIsOpen(!isOpen)}
-                  aria-label={isOpen ? "Close menu" : "Open menu"}
+                  aria-label={isOpen ? "Close navigation" : "Open navigation"}
                 >
                   <AnimatePresence mode="wait">
                     {isOpen ? (
@@ -315,9 +300,9 @@ const Header = () => {
                         initial={{ rotate: -90, opacity: 0 }}
                         animate={{ rotate: 0, opacity: 1 }}
                         exit={{ rotate: 90, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
+                        transition={{ duration: 0.15 }}
                       >
-                        <X size={20} className="text-primary sm:w-6 sm:h-6" />
+                        <X size={20} className="text-white" />
                       </motion.div>
                     ) : (
                       <motion.div
@@ -325,9 +310,9 @@ const Header = () => {
                         initial={{ rotate: 90, opacity: 0 }}
                         animate={{ rotate: 0, opacity: 1 }}
                         exit={{ rotate: -90, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
+                        transition={{ duration: 0.15 }}
                       >
-                        <Menu size={20} className="text-slate-700 dark:text-slate-300 sm:w-6 sm:h-6" />
+                        <Menu size={20} className="text-white" />
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -348,31 +333,36 @@ const Header = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-black/40 backdrop-blur-[4px] z-[60] lg:hidden"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] lg:hidden"
               onClick={() => setIsOpen(false)}
             />
-            
+
             {/* Sliding Drawer Content */}
             <motion.div
               initial={{ x: "100%", borderTopLeftRadius: "2rem", borderBottomLeftRadius: "2rem" }}
               animate={{ x: 0, borderTopLeftRadius: "0rem", borderBottomLeftRadius: "0rem" }}
               exit={{ x: "100%", borderTopLeftRadius: "2rem", borderBottomLeftRadius: "2rem" }}
               transition={{ duration: 0.4, type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 w-full max-w-sm sm:max-w-md bg-card shadow-2xl z-[70] lg:hidden flex flex-col border-l border-border/50 h-[100dvh] overflow-hidden"
+              className="fixed inset-y-0 right-0 w-full max-w-sm sm:max-w-md bg-[#0A0A0C] text-white shadow-2xl z-[70] lg:hidden flex flex-col border-l border-white/10 h-[100dvh] overflow-hidden"
             >
               {/* Drawer Header */}
-              <div className="flex items-center justify-between p-4 sm:p-6 border-b border-border/50 bg-slate-50/50 dark:bg-slate-900/50">
+              <div className="flex items-center justify-between p-4 sm:p-6 border-b border-white/10 bg-[#070709]">
                 <Link to="/" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
-                  <div className="p-1.5 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
-                    <img src={logo} alt="Indo American Logo" className="w-8 h-8 object-contain" />
+                  <div className="p-1.5 bg-white/[0.03] rounded-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] flex items-center justify-center">
+                    <img src={logo} alt="Indo American Logo" className="w-8 h-8 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]" />
                   </div>
-                  <span className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600 dark:to-blue-400">
-                    Menu
-                  </span>
+                  <div>
+                    <span className="text-base font-extrabold text-white font-heading">
+                      INDO AMERICAN
+                    </span>
+                    <span className="block text-[10px] font-bold text-sky-400 tracking-widest uppercase">
+                      Jhajjar • CBSE 530459
+                    </span>
+                  </div>
                 </Link>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2.5 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 text-slate-500 hover:text-red-500 transition-colors"
+                  className="p-2.5 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-sky-400 transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -394,27 +384,27 @@ const Header = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setIsOpen(false)}
-                        className="flex items-center justify-between w-full p-4 rounded-2xl bg-gradient-to-r from-primary to-blue-600 text-white shadow-md active:scale-[0.98] transition-all group"
+                        className="flex items-center justify-between w-full p-4 rounded-2xl bg-white/5 border border-white/10 text-white shadow-md active:scale-[0.98] transition-all group"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm group-hover:bg-white/30 transition-colors">
+                          <div className="w-8 h-8 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center backdrop-blur-sm">
                             <ShieldCheck size={18} />
                           </div>
                           <span className="font-semibold">{link.name}</span>
                         </div>
-                        <span className="text-[10px] bg-white text-primary px-2.5 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">Portal</span>
+                        <span className="text-[10px] bg-sky-400 text-slate-950 px-2.5 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">Portal</span>
                       </a>
                     ) : (
                       <Link
                         to={link.path}
                         onClick={() => setIsOpen(false)}
                         className={`flex items-center justify-between w-full p-4 rounded-2xl transition-all active:scale-[0.98] border ${location.pathname === link.path
-                          ? "bg-primary/5 border-primary/20 text-primary"
-                          : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-primary/20 hover:bg-slate-50 dark:hover:bg-slate-800/80"
+                          ? "bg-sky-400/15 border-sky-400/35 text-sky-400 shadow-lg shadow-sky-400/10"
+                          : "bg-white/[0.03] border-white/10 text-slate-200 hover:border-sky-400/30 hover:bg-white/5"
                           }`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${location.pathname === link.path ? "bg-primary text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500"}`}>
+                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${location.pathname === link.path ? "bg-sky-400 text-slate-950" : "bg-white/5 text-slate-400"}`}>
                             {link.name === "Home" && <LayoutDashboard size={16} />}
                             {link.name === "About Us" && <Users size={16} />}
                             {link.name === "Academics" && <GraduationCap size={16} />}
@@ -425,14 +415,14 @@ const Header = () => {
                           <span className="font-semibold text-[15px]">{link.name}</span>
                         </div>
                         {location.pathname === link.path && (
-                          <div className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(29,78,216,0.6)]" />
+                          <div className="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
                         )}
                       </Link>
                     )}
 
                     {/* Highly Designed nested links representation */}
                     {link.subLinks && (
-                      <div className="pl-14 pr-2 py-2 space-y-1">
+                      <div className="pl-12 pr-2 py-2 space-y-1">
                         {link.subLinks.map((subLink, subIndex) => (
                           <motion.div
                             key={subLink.name}
@@ -443,13 +433,13 @@ const Header = () => {
                             <Link
                               to={subLink.path}
                               onClick={() => setIsOpen(false)}
-                              className={`block w-full text-left py-2.5 px-3 rounded-lg text-[14px] font-medium transition-colors ${location.pathname + location.hash === subLink.path
-                                ? "bg-primary/5 text-primary"
-                                : "text-slate-500 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                              className={`block w-full text-left py-2 px-3 rounded-xl text-[13px] font-medium transition-colors ${location.pathname + location.hash === subLink.path
+                                ? "bg-white/10 text-sky-400 font-bold"
+                                : "text-slate-400 hover:text-sky-400 hover:bg-white/5"
                                 }`}
                             >
                               <span className="flex items-center gap-2">
-                                <span className={`w-1.5 h-1.5 rounded-full ${location.pathname + location.hash === subLink.path ? "bg-primary" : "bg-slate-300 dark:bg-slate-600"}`}></span>
+                                <span className={`w-1.5 h-1.5 rounded-full ${location.pathname + location.hash === subLink.path ? "bg-sky-400" : "bg-white/20"}`}></span>
                                 {subLink.name}
                               </span>
                             </Link>
@@ -462,25 +452,25 @@ const Header = () => {
               </div>
 
               {/* Drawer Footer CTA */}
-              <div className="p-4 sm:p-6 bg-slate-50 dark:bg-slate-900 border-t border-border/50">
-                <Button 
-                  asChild 
-                  className="w-full bg-gradient-to-r from-primary to-blue-700 hover:from-primary text-white font-bold py-6 rounded-2xl shadow-lg shadow-primary/20 text-lg"
+              <div className="p-4 sm:p-6 bg-[#070709] border-t border-white/10">
+                <Button
+                  asChild
+                  className="w-full bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 hover:from-white hover:to-sky-300 text-slate-950 font-black py-6 rounded-2xl shadow-lg shadow-sky-400/25 text-base"
                 >
-                  <Link onClick={() => setIsOpen(false)} to="/admissions">Apply For Admissions Now</Link>
+                  <Link onClick={() => setIsOpen(false)} to="/admissions">Apply For Admissions 2026-27</Link>
                 </Button>
-                
-                <div className="flex items-center justify-center gap-6 mt-6">
-                  <a href="tel:+919813288030" className="flex flex-col items-center gap-1.5 text-slate-500 hover:text-primary transition-colors">
-                    <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 flex items-center justify-center mb-1"><Phone size={18} /></div>
+
+                <div className="flex items-center justify-center gap-6 mt-5">
+                  <a href="tel:+919813288030" className="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-400 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-0.5"><Phone size={16} className="text-sky-400" /></div>
                     <span className="text-[10px] font-bold uppercase tracking-wider">Call</span>
                   </a>
-                  <a href="mailto:american.indo2@gmail.com" className="flex flex-col items-center gap-1.5 text-slate-500 hover:text-primary transition-colors">
-                    <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 flex items-center justify-center mb-1"><Mail size={18} /></div>
+                  <a href="mailto:american.indo2@gmail.com" className="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-400 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-0.5"><Mail size={16} className="text-sky-400" /></div>
                     <span className="text-[10px] font-bold uppercase tracking-wider">Email</span>
                   </a>
-                  <a href="https://maps.google.com" target="_blank" className="flex flex-col items-center gap-1.5 text-slate-500 hover:text-primary transition-colors">
-                    <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 flex items-center justify-center mb-1"><MapPin size={18} /></div>
+                  <a href="https://maps.google.com/?q=Indo+American+School+Jhajjar" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-400 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-0.5"><MapPin size={16} className="text-sky-400" /></div>
                     <span className="text-[10px] font-bold uppercase tracking-wider">Map</span>
                   </a>
                 </div>

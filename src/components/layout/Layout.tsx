@@ -15,7 +15,7 @@ const Layout = ({ children }: LayoutProps) => {
   useEffect(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', '#ffffff');
+      meta.setAttribute('content', '#0A0A0C');
     }
   }, []);
 
@@ -31,7 +31,7 @@ const Layout = ({ children }: LayoutProps) => {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#0A0A0C] text-slate-100">
       <Header />
       <main id="main-content" className="flex-1 relative overflow-hidden">
         {children}

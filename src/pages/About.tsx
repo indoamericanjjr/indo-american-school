@@ -57,7 +57,7 @@ const About = () => {
     <>
       <Helmet>
         <title>Who We Are | About Indo American School Jhajjar | Our Legacy & Vision</title>
-        <meta name="description" content="Learn about the 24+ years legacy of Indo American School Jhajjar. Established in 2002, we follow the CBSE curriculum (Affiliation No: 530460) with a mission to nurture young minds through quality education, leadership, and holistic development." />
+        <meta name="description" content="Learn about the 24+ years legacy of Indo American School Jhajjar. Established in 2002, we follow the CBSE curriculum (Affiliation No: 530459) with a mission to nurture young minds through quality education, leadership, and holistic development." />
         <meta name="keywords" content="Indo American School Jhajjar history, Who We Are Indo American School, school director Bijender Kadian, principal message Mrs Mamta, school vision Jhajjar, educational mission Haryana, Jhajjar school legacy" />
         <link rel="canonical" href="https://indoamericanjjr.com/about" />
 
@@ -116,142 +116,202 @@ const About = () => {
 
       <Layout>
         {/* Hero Section */}
-        <section className="relative h-[50vh] md:h-[60vh] flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-[50vh] md:min-h-[58vh] flex items-center justify-center overflow-hidden bg-[#0A0A0C]">
           <div className="absolute inset-0">
-                <motion.img
-              src={`${schoolCampus}?width=800&quality=80&format=webp`}
+            <motion.img
+              src={`${schoolCampus}?width=1200&quality=85&format=webp`}
               alt="Classroom learning"
               loading="lazy"
               style={{ y: yParallax, scale: 1.15 }}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover opacity-25 filter brightness-75"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/80 to-primary/60" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0C]/90 via-[#0A0A0C]/75 to-[#0A0A0C]" />
+            <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/15 rounded-full blur-[120px] pointer-events-none" />
           </div>
 
           {/* Breadcrumb */}
-          <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
-            <div className="flex items-center gap-2 text-primary-foreground/80 text-sm">
-              <Link to="/" className="flex items-center gap-1 hover:text-secondary transition-colors">
-                <Home size={14} />
+          <div className="absolute top-6 left-4 md:left-8 z-10">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white/70 text-xs font-medium">
+              <Link to="/" className="flex items-center gap-1 hover:text-sky-400 transition-colors">
+                <Home size={13} />
                 <span>Home</span>
               </Link>
-              <ChevronRight size={14} />
-              <span className="text-primary-foreground font-medium">About Us</span>
+              <ChevronRight size={13} className="text-white/40" />
+              <span className="text-sky-400 font-semibold">About Us</span>
             </div>
           </div>
-          <div className="relative z-10 text-center text-primary-foreground px-4">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
+
+          <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto py-16">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-2 bg-secondary text-secondary-foreground rounded-full text-sm font-semibold mb-4"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-[0.2em] font-semibold mb-5 shadow-inner"
             >
-              Established 2002
-            </motion.span>
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              Established 2002 • 24+ Years of Educational Eminence
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4"
+              className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight text-white mb-5"
             >
-              About Indo American School
+              A Legacy of <span className="ice-gradient-text">Excellence</span> & Character
             </motion.h1>
+
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto"
+              className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed"
             >
-              Over two decades of shaping minds and building futures
+              Combining time-tested Indian values with globally aligned pedagogies to prepare tomorrow's visionaries.
             </motion.p>
           </div>
         </section>
 
-        {/* Stats Section */}
-        <section className="py-12 bg-muted">
-          <div className="container-custom">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 -mt-4 md:-mt-8">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  className="bg-card p-4 md:p-6 rounded-2xl shadow-sm border border-border text-center"
-                >
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <stat.icon className="text-primary" size={24} />
-                  </div>
-                  <p className="text-2xl md:text-4xl font-bold text-primary">{stat.number}</p>
-                  <p className="text-xs md:text-sm text-muted-foreground">{stat.label}</p>
-                </motion.div>
-              ))}
-            </div>
+        {/* Stats Bento Strip */}
+        <section className="relative z-20 -mt-10 mb-8 container-custom">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="glass-card bg-white/[0.03] backdrop-blur-xl p-5 md:p-6 rounded-2xl border border-white/10 shadow-xl text-center group hover:border-sky-400/40 transition-all hover:-translate-y-1"
+              >
+                <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center mx-auto mb-3 group-hover:bg-sky-400 transition-colors">
+                  <stat.icon className="text-sky-400 group-hover:text-slate-950 transition-colors" size={22} />
+                </div>
+                <p className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-heading text-white tracking-tight">{stat.number}</p>
+                <p className="text-xs md:text-sm text-slate-400 mt-1 font-medium">{stat.label}</p>
+              </motion.div>
+            ))}
           </div>
         </section>
 
         {/* Our Story */}
-        <section id="our-story" className="section-padding" ref={ref}>
+        <section id="our-story" className="section-padding py-16 md:py-24 bg-[#0A0A0C] text-white" ref={ref}>
           <div className="container-custom">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-16">
+            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 0, x: -40 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6 }}
               >
-                <span className="text-secondary font-semibold text-sm uppercase tracking-wider">Our Story</span>
-                <h2 className="text-2xl md:text-4xl font-display font-bold mt-2 mb-6">A Legacy of Excellence in Education</h2>
-                <p className="text-muted-foreground mb-4 text-sm md:text-base">
-                  Indo American School was founded in 2002 with a singular vision: to create an educational institution that combines the best of Indian values with global educational standards. What began as a small school with just 50 students has now grown into one of the most prestigious educational institutions in Haryana.
-                </p>
-                <p className="text-muted-foreground mb-4 text-sm md:text-base">
-                  Over the past two decades, we have consistently focused on providing holistic education that nurtures not just academic excellence but also character, creativity, and compassion. Our alumni have gone on to excel in various fields, from medicine and engineering to arts and entrepreneurship.
-                </p>
-                <p className="text-muted-foreground text-sm md:text-base">
-                  Today, Indo American School stands as a testament to what dedicated educators and supportive parents can achieve together. We continue to evolve with changing times while staying true to our core values of integrity, excellence, and service.
-                </p>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-3">
+                  Our Genesis & Ethos
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-extrabold text-white tracking-tight mt-1 mb-6 leading-tight">
+                  Over Two Decades of Inspiring <span className="ice-gradient-text">Young Leaders</span>
+                </h2>
+                <div className="space-y-4 text-slate-300 text-sm md:text-base leading-relaxed">
+                  <p>
+                    Indo American School was founded in 2002 with a singular vision: to create an educational institution that combines the depth of Indian moral values with state-of-the-art international educational pedagogy.
+                  </p>
+                  <p>
+                    What started with humble beginnings has blossomed into one of Jhajjar's most revered CBSE institutions. Across 24+ illustrious years, our alumni have achieved stellar success across national competitive examinations, civil services, defense leadership, engineering, medicine, and entrepreneurship.
+                  </p>
+                  <p>
+                    Today, IAS stands proud with a pristine campus, smart technology-enabled classrooms, and an uncompromising commitment to scholastic mastery and character fortitude.
+                  </p>
+                </div>
+
+                <div className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-white/10">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 font-bold text-sm">
+                      ✓
+                    </div>
+                    <div>
+                      <h4 className="text-xs uppercase tracking-wider font-bold text-white">CBSE Affiliation</h4>
+                      <p className="text-xs text-slate-400">Code #530459</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 font-bold text-sm">
+                      ✓
+                    </div>
+                    <div>
+                      <h4 className="text-xs uppercase tracking-wider font-bold text-white">Holistic Curriculum</h4>
+                      <p className="text-xs text-slate-400">Pre-Nursery to Grade XII</p>
+                    </div>
+                  </div>
+                </div>
               </motion.div>
+
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 0, x: 40 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="relative"
               >
-                <div className="rounded-3xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(0,0,0,0.3)] border-[8px] border-white/90 dark:border-slate-800/90 ring-1 ring-black/5 image-zoom">
-                  <img src="/uploads/DSC_5149.JPG" alt="School History" loading="lazy" className="w-full h-full object-cover" />
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 ring-1 ring-black/10 group">
+                  <img
+                    src="/uploads/DSC_5149.JPG"
+                    alt="School History and Campus Life"
+                    loading="lazy"
+                    className="w-full h-[420px] md:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white">
+                    <p className="text-xs uppercase tracking-widest text-sky-400 font-semibold">Campus Life & Sports</p>
+                    <p className="text-lg font-heading font-bold mt-1">Holistic environment designed for young champions</p>
+                  </div>
                 </div>
-                <div className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 bg-secondary text-secondary-foreground p-4 md:p-6 rounded-xl shadow-lg">
-                  <p className="text-3xl md:text-4xl font-bold">23+</p>
-                  <p className="text-xs md:text-sm">Years of Excellence</p>
+
+                {/* Floating Prestige Badge */}
+                <div className="absolute -bottom-6 -left-4 md:-left-6 bg-gradient-to-br from-[#121217] to-[#0A0A0C] text-white p-5 md:p-6 rounded-2xl shadow-2xl border border-sky-400/30">
+                  <p className="text-3xl md:text-4xl font-extrabold font-heading ice-gradient-text">24+</p>
+                  <p className="text-xs uppercase tracking-wider text-slate-300 font-semibold mt-1">Years of Academic Brilliance</p>
                 </div>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Principal's Message */}
-        <section id="principals-message" className="py-16 bg-muted">
-          <div className="container-custom">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div className="order-2 lg:order-1">
-                <span className="text-secondary font-semibold text-sm uppercase tracking-wider">From the Director's Desk</span>
-                <h2 className="text-2xl md:text-3xl font-display font-bold mt-2 mb-6">Director's Message</h2>
-                <div className="space-y-4 text-muted-foreground text-sm md:text-base">
-                  <p>
-                    "Dear Parents and Students,
+        {/* Director's Message */}
+        <section id="principals-message" className="py-20 bg-[#070709] relative overflow-hidden border-y border-white/10 text-white">
+          <div className="container-custom relative z-10">
+            <div className="grid lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 order-2 lg:order-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-3">
+                  From the Director's Desk
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-extrabold text-white tracking-tight mb-6">
+                  Empowering Minds, <span className="ice-gradient-text">Enriching Souls</span>
+                </h2>
+                
+                <div className="relative pl-6 border-l-2 border-sky-400 space-y-4 text-slate-300 text-sm md:text-base leading-relaxed">
+                  <p className="italic font-serif text-slate-100 text-base md:text-lg">
+                    "Education is not the learning of facts, but the training of the mind to think."
                   </p>
                   <p>
-                    It gives me immense pleasure to welcome you to Indo American School, where we have been nurturing young minds for over two decades. Our school is not just an educational institution; it is a second home where students learn, grow, and transform into confident individuals ready to face the challenges of the modern world.
+                    It gives me immense pleasure to welcome you to Indo American School, where we have been nurturing young minds for over two decades. Our school is not just an educational institution; it is a sanctum where students discover their latent capabilities and transform into upright, compassionate citizens.
                   </p>
                   <p>
-                    At IAS, we believe that every child is unique and has the potential to excel. Our dedicated faculty, state-of-the-art infrastructure, and holistic approach to education ensure that students receive the best possible learning experience. We focus not only on academic excellence but also on developing character, creativity, and compassion.
+                    At IAS, we believe that every child arrives with unique promise. Our distinguished faculty, digitally equipped laboratories, and value-based pedagogy ensure that every student thrives in an environment of warmth, discipline, and scholarly curiosity.
                   </p>
                 </div>
-                <p className="font-display font-bold mt-6 text-lg">Mr. Bijender Kadian</p>
-                <p className="text-muted-foreground">Director, Indo American School</p>
+
+                <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
+                  <div>
+                    <h4 className="text-xl font-heading font-bold text-white">Mr. Bijender Kadian</h4>
+                    <p className="text-xs uppercase tracking-wider text-sky-400 font-semibold mt-0.5">Director & Founder, Indo American School</p>
+                  </div>
+                  <div className="w-12 h-12 rounded-full bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                    <Award size={24} />
+                  </div>
+                </div>
               </div>
-              <div className="order-1 lg:order-2">
-                <div className="aspect-[4/5] sm:aspect-square md:aspect-[4/3] lg:aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(0,0,0,0.3)] border-[8px] border-white/90 dark:border-slate-800/90 ring-1 ring-black/5 image-zoom">
-                  <img src={culturalImg} alt="Director & Campus" loading="lazy" className="w-full h-full object-cover" />
+
+              <div className="lg:col-span-5 order-1 lg:order-2">
+                <div className="relative mx-auto max-w-sm lg:max-w-none">
+                  <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 ring-1 ring-black/10">
+                    <img src={culturalImg} alt="Director & Campus" loading="lazy" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="absolute -top-4 -right-4 w-24 h-24 bg-sky-500/20 rounded-full blur-2xl pointer-events-none" />
                 </div>
               </div>
             </div>
@@ -259,39 +319,43 @@ const About = () => {
         </section>
 
         {/* Vision & Mission */}
-        <section id="vision-mission" className="py-16 bg-primary text-primary-foreground">
-          <div className="container-custom">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-4xl font-display font-bold">Our Vision & Mission</h2>
+        <section id="vision-mission" className="py-20 bg-[#0A0A0C] text-white relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] pointer-events-none" />
+          <div className="container-custom relative z-10">
+            <div className="text-center mb-14 max-w-2xl mx-auto">
+              <span className="text-sky-400 text-xs uppercase tracking-widest font-semibold">Institutional Cornerstones</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-bold mt-2">Our Vision & Mission</h2>
             </div>
+            
             <div className="grid md:grid-cols-2 gap-6 md:gap-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-primary-foreground/10 backdrop-blur-sm p-6 md:p-8 rounded-2xl"
+                className="glass-card bg-white/[0.03] border border-white/10 p-8 rounded-3xl hover:border-sky-400/40 transition-all hover:-translate-y-1"
               >
-                <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
-                  <Eye className="text-secondary-foreground" size={32} />
+                <div className="w-14 h-14 bg-gradient-to-br from-sky-400 via-sky-300 to-sky-400 text-slate-950 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-sky-500/20">
+                  <Eye size={28} />
                 </div>
-                <h3 className="text-xl md:text-2xl font-display font-bold mb-4">Our Vision</h3>
-                <p className="text-primary-foreground/90 text-sm md:text-base">
-                  To be a globally recognized center of educational excellence that produces confident, capable, and compassionate leaders who contribute positively to society. We envision a world where every student discovers their potential and uses it to make a meaningful difference.
+                <h3 className="text-xl md:text-2xl font-heading font-bold mb-3 text-white">Our Vision</h3>
+                <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                  To be a premier center of educational distinction that molds confident, morally upright, and intellectually profound individuals capable of navigating global challenges while upholding rich humanitarian ideals.
                 </p>
               </motion.div>
+
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="bg-primary-foreground/10 backdrop-blur-sm p-6 md:p-8 rounded-2xl"
+                className="glass-card bg-white/[0.03] border border-white/10 p-8 rounded-3xl hover:border-sky-400/40 transition-all hover:-translate-y-1"
               >
-                <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
-                  <Target className="text-secondary-foreground" size={32} />
+                <div className="w-14 h-14 bg-gradient-to-br from-sky-400 via-sky-300 to-sky-400 text-slate-950 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-sky-500/20">
+                  <Target size={28} />
                 </div>
-                <h3 className="text-xl md:text-2xl font-display font-bold mb-4">Our Mission</h3>
-                <p className="text-primary-foreground/90 text-sm md:text-base">
-                  To provide holistic education that develops intellectual, physical, emotional, and social capabilities of every student. We are committed to creating an inclusive learning environment that encourages curiosity, creativity, and critical thinking while instilling strong moral values.
+                <h3 className="text-xl md:text-2xl font-heading font-bold mb-3 text-white">Our Mission</h3>
+                <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                  To deliver learner-centric education that harmonizes scholastic mastery, physical vigor, creative expression, and ethical character, providing each student the tools to lead with integrity and purpose.
                 </p>
               </motion.div>
             </div>
@@ -299,27 +363,29 @@ const About = () => {
         </section>
 
         {/* Core Values */}
-        <section id="core-values" className="section-padding">
+        <section id="core-values" className="section-padding py-20 bg-[#0A0A0C] text-white">
           <div className="container-custom">
-            <div className="text-center mb-12">
-              <span className="text-secondary font-semibold text-sm uppercase tracking-wider">What We Stand For</span>
-              <h2 className="text-2xl md:text-4xl font-display font-bold mt-2">Our Core Values</h2>
+            <div className="text-center mb-14 max-w-xl mx-auto">
+              <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Guiding Pillars</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">Our Core Values</h2>
+              <p className="text-slate-300 text-sm mt-2">The enduring principles that define the ethos of Indo American School</p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {values.map((value, i) => (
-                <Tilt key={value.title} tiltMaxAngleX={10} tiltMaxAngleY={10} scale={1.02} transitionSpeed={2000}>
+                <Tilt key={value.title} tiltMaxAngleX={8} tiltMaxAngleY={8} scale={1.02} transitionSpeed={2000}>
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.9, y: 40 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ delay: i * 0.15, type: "spring", stiffness: 120, damping: 14 }}
-                    className="group bg-card h-full p-6 md:p-8 rounded-2xl shadow-sm border border-border hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 hover:-translate-y-2 transition-all duration-300 will-change-transform"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    className="group bg-white/[0.03] backdrop-blur-xl h-full p-7 rounded-2xl border border-white/10 shadow-sm hover:shadow-xl hover:border-sky-400/40 hover:-translate-y-1 transition-all duration-300"
                   >
-                    <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary transition-colors duration-300">
-                      <value.icon className="text-primary group-hover:text-white transition-colors duration-300" size={28} />
+                    <div className="w-12 h-12 bg-sky-500/10 border border-sky-400/25 rounded-xl flex items-center justify-center mb-5 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                      <value.icon className="text-sky-400 group-hover:text-slate-950 transition-colors" size={24} />
                     </div>
-                    <h3 className="text-lg md:text-xl font-display font-bold mb-2 group-hover:text-primary transition-colors duration-300">{value.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{value.description}</p>
+                    <h3 className="text-lg font-heading font-bold mb-2 text-white group-hover:text-sky-300 transition-colors">{value.title}</h3>
+                    <p className="text-slate-300/80 text-sm leading-relaxed">{value.description}</p>
                   </motion.div>
                 </Tilt>
               ))}
@@ -328,15 +394,16 @@ const About = () => {
         </section>
 
         {/* School Leadership */}
-        <section id="leadership" className="section-padding bg-muted/40 border-t border-border/50">
+        <section id="leadership" className="section-padding py-20 bg-[#070709] border-t border-white/10 text-white">
           <div className="container-custom">
-            <div className="text-center mb-12">
-              <span className="text-secondary font-semibold text-sm uppercase tracking-wider">Our Guides & Mentors</span>
-              <h2 className="text-2xl md:text-4xl font-display font-bold mt-2">School Leadership</h2>
-              <p className="text-muted-foreground mt-2 max-w-xl mx-auto text-sm md:text-base">
-                Meet the experienced leadership dedicated to shaping students' future with academic rigor and moral values.
+            <div className="text-center mb-14 max-w-xl mx-auto">
+              <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Academic Stewardship</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">School Leadership</h2>
+              <p className="text-slate-300 mt-2 text-sm">
+                Distinguished educators and mentors dedicated to cultivating intellectual brilliance.
               </p>
             </div>
+
             <div className="grid md:grid-cols-3 gap-8">
               {leadership.map((leader, i) => (
                 <motion.div
@@ -345,15 +412,16 @@ const About = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15 }}
-                  className="bg-card rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-lg transition-all"
+                  className="bg-white/[0.03] backdrop-blur-xl rounded-2xl overflow-hidden border border-white/10 shadow-xl hover:shadow-2xl hover:border-sky-400/40 transition-all group"
                 >
-                  <div className="aspect-[4/3] overflow-hidden bg-muted">
-                    <img src={leader.image} alt={leader.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                  <div className="aspect-[4/3] overflow-hidden bg-slate-900 relative">
+                    <img src={leader.image} alt={leader.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <div className="p-6 text-center">
-                    <h3 className="text-xl font-display font-bold">{leader.name}</h3>
-                    <p className="text-primary font-medium text-sm mt-1">{leader.role}</p>
-                    <p className="text-muted-foreground text-xs mt-1">{leader.qualification}</p>
+                    <h3 className="text-xl font-heading font-bold text-white">{leader.name}</h3>
+                    <p className="text-sky-400 font-semibold text-sm mt-1">{leader.role}</p>
+                    <p className="text-slate-400 text-xs mt-1.5 font-medium">{leader.qualification}</p>
                   </div>
                 </motion.div>
               ))}

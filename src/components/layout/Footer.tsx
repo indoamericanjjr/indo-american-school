@@ -8,34 +8,48 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-school-navy via-school-navy to-foreground text-primary-foreground relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent" />
-      <div className="absolute top-20 -right-32 w-96 h-96 bg-secondary/5 rounded-full blur-3xl" />
-      <div className="absolute -bottom-20 -left-32 w-80 h-80 bg-secondary/3 rounded-full blur-3xl" />
+    <footer className="bg-[#08080A] text-slate-200 relative overflow-hidden border-t border-white/10">
+      {/* Decorative Radial Ambient Glows */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-sky-400/40 to-transparent" />
+      <div className="absolute top-10 right-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Main Footer Content */}
-      <div className="container-custom pt-16 md:pt-20 lg:pt-24 pb-0 relative">
-        {/* Grid Section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 lg:gap-14 mb-12 md:mb-16">
-          {/* About Section */}
+      {/* Main Footer Grid */}
+      <div className="container-custom pt-16 md:pt-20 pb-12 relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 lg:gap-14">
+          {/* Institutional Identity */}
           <div className="flex flex-col space-y-5">
-            <div className="flex items-start gap-4 md:gap-3">
-              <img
-                src={logo}
-                alt="Indo American School Logo"
-                loading="lazy"
-                className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 object-contain"
-              />
-              <div className="flex-1 pt-1">
-                <h3 className="font-display text-lg md:text-xl font-bold leading-tight whitespace-nowrap">Indo American School</h3>
-                <p className="text-xs md:text-sm text-primary-foreground/60 mt-1">Excellence Since 2002</p>
+            <div className="flex items-center gap-3.5">
+              <div className="p-2 rounded-2xl bg-white/[0.03] border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] hover:border-sky-400/40 hover:bg-sky-400/[0.04] transition-all duration-300">
+                <img
+                  src={logo}
+                  alt="Indo American School Logo"
+                  loading="lazy"
+                  className="w-14 h-14 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
+                />
+              </div>
+              <div>
+                <h3 className="font-heading text-lg md:text-xl font-extrabold text-white leading-tight tracking-tight">
+                  INDO AMERICAN
+                </h3>
+                <p className="text-xs font-bold text-sky-400 tracking-wider uppercase mt-0.5">
+                  Senior Secondary School
+                </p>
               </div>
             </div>
-            <p className="text-primary-foreground/70 text-sm leading-relaxed pr-2">
-              A premier educational institution dedicated to nurturing young minds through quality education and holistic development.
+
+            <p className="text-slate-400 text-sm leading-relaxed pr-2">
+              Haryana's premier CBSE-affiliated co-educational senior secondary institution. Inspiring intellectual rigor, moral integrity, and global leadership since 2002.
             </p>
-            <div className="flex gap-3 pt-2">
+
+            {/* Accreditation Badge */}
+            <div className="inline-flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
+              <div className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+              <span>CBSE Affiliation: <strong className="text-white">530459</strong></span>
+            </div>
+
+            {/* Social Channels */}
+            <div className="flex gap-2.5 pt-1">
               {[
                 { Icon: Facebook, href: "https://www.facebook.com/indoamericanjjr/" },
                 { Icon: Instagram, href: "https://www.instagram.com/indo_american_school_jhajjar/" },
@@ -46,57 +60,38 @@ const Footer = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 md:w-11 md:h-11 bg-primary-foreground/10 hover:bg-secondary rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                  className="w-9 h-9 bg-white/5 hover:bg-sky-400 hover:text-slate-950 rounded-xl border border-white/10 flex items-center justify-center transition-all duration-300 hover:scale-110"
                 >
-                  <Icon size={18} />
+                  <Icon size={16} />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="flex flex-col space-y-5">
+          {/* Academic Portals & Exploration */}
+          <div className="flex flex-col space-y-4">
             <div>
-              <h4 className="font-display text-base md:text-lg font-bold mb-0.5">Quick Links</h4>
-              <div className="w-8 h-1 bg-gradient-to-r from-secondary to-secondary/50 rounded-full mt-3" />
+              <h4 className="font-heading text-base font-bold text-white tracking-wide uppercase text-xs">
+                Academics & Campus
+              </h4>
+              <div className="w-8 h-0.5 bg-sky-400 rounded-full mt-2" />
             </div>
-            <ul className="space-y-2.5 md:space-y-3">
-              {["About Us", "Academics", "Admissions", "Facilities", "Gallery", "Events", "Contact"].map((link) => (
-                <li key={link}>
-                  <Link
-                    to={`/${link.toLowerCase().replace(" ", "-")}`}
-                    className="text-primary-foreground/70 hover:text-secondary transition-all duration-300 text-sm md:text-sm font-medium flex items-center gap-2.5 group py-1.5 md:py-0"
-                  >
-                    <span className="w-1.5 h-1.5 bg-secondary/60 rounded-full group-hover:bg-secondary group-hover:scale-125 transition-all" />
-                    <span className="group-hover:translate-x-1 transition-transform">{link}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div className="flex flex-col space-y-5">
-            <div>
-              <h4 className="font-display text-base md:text-lg font-bold mb-0.5">Resources</h4>
-              <div className="w-8 h-1 bg-gradient-to-r from-secondary to-secondary/50 rounded-full mt-3" />
-            </div>
-            <ul className="space-y-2.5 md:space-y-3">
+            <ul className="space-y-2.5">
               {[
-                { name: "Online Fee Collection", path: "/admissions" },
-                { name: "Current Openings", path: "/teacher-applications" },
-                { name: "Fee Structure PDF", path: "/documents" },
-                { name: "CBSE Mandatory Disclosures", path: "/documents" },
-                { name: "Academic Programs", path: "/academics" },
-                { name: "Campus Facilities", path: "/facilities" },
-                { name: "Contact School", path: "/contact" }
+                { name: "About IAS Legacy", path: "/about" },
+                { name: "Curriculum & Streams", path: "/academics" },
+                { name: "STEM & Robotics Labs", path: "/facilities" },
+                { name: "Sports Infrastructure", path: "/facilities#sports" },
+                { name: "Campus Photo Gallery", path: "/gallery" },
+                { name: "Events & Annual Day", path: "/events" },
+                { name: "Latest Announcements", path: "/announcements" },
               ].map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.path}
-                    className="text-primary-foreground/70 hover:text-secondary transition-all duration-300 text-sm md:text-sm font-medium flex items-center gap-2.5 group py-1.5 md:py-0"
+                    className="text-slate-400 hover:text-sky-400 text-sm font-medium flex items-center gap-2 transition-all duration-200 group"
                   >
-                    <span className="w-1.5 h-1.5 bg-secondary/60 rounded-full group-hover:bg-secondary group-hover:scale-125 transition-all" />
+                    <span className="w-1.5 h-1.5 bg-sky-400/40 rounded-full group-hover:bg-sky-400 transition-colors" />
                     <span className="group-hover:translate-x-1 transition-transform">{link.name}</span>
                   </Link>
                 </li>
@@ -104,77 +99,108 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="flex flex-col space-y-5">
+          {/* Admissions & Compliance */}
+          <div className="flex flex-col space-y-4">
             <div>
-              <h4 className="font-display text-base md:text-lg font-bold mb-0.5">Contact Us</h4>
-              <div className="w-8 h-1 bg-gradient-to-r from-secondary to-secondary/50 rounded-full mt-3" />
+              <h4 className="font-heading text-base font-bold text-white tracking-wide uppercase text-xs">
+                Admissions & Compliance
+              </h4>
+              <div className="w-8 h-0.5 bg-sky-400 rounded-full mt-2" />
             </div>
-            <ul className="space-y-4">
-              <li className="flex gap-3 py-1.5 md:py-0">
-                <MapPin size={20} className="text-secondary shrink-0 flex-shrink-0 mt-0.5" />
-                <span className="text-primary-foreground/70 text-sm leading-relaxed">
-                  Indo American School, Agrasen Chowk, Jhajjar, Haryana - 124103
+            <ul className="space-y-2.5">
+              {[
+                { name: "Online Admission 2026-27", path: "/admissions" },
+                { name: "Fee Structure & Guidelines", path: "/documents" },
+                { name: "CBSE Mandatory Disclosures", path: "/documents" },
+                { name: "Faculty Recruitment / Careers", path: "/teacher-applications" },
+                { name: "Safety & Fire NOCs", path: "/documents" },
+                { name: "School Transport Routes", path: "/facilities#transport" },
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.path}
+                    className="text-slate-400 hover:text-sky-400 text-sm font-medium flex items-center gap-2 transition-all duration-200 group"
+                  >
+                    <span className="w-1.5 h-1.5 bg-sky-400/40 rounded-full group-hover:bg-sky-400 transition-colors" />
+                    <span className="group-hover:translate-x-1 transition-transform">{link.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* School Campus & Reach */}
+          <div className="flex flex-col space-y-4">
+            <div>
+              <h4 className="font-heading text-base font-bold text-white tracking-wide uppercase text-xs">
+                Campus Location
+              </h4>
+              <div className="w-8 h-0.5 bg-sky-400 rounded-full mt-2" />
+            </div>
+            <ul className="space-y-3.5 text-sm">
+              <li className="flex gap-3">
+                <MapPin size={18} className="text-sky-400 shrink-0 mt-0.5" />
+                <span className="text-slate-400 leading-relaxed">
+                  Agrasen Chowk / Talao Road, Jhajjar, Haryana — 124103
                 </span>
               </li>
-              <li className="py-1.5 md:py-0">
-                <a href="tel:+919813288030" className="flex gap-3 hover:text-secondary transition-all duration-300 group">
-                  <Phone size={20} className="text-secondary shrink-0 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                  <span className="text-primary-foreground/70 text-sm group-hover:text-secondary">+91 98132 88030</span>
+              <li>
+                <a href="tel:+919813288030" className="flex items-center gap-3 text-slate-400 hover:text-sky-400 transition-colors group">
+                  <Phone size={18} className="text-sky-400 shrink-0 group-hover:scale-110 transition-transform" />
+                  <span className="font-semibold">+91 98132 88030</span>
                 </a>
               </li>
-              <li className="py-1.5 md:py-0">
-                <a href="mailto:american.indo2@gmail.com" className="flex gap-3 hover:text-secondary transition-all duration-300 group">
-                  <Mail size={20} className="text-secondary shrink-0 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                  <span className="text-primary-foreground/70 text-sm group-hover:text-secondary break-all">american.indo2@gmail.com</span>
+              <li>
+                <a href="mailto:american.indo2@gmail.com" className="flex items-center gap-3 text-slate-400 hover:text-sky-400 transition-colors group break-all">
+                  <Mail size={18} className="text-sky-400 shrink-0 group-hover:scale-110 transition-transform" />
+                  <span>american.indo2@gmail.com</span>
                 </a>
               </li>
             </ul>
 
-            {/* School Timings Box */}
-            <div className="mt-3 p-3 md:p-4 bg-primary-foreground/5 hover:bg-primary-foreground/8 rounded-lg border border-primary-foreground/15 hover:border-secondary/30 transition-all duration-300">
-              <h5 className="font-semibold text-xs md:text-sm mb-2 text-primary-foreground">School Timings</h5>
-              <div className="space-y-1">
-                <p className="text-xs text-primary-foreground/70">Monday - Saturday</p>
-                <p className="text-xs font-medium text-secondary">8:00 AM - 2:30 PM</p>
+            {/* School Hours Pill */}
+            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-slate-400 font-medium">Class Timings</span>
+                <span className="text-sky-400 font-bold">8:00 AM – 2:30 PM</span>
               </div>
-              <div className="space-y-1 mt-2 pt-2 border-t border-primary-foreground/10">
-                <p className="text-xs text-primary-foreground/70">Office Hours</p>
-                <p className="text-xs font-medium text-secondary">9:00 AM - 4:00 PM</p>
+              <div className="flex items-center justify-between text-xs pt-1 border-t border-white/5">
+                <span className="text-slate-400 font-medium">Office Desk</span>
+                <span className="text-slate-200 font-semibold">9:00 AM – 4:00 PM</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Premium Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-primary-foreground/20 to-transparent -mt-4 md:-mt-6 lg:-mt-8" />
+      {/* Bottom Legal & Copyright Bar */}
+      <div className="border-t border-white/10 bg-[#050507] py-4">
+        <div className="container-custom flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p className="font-medium text-center sm:text-left">
+            © 2026 Indo American School Jhajjar. All rights reserved.
+          </p>
 
-      {/* Bottom Section */}
-      <div className="container-custom py-2 md:py-3 lg:py-4">
-        {/* Links and Copyright Container */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 md:gap-3">
-          {/* Left: Copyright - Center Aligned Text */}
-          <div className="flex-1 text-center">
-            <p className="text-xs md:text-sm text-primary-foreground/70 font-medium tracking-normal">
-              © 2026 Indo American School. All rights reserved.
-            </p>
-            <p className="text-xs text-primary-foreground/50 font-medium mt-2">
-              Designed and Developed by Pratikk Yadav (Punit) | +91 8307224756 | 2024 Pass Out
-            </p>
+          <div className="flex items-center gap-4 flex-wrap justify-center">
+            <Link to="/privacy" className="hover:text-sky-400 transition-colors">Privacy Policy</Link>
+            <span className="text-white/20">•</span>
+            <Link to="/terms" className="hover:text-sky-400 transition-colors">Terms of Service</Link>
+            <span className="text-white/20">•</span>
+            <Link to="/documents" className="hover:text-sky-400 transition-colors">Mandatory Disclosures</Link>
+            <span className="text-white/20">•</span>
+            <Link to="/admin" target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors font-semibold">
+              Staff Portal
+            </Link>
           </div>
 
-          {/* Right: Policy Links */}
-          <div className="flex justify-center lg:justify-end gap-4 md:gap-6 text-xs md:text-sm flex-wrap">
-            <Link to="/privacy" className="text-primary-foreground/70 hover:text-secondary transition-all duration-300 font-medium hover:underline">Privacy Policy</Link>
-            <span className="text-primary-foreground/30">|</span>
-            <Link to="/terms" className="text-primary-foreground/70 hover:text-secondary transition-all duration-300 font-medium hover:underline">Terms & Conditions</Link>
-            <span className="text-primary-foreground/30">|</span>
-            <Link to="/admin" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/70 hover:text-secondary transition-all duration-300 font-medium hover:underline">Admin Portal</Link>
-          </div>
+          <button
+            onClick={scrollToTop}
+            aria-label="Scroll to top of page"
+            className="w-8 h-8 rounded-full bg-white/5 hover:bg-sky-400 hover:text-slate-950 border border-white/10 flex items-center justify-center transition-all duration-300"
+          >
+            <ArrowUp size={14} />
+          </button>
         </div>
       </div>
-
     </footer>
   );
 };

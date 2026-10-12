@@ -18,9 +18,9 @@ const BackToTop = () => {
     <button
       onClick={scrollToTop}
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 w-12 h-12 bg-secondary text-secondary-foreground rounded-full shadow-lg flex items-center justify-center hover:bg-secondary/90 transition-colors z-50"
+      className="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 font-black rounded-full shadow-lg shadow-sky-400/25 border border-white/20 flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 cursor-pointer"
     >
-      <ArrowUp />
+      <ArrowUp size={20} className="stroke-[2.5]" />
     </button>
   ) : null;
 };

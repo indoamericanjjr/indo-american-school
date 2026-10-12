@@ -443,9 +443,6 @@ const Admin = () => {
           <p className="text-xs text-muted-foreground font-medium">
             © 2026 Indo American School. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground">
-            Designed & Developed by Pratikk Yadav aka Punit and Team • +91 8307224756 • 2024 Passout
-          </p>
         </div>
       </div>
     );
@@ -2078,9 +2075,6 @@ const Admin = () => {
         <div className="container mx-auto px-4 text-center">
           <p className="text-sm text-muted-foreground">
             © 2026 Indo American School. All rights reserved.
-          </p>
-          <p className="text-xs text-muted-foreground mt-1">
-            Designed & Developed by Pratikk Yadav and Team • +91 8307224756 • 2024 Passout
           </p>
         </div>
       </footer>

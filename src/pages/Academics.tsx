@@ -190,38 +190,45 @@ const Academics = () => {
         </script>
       </Helmet>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary via-primary/90 to-primary-dark py-24 overflow-hidden border-b-[8px] border-secondary/20 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] z-10">
-        <motion.div 
-          className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0aDR2MWgtNHYtMXptMC0yaDF2NGgtMXYtNHptMi0yaDF2MWgtMXYtMXptLTIgMGgxdjFoLTF2LTF6bTIgMmgxdjFoLTF2LTF6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"
-          style={{ y: yParallax }}
-        />
-        <div className="container-custom text-center text-primary-foreground relative z-10">
+      <section className="relative min-h-[50vh] md:min-h-[56vh] flex items-center justify-center overflow-hidden bg-[#0A0A0C] py-20">
+        <div className="absolute inset-0 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.04] pointer-events-none" />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/15 rounded-full blur-[130px] pointer-events-none" />
+        
+        <div className="container-custom text-center text-white relative z-10 max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <Badge className="mb-4 bg-accent text-accent-foreground">CBSE Affiliated</Badge>
-            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">Academic Excellence</h1>
-            <p className="text-xl md:text-2xl text-primary-foreground/80 max-w-3xl mx-auto">
-              Nurturing minds, building futures through comprehensive education from Pre-Primary to Senior Secondary
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-[0.2em] font-semibold mb-5 shadow-inner">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              CBSE Affiliation #530459 • Nursery to Grade XII
+            </div>
+            
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight mb-5">
+              Scholastic <span className="ice-gradient-text">Excellence</span> & Innovation
+            </h1>
+            
+            <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
+              Nurturing inquiring minds, intellectual bravery, and character fortitude through modern pedagogy from Pre-Primary through Senior Secondary.
             </p>
           </motion.div>
+
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="mt-10 flex flex-wrap justify-center gap-6"
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto"
           >
             {[
-              { icon: BookOpen, label: "CBSE Curriculum", value: "Classes I-XII" },
-              { icon: Users, label: "Expert Faculty", value: "50+ Teachers" },
-              { icon: Trophy, label: "Board Results", value: "100% Pass Rate" },
+              { icon: BookOpen, label: "CBSE Curriculum", value: "Classes I – XII" },
+              { icon: Users, label: "Distinguished Mentors", value: "50+ Faculty Members" },
+              { icon: Trophy, label: "Board Results", value: "100% Pass Record" },
             ].map((stat, i) => (
-              <div key={i} className="bg-background/10 backdrop-blur-sm rounded-xl px-6 py-4 text-center">
-                <stat.icon className="w-8 h-8 mx-auto mb-2 text-accent" />
-                <p className="text-sm text-primary-foreground/70">{stat.label}</p>
-                <p className="font-bold text-lg">{stat.value}</p>
+              <div key={i} className="glass-card bg-white/[0.03] border border-white/10 rounded-2xl p-4 text-center hover:border-sky-400/40 transition-colors">
+                <stat.icon className="w-6 h-6 mx-auto mb-2 text-sky-400" />
+                <p className="text-xs text-slate-400 font-medium">{stat.label}</p>
+                <p className="font-heading font-bold text-lg text-white mt-0.5">{stat.value}</p>
               </div>
             ))}
           </motion.div>
@@ -229,103 +236,119 @@ const Academics = () => {
       </section>
 
       {/* Curriculum Levels */}
-      <section id="curriculum-structure" className="section-padding bg-background">
+      <section id="curriculum-structure" className="section-padding py-20 bg-[#0A0A0C] text-white">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-14 max-w-2xl mx-auto"
           >
-            <h2 className="section-title">Our Curriculum Structure</h2>
-            <p className="section-subtitle mx-auto text-center">Comprehensive education pathway from early years to higher secondary</p>
+            <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Academic Framework</span>
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
+              Our Curriculum Structure
+            </h2>
+            <p className="text-slate-300 text-sm mt-2">
+              A meticulously sequenced educational journey cultivating intellect, creative inquiry, and analytical competence.
+            </p>
           </motion.div>
 
           <Tabs defaultValue="Pre-Primary" className="w-full">
-            <TabsList className="flex flex-wrap justify-center gap-2 mb-8 bg-transparent h-auto">
+            <TabsList className="flex flex-wrap justify-center gap-2 mb-10 bg-transparent h-auto p-0">
               {curriculumLevels.map((level) => (
                 <TabsTrigger 
                   key={level.level} 
                   value={level.level}
-                  className="px-6 py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full"
+                  className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all data-[state=active]:bg-sky-400 data-[state=active]:text-slate-950 data-[state=active]:shadow-lg border border-white/15 text-slate-300 hover:text-white"
                 >
                   {level.level}
                 </TabsTrigger>
               ))}
             </TabsList>
+            
             {curriculumLevels.map((level) => (
               <TabsContent key={level.level} value={level.level}>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="grid lg:grid-cols-3 gap-8"
+                  className="grid lg:grid-cols-3 gap-6"
                 >
-                  <Card className="lg:col-span-2">
-                    <CardHeader>
+                  <Card className="lg:col-span-2 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl text-white">
+                    <CardHeader className="pb-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                          <GraduationCap className="w-8 h-8 text-primary" />
+                        <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center shrink-0">
+                          <GraduationCap className="w-7 h-7 text-sky-400" />
                         </div>
                         <div>
-                          <CardTitle className="text-2xl">{level.level} ({level.grades})</CardTitle>
-                          <p className="text-muted-foreground">Age Group: {level.age}</p>
+                          <CardTitle className="text-2xl font-heading font-bold text-white">
+                            {level.level} <span className="text-sky-400 font-normal text-lg">({level.grades})</span>
+                          </CardTitle>
+                          <p className="text-xs uppercase tracking-wider text-slate-400 font-medium mt-0.5">Target Age Group: {level.age}</p>
                         </div>
                       </div>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground mb-6">{level.description}</p>
-                      <h4 className="font-semibold mb-3">Subjects Offered:</h4>
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {level.subjects.map((subject, i) => (
-                          <Badge key={i} variant="secondary">{subject}</Badge>
-                        ))}
+                    <CardContent className="space-y-6">
+                      <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        {level.description}
+                      </p>
+                      
+                      <div>
+                        <h4 className="text-xs uppercase tracking-wider font-bold text-white mb-3">Subjects & Disciplines:</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {level.subjects.map((subject, i) => (
+                            <span key={i} className="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-200">
+                              {subject}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                      <h4 className="font-semibold mb-3">Key Highlights:</h4>
-                      <ul className="grid sm:grid-cols-2 gap-2">
-                        {level.highlights.map((highlight, i) => (
-                          <li key={i} className="flex items-center gap-2 text-muted-foreground">
-                            <CheckCircle className="w-4 h-4 text-green-500" />
-                            {highlight}
-                          </li>
-                        ))}
-                      </ul>
+
+                      <div>
+                        <h4 className="text-xs uppercase tracking-wider font-bold text-white mb-3">Program Highlights:</h4>
+                        <ul className="grid sm:grid-cols-2 gap-2.5">
+                          {level.highlights.map((highlight, i) => (
+                            <li key={i} className="flex items-center gap-2 text-sm text-slate-300 font-medium">
+                              <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                              {highlight}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </CardContent>
                   </Card>
-                  <Card className="bg-gradient-to-br from-accent/10 to-accent/5">
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                        <Target className="w-5 h-5 text-accent" />
-                        Learning Outcomes
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <div className="space-y-3">
-                        <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                            <span className="text-primary font-bold text-sm">1</span>
-                          </div>
-                          <p className="text-sm text-muted-foreground">Strong foundation in core subjects</p>
-                        </div>
-                        <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                            <span className="text-primary font-bold text-sm">2</span>
-                          </div>
-                          <p className="text-sm text-muted-foreground">Development of critical thinking skills</p>
-                        </div>
-                        <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                            <span className="text-primary font-bold text-sm">3</span>
-                          </div>
-                          <p className="text-sm text-muted-foreground">Holistic personality development</p>
-                        </div>
-                        <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                            <span className="text-primary font-bold text-sm">4</span>
-                          </div>
-                          <p className="text-sm text-muted-foreground">Preparation for next academic level</p>
-                        </div>
+
+                  <Card className="bg-[#121217] text-white border border-sky-400/30 rounded-2xl shadow-xl flex flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-center gap-2 mb-4">
+                        <Target className="w-5 h-5 text-sky-400" />
+                        <h3 className="text-lg font-heading font-bold text-white">Target Learning Outcomes</h3>
                       </div>
-                    </CardContent>
+                      <div className="space-y-3.5 mt-6">
+                        {[
+                          "Mastery of fundamental academic competencies",
+                          "Analytical reasoning and problem-solving agility",
+                          "Confident self-expression and bilingual proficiency",
+                          "Preparation for competitive entrance benchmarks"
+                        ].map((outcome, idx) => (
+                          <div key={idx} className="flex items-start gap-3">
+                            <div className="w-6 h-6 rounded-full bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 text-sky-400 text-xs font-bold mt-0.5">
+                              {idx + 1}
+                            </div>
+                            <p className="text-sm text-slate-300 leading-snug">{outcome}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-6 mt-6 border-t border-white/10">
+                      <a 
+                        href="/admissions"
+                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
+                      >
+                        Enroll In This Grade
+                        <ArrowRight size={14} />
+                      </a>
+                    </div>
                   </Card>
                 </motion.div>
               </TabsContent>
@@ -335,16 +358,21 @@ const Academics = () => {
       </section>
 
       {/* Special Programs */}
-      <section id="special-programs" className="section-padding bg-muted/50">
+      <section id="special-programs" className="section-padding py-20 bg-[#070709] border-y border-white/10 text-white">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-14 max-w-2xl mx-auto"
           >
-            <h2 className="section-title">Special Academic Programs</h2>
-            <p className="section-subtitle mx-auto text-center">Beyond regular curriculum - enrichment programs for holistic development</p>
+            <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Enrichment Curriculum</span>
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
+              Specialized Academic Programs
+            </h2>
+            <p className="text-slate-300 text-sm mt-2">
+              Going beyond conventional syllabi to equip students with future-ready skills, competitive acumen, and creative mastery.
+            </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -354,21 +382,23 @@ const Academics = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.08 }}
               >
-                <Card className="h-full hover:shadow-lg transition-shadow group">
+                <Card className="h-full bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-sky-400/40 hover:shadow-xl transition-all group rounded-2xl">
                   <CardHeader>
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                      <program.icon className="w-7 h-7 text-primary" />
+                    <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center mb-4 group-hover:bg-sky-400 transition-colors">
+                      <program.icon className="w-6 h-6 text-sky-400 group-hover:text-slate-950 transition-colors" />
                     </div>
-                    <CardTitle className="text-xl">{program.title}</CardTitle>
+                    <CardTitle className="text-xl font-heading font-bold text-white group-hover:text-sky-300 transition-colors">
+                      {program.title}
+                    </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground mb-4">{program.description}</p>
-                    <ul className="space-y-2">
+                    <p className="text-slate-300 text-sm leading-relaxed mb-4">{program.description}</p>
+                    <ul className="space-y-2 pt-2 border-t border-white/10">
                       {program.features.map((feature, j) => (
-                        <li key={j} className="flex items-center gap-2 text-sm">
-                          <ArrowRight className="w-4 h-4 text-accent" />
+                        <li key={j} className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                          <ArrowRight className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                           {feature}
                         </li>
                       ))}
@@ -382,36 +412,40 @@ const Academics = () => {
       </section>
 
       {/* Achievements */}
-      <section id="academic-achievements" className="section-padding bg-primary text-primary-foreground">
-        <div className="container-custom">
+      <section id="academic-achievements" className="section-padding py-20 bg-[#0A0A0C] text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] pointer-events-none" />
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-14 max-w-2xl mx-auto"
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Our Academic Achievements</h2>
-            <p className="text-xl text-primary-foreground/80">Celebrating excellence and success of our students</p>
+            <span className="text-sky-400 text-xs uppercase tracking-widest font-semibold">Honors & Accolades</span>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mt-2 text-white">Our Academic Achievements</h2>
+            <p className="text-slate-300 text-sm mt-2">Celebrating our scholars whose hard work and relentless dedication make us proud.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {achievements.map((achievement, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-background/10 backdrop-blur-sm rounded-2xl p-6 border border-primary-foreground/10"
+                transition={{ delay: i * 0.08 }}
+                className="glass-card bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-sky-400/40 transition-all hover:-translate-y-1"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center shrink-0">
-                    <achievement.icon className="w-6 h-6 text-accent-foreground" />
+                  <div className="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0 text-sky-400">
+                    <achievement.icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <Badge variant="secondary" className="mb-2">{achievement.year}</Badge>
-                    <h3 className="font-bold text-lg mb-1">{achievement.title}</h3>
-                    <p className="text-primary-foreground/70 text-sm">{achievement.description}</p>
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-400/25 mb-2">
+                      {achievement.year}
+                    </span>
+                    <h3 className="font-heading font-bold text-lg text-white mb-1">{achievement.title}</h3>
+                    <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">{achievement.description}</p>
                   </div>
                 </div>
               </motion.div>
@@ -420,86 +454,45 @@ const Academics = () => {
         </div>
       </section>
 
-      {/* Faculty - Commented out for now */}
-      {/*
-      <section className="section-padding bg-background">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="section-title">Our Expert Faculty</h2>
-            <p className="section-subtitle mx-auto text-center">Dedicated educators committed to student success</p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {facultyDepartments.map((dept, i) => (
-              <motion.div
-                key={dept.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-              >
-                <Card className="h-full">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg">{dept.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-muted-foreground" />
-                      <span>{dept.teachers} Teachers</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <GraduationCap className="w-4 h-4 text-muted-foreground" />
-                      <span>Head: {dept.head}</span>
-                    </div>
-                    <p className="text-muted-foreground pt-2 border-t">{dept.subjects}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-      */}
-
       {/* Daily Schedule */}
-      <section id="daily-schedule" className="section-padding bg-muted/50">
+      <section id="daily-schedule" className="section-padding py-20 bg-[#070709] border-t border-white/10 text-white">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-14 max-w-xl mx-auto"
           >
-            <h2 className="section-title">Daily School Schedule</h2>
-            <p className="section-subtitle mx-auto text-center">A balanced day of learning and activities</p>
+            <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Campus Routine</span>
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
+              Daily School Schedule
+            </h2>
+            <p className="text-slate-300 text-sm mt-2">A balanced rhythm of rigorous academics, athletic exercise, and rejuvenation.</p>
           </motion.div>
 
           <div className="max-w-3xl mx-auto">
             <div className="relative">
-              <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-primary/20"></div>
+              <div className="absolute left-7 top-0 bottom-0 w-0.5 bg-white/10"></div>
               {dailySchedule.map((item, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="relative flex items-start gap-6 pb-8 last:pb-0"
+                  transition={{ delay: i * 0.08 }}
+                  className="relative flex items-start gap-5 pb-7 last:pb-0"
                 >
-                  <div className="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-lg">
-                    <Clock className="w-6 h-6 text-primary-foreground" />
+                  <div className="relative z-10 w-14 h-14 rounded-2xl bg-[#121217] text-sky-400 border border-sky-400/30 flex items-center justify-center shrink-0 shadow-lg">
+                    <Clock className="w-6 h-6" />
                   </div>
-                  <div className="bg-card rounded-xl p-5 shadow-sm border border-border flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <Badge>{item.time}</Badge>
-                      <h3 className="font-semibold">{item.activity}</h3>
+                  <div className="bg-white/[0.03] backdrop-blur-xl rounded-2xl p-5 shadow-lg border border-white/10 flex-1 hover:border-sky-400/40 transition-colors text-white">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <h3 className="font-heading font-bold text-base text-white">{item.activity}</h3>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-400/25">
+                        {item.time}
+                      </span>
                     </div>
-                    <p className="text-muted-foreground text-sm">{item.description}</p>
+                    <p className="text-slate-400 text-xs sm:text-sm">{item.description}</p>
                   </div>
                 </motion.div>
               ))}
@@ -509,25 +502,29 @@ const Academics = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-accent to-accent/80">
-        <div className="container-custom text-center">
+      <section className="py-20 bg-[#0A0A0C] text-white relative overflow-hidden border-t border-white/10">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-sky-500/15 rounded-full blur-[140px] pointer-events-none" />
+        <div className="container-custom text-center relative z-10 max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-accent-foreground mb-4">
-              Ready to Join Our Academic Journey?
+            <span className="inline-block px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-4">
+              Admissions Open 2026-27
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white mb-4">
+              Begin Your Child's Journey of <span className="ice-gradient-text">Excellence</span>
             </h2>
-            <p className="text-xl text-accent-foreground/80 mb-8 max-w-2xl mx-auto">
-              Give your child the gift of quality education at Indo American School
+            <p className="text-slate-300 text-sm sm:text-base mb-8 max-w-xl mx-auto">
+              Give your child the distinct advantage of modern pedagogy, experienced mentorship, and values that last a lifetime.
             </p>
             <a 
               href="/admissions" 
-              className="inline-flex items-center gap-2 bg-background text-foreground px-8 py-4 rounded-full font-semibold hover:bg-background/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 px-8 py-3.5 rounded-full font-black text-sm uppercase tracking-wider shadow-lg shadow-sky-500/20 hover:scale-105 transition-all"
             >
-              Apply for Admission
-              <ArrowRight className="w-5 h-5" />
+              Apply For Admission 2026-27
+              <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
         </div>

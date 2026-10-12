@@ -9,57 +9,50 @@ import {
   Dumbbell,
   Palette,
   Bus,
-  ArrowRight
+  ArrowRight,
+  Sparkles
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const library = "/uploads/library.jpg";
 
-
-
 const facilities = [
   {
     icon: Microscope,
     title: "Science Labs",
-    description: "Well-equipped Physics, Chemistry, and Biology laboratories with modern equipment.",
+    description: "Fully equipped Physics, Chemistry, and Biology laboratories with advanced apparatus.",
     image: "/uploads/240_F_409195861_3JFdY7kvxO5GFV2zsrvlXEv5p6dYHBpB.jpg",
-    gradient: "from-blue-500 to-cyan-500",
   },
   {
     icon: Monitor,
     title: "Computer Lab",
-    description: "State-of-the-art computer lab with high-speed internet and latest software.",
+    description: "High-speed networked computing lab equipped with modern software and coding platforms.",
     image: "/uploads/240_F_274385444_M9wwLkwPTAYj8qtmEB5MLLcuA88OQLec.jpg",
-    gradient: "from-green-500 to-emerald-500",
   },
   {
     icon: BookOpen,
-    title: "Library",
-    description: "Extensive collection of books, periodicals, and digital resources.",
+    title: "Rich Library",
+    description: "Extensive repository of 10,000+ volumes, scientific journals, and quiet research bays.",
     image: library,
-    gradient: "from-amber-500 to-orange-500",
   },
   {
     icon: Dumbbell,
     title: "Sports Complex",
-    description: "Outdoor and indoor sports facilities including cricket, basketball, and athletics.",
+    description: "Multi-acre grounds for cricket, basketball, track & field, and professional physical training.",
     image: "/uploads/DSC_1060.JPG",
-    gradient: "from-red-500 to-pink-500",
   },
   {
     icon: Palette,
-    title: "Art Studio",
-    description: "Creative space for painting, drawing, crafts, and artistic activities.",
+    title: "Fine Arts Studio",
+    description: "Creative studio for oil painting, clay sculpture, traditional crafts, and music expression.",
     image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400",
-    gradient: "from-pink-500 to-rose-500",
   },
   {
     icon: Bus,
-    title: "Transport",
-    description: "Safe and reliable bus service covering all major routes.",
+    title: "Fleet Transport",
+    description: "Safe, GPS-tracked school bus fleet with speed governors covering all major district routes.",
     image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400",
-    gradient: "from-indigo-500 to-blue-500",
   },
 ];
 
@@ -69,7 +62,7 @@ const containerVariants: any = {
     opacity: 1,
     transition: {
       staggerChildren: 0.1,
-      delayChildren: 0.3
+      delayChildren: 0.2
     }
   }
 };
@@ -79,7 +72,7 @@ const itemVariants: any = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" }
+    transition: { duration: 0.5, ease: "easeOut" }
   }
 };
 
@@ -88,37 +81,37 @@ const FacilitiesSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="section-padding bg-slate-900/10 relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 pattern-dots opacity-15" />
+    <section ref={ref} className="py-20 md:py-28 bg-[#0A0A0C] relative overflow-hidden text-white">
+      {/* Background Pattern & Glows */}
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(56,189,248,0.1)_1px,transparent_1px)] [background-size:28px_28px] opacity-25 pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="container-custom relative">
+      <div className="container-custom relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-10 md:mb-16"
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="text-center mb-12 md:mb-16"
         >
-          <div className="section-label mx-auto w-fit">
-            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-            Our Facilities
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-400 text-xs uppercase tracking-[0.2em] font-bold mb-4 shadow-inner mx-auto">
+            <Sparkles size={13} />
+            Infrastructure & Amenities
           </div>
-          <h2 className="section-title text-3xl sm:text-4xl md:text-5xl">
-            World-Class <span className="text-gradient block sm:inline mt-1 sm:mt-0">Infrastructure</span>
+          <h2 className="font-heading font-extrabold text-white text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight mb-4">
+            World-Class <span className="ice-gradient-text font-black">Campus Spaces</span>
           </h2>
-          <p className="section-subtitle mx-auto text-sm sm:text-base px-4">
-            Our campus is equipped with modern facilities to provide the best learning environment
-            and support the overall development of our students.
+          <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed px-4">
+            Purpose-built 15+ acre architectural facilities designed to foster scientific inquiry, athletic grit, artistic passion, and collaborative mastery.
           </p>
         </motion.div>
 
-        {/* Facilities Container - Horizontal scroll on mobile, Grid on desktop */}
+        {/* Facilities Bento Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="flex overflow-x-auto snap-x snap-mandatory pb-8 pt-4 -mx-4 px-4 sm:mx-0 sm:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 hide-scrollbar md:overflow-visible md:pb-0 md:pt-0"
+          className="flex overflow-x-auto snap-x snap-mandatory pb-8 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 hide-scrollbar md:overflow-visible md:pb-0 pt-0"
         >
           {facilities.map((facility) => (
             <motion.div
@@ -127,39 +120,37 @@ const FacilitiesSection = () => {
               className="group min-w-[280px] w-[85vw] sm:min-w-[320px] sm:w-[320px] md:w-auto snap-center shrink-0"
             >
               <Link to="/facilities" className="block h-full">
-                <div className="rounded-[2rem] overflow-hidden shadow-[0_18px_60px_rgba(15,23,42,0.08)] transition-all duration-500 border border-slate-200/80 bg-white/95 hover:-translate-y-2 hover:shadow-[0_30px_90px_rgba(15,23,42,0.12)] h-full flex flex-col">
+                <div className="rounded-3xl overflow-hidden shadow-xl transition-all duration-300 border border-white/10 bg-white/[0.035] backdrop-blur-xl hover:-translate-y-1.5 hover:shadow-2xl hover:border-sky-400/40 hover:bg-white/[0.06] h-full flex flex-col">
                   {/* Image Container */}
-                  <div className="relative h-48 md:h-56 overflow-hidden">
+                  <div className="relative h-48 md:h-56 overflow-hidden bg-slate-900">
                     <img
                       src={facility.image}
                       alt={facility.title}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/40 to-transparent" />
 
                     {/* Icon Badge */}
-                    <div
-                      className={`absolute bottom-4 left-4 w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br ${facility.gradient} rounded-2xl flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:-rotate-6 transition-all duration-300 ring-2 ring-white/20`}
-                    >
-                      <facility.icon className="text-white w-5 h-5 md:w-6 md:h-6" />
+                    <div className="absolute bottom-4 left-4 w-12 h-12 bg-[#0A0A0C]/90 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-sky-400 group-hover:text-slate-950 transition-all duration-300 border border-white/15">
+                      <facility.icon className="text-sky-400 group-hover:text-slate-950 w-5 h-5 transition-colors" />
                     </div>
                   </div>
 
                   {/* Content */}
-                  <div className="p-5 md:p-6 flex-1 flex flex-col bg-white">
-                    <h3 className="font-display font-bold text-lg md:text-xl text-slate-950 mb-2 group-hover:text-sky-600 transition-colors">
+                  <div className="p-5 md:p-6 flex-1 flex flex-col">
+                    <h3 className="font-heading font-bold text-lg md:text-xl text-white mb-2 group-hover:text-sky-400 transition-colors">
                       {facility.title}
                     </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed flex-1">
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed flex-1">
                       {facility.description}
                     </p>
-                    <div className="mt-4 md:mt-6 flex items-center gap-2 text-slate-900 text-sm font-semibold transition-all">
-                      <span className="px-3 py-1.5 rounded-2xl bg-sky-50 text-sky-700 backdrop-blur-sm border border-sky-100">
-                        Explore Facility
+                    <div className="mt-5 flex items-center justify-between pt-4 border-t border-white/10 text-xs font-bold text-slate-300">
+                      <span className="group-hover:text-sky-400 transition-colors">
+                        Explore Space
                       </span>
-                      <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center transition-colors group-hover:bg-sky-600 group-hover:text-white">
-                        <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                      <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                        <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                       </div>
                     </div>
                   </div>
@@ -169,35 +160,33 @@ const FacilitiesSection = () => {
           ))}
         </motion.div>
 
-        {/* CSS for hiding scrollbar specifically for this section */}
-        <style dangerouslySetInnerHTML={{__html: `
-          .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-          }
-          .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-          }
-        `}} />
-
         {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-center mt-6 md:mt-12"
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="text-center mt-10 md:mt-14"
         >
-          <Button asChild size="lg" variant="outline" className="rounded-full group shadow-md hover:shadow-lg w-full sm:w-auto py-6 md:py-5 border-slate-200 dark:border-slate-800">
-            <Link to="/facilities" className="flex items-center gap-2 text-base md:text-sm">
-              Discover All Facilities
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+          <Button asChild size="lg" variant="outline" className="rounded-full group shadow-md hover:shadow-lg w-full sm:w-auto py-6 md:py-5 border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-sm backdrop-blur-md">
+            <Link to="/facilities" className="flex items-center gap-2">
+              <span>Discover All Campus Facilities</span>
+              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
         </motion.div>
       </div>
+
+      <style dangerouslySetInnerHTML={{__html: `
+        .hide-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .hide-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}} />
     </section>
   );
 };
 
 export default memo(FacilitiesSection);
-

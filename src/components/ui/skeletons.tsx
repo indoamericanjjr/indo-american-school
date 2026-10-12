@@ -8,9 +8,9 @@ export function HeroSkeleton() {
       <Skeleton className="absolute inset-0 w-full h-full" />
 
       {/* Gradient overlays (invisible but maintain structure) */}
-      <div className="absolute inset-0 bg-gradient-to-r from-school-navy/95 via-primary/85 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-school-navy/60 via-transparent to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-school-navy/30 to-transparent h-40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0C]/95 via-sky-950/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/80 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0C]/40 to-transparent h-40" />
 
       {/* Content Skeleton */}
       <div className="relative h-full container-custom flex items-center">
@@ -100,11 +100,11 @@ export function AboutSkeleton() {
 // Stats Section Skeleton
 export function StatsSkeleton() {
   return (
-    <section className="py-12 bg-muted">
+    <section className="py-12 bg-[#0A0A0C]">
       <div className="container-custom">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 -mt-8 md:-mt-16">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-card p-4 md:p-6 rounded-2xl shadow-sm border border-border">
+            <div key={i} className="bg-white/[0.03] backdrop-blur-xl p-4 md:p-6 rounded-2xl shadow-sm border border-white/10">
               <Skeleton className="w-12 h-12 rounded-full mx-auto mb-3" />
               <Skeleton className="h-8 w-16 mx-auto mb-2" />
               <Skeleton className="h-4 w-20 mx-auto" />
@@ -119,7 +119,7 @@ export function StatsSkeleton() {
 // Gallery Section Skeleton
 export function GallerySkeleton() {
   return (
-    <section className="section-padding">
+    <section className="section-padding bg-[#070709]">
       <div className="container-custom">
         {/* Header */}
         <div className="text-center mb-12">
@@ -154,7 +154,7 @@ export function GallerySkeleton() {
 // Testimonials Section Skeleton
 export function TestimonialsSkeleton() {
   return (
-    <section className="section-padding bg-muted">
+    <section className="section-padding bg-[#0A0A0C]">
       <div className="container-custom">
         {/* Header */}
         <div className="text-center mb-12">
@@ -166,7 +166,7 @@ export function TestimonialsSkeleton() {
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-card p-6 rounded-2xl shadow-sm border border-border">
+            <div key={i} className="bg-white/[0.03] backdrop-blur-xl p-6 rounded-2xl shadow-sm border border-white/10">
               <div className="flex items-center gap-4 mb-4">
                 <Skeleton className="w-12 h-12 rounded-full" />
                 <div>
@@ -195,7 +195,7 @@ export function TestimonialsSkeleton() {
 // Contact Section Skeleton
 export function ContactSkeleton() {
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding bg-[#070709]">
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Info */}
@@ -220,7 +220,7 @@ export function ContactSkeleton() {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-card rounded-2xl p-8 shadow-lg border border-border">
+          <div className="bg-white/[0.03] backdrop-blur-xl rounded-2xl p-8 shadow-lg border border-white/10">
             <Skeleton className="h-8 w-48 mb-2" />
             <Skeleton className="h-5 w-64 mb-6" />
 

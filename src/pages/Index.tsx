@@ -14,7 +14,7 @@ const Index = () => {
     <>
       <Helmet>
         <title>Indo American School Jhajjar | Best CBSE School in Jhajjar, Haryana</title>
-        <meta name="description" content="Indo American School Jhajjar (CBSE Affiliation No: 530460) is the top CBSE school in Jhajjar, Haryana. Quality education from Nursery to 12th grade, smart classes, science & robotics labs, sports complex & transport network. Admissions Open 2026-27." />
+        <meta name="description" content="Indo American School Jhajjar (CBSE Affiliation No: 530459) is the top CBSE school in Jhajjar, Haryana. Quality education from Nursery to 12th grade, smart classes, science & robotics labs, sports complex & transport network. Admissions Open 2026-27." />
         <meta name="keywords" content="Indo American School Jhajjar, best school in Jhajjar, best CBSE school in Jhajjar, top school in Jhajjar Haryana, Indo American Senior Secondary School Jhajjar, Jhajjar school admission, CBSE school Jhajjar" />
         <link rel="canonical" href="https://indoamericanjjr.com/" />
 
@@ -54,7 +54,7 @@ const Index = () => {
             "logo": "https://indoamericanjjr.com/indo-logo.png",
             "image": "https://indoamericanjjr.com/professional_enhanced_school_result.png",
             "foundingDate": "2002",
-            "identifier": "CBSE-530460",
+            "identifier": "CBSE-530459",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Agrasen Chowk / Talao Road",

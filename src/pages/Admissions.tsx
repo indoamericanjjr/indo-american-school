@@ -199,133 +199,148 @@ const Admissions = () => {
 
       <Layout>
         {/* Hero Section */}
-        <section className="relative h-[50vh] md:h-[60vh] flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-[50vh] md:min-h-[58vh] flex items-center justify-center overflow-hidden bg-[#0A0A0C]">
           <div className="absolute inset-0">
-            <img src="/uploads/DSC_1183.JPG" alt="Admissions" loading="lazy" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/80 to-primary/60" />
+            <img 
+              src="/uploads/DSC_1183.JPG" 
+              alt="Admissions at Indo American School" 
+              loading="lazy" 
+              className="w-full h-full object-cover opacity-20 filter brightness-75" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0C]/90 via-[#0A0A0C]/80 to-[#0A0A0C]" />
+            <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
           </div>
 
           {/* Breadcrumb */}
-          <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
-            <div className="flex items-center gap-2 text-primary-foreground/80 text-sm">
-              <Link to="/" className="flex items-center gap-1 hover:text-secondary transition-colors">
-                <Home size={14} />
+          <div className="absolute top-6 left-4 md:left-8 z-10">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white/70 text-xs font-medium">
+              <Link to="/" className="flex items-center gap-1 hover:text-sky-400 transition-colors">
+                <Home size={13} />
                 <span>Home</span>
               </Link>
-              <ChevronRight size={14} />
-              <span className="text-primary-foreground font-medium">Admissions</span>
+              <ChevronRight size={13} className="text-white/40" />
+              <span className="text-sky-400 font-semibold">Admissions</span>
             </div>
           </div>
-          <div className="relative z-10 text-center text-primary-foreground px-4">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
+
+          <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto py-16">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-2 bg-secondary text-secondary-foreground rounded-full text-sm font-semibold mb-4"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-[0.2em] font-semibold mb-5 shadow-inner"
             >
-              Admissions Open 2026-27
-            </motion.span>
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              Session 2026-27 • Nursery Through Grade XII
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4"
+              className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight text-white mb-5"
             >
-              Join Indo American School
+              Begin Your Journey of <span className="ice-gradient-text">Excellence</span>
             </motion.h1>
+
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto"
+              className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed"
             >
-              Begin your journey towards excellence in education
+              Join an institution that shapes principled leaders, innovators, and academic achievers.
             </motion.p>
           </div>
         </section>
 
-        {/* Why Choose Us */}
-        <section className="py-12 bg-muted">
+        {/* Why Choose Us Bento Bar */}
+        <section className="relative z-20 -mt-10 mb-8 container-custom">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+            {whyChoose.map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-[#121217]/90 backdrop-blur-xl p-5 md:p-6 rounded-2xl border border-white/10 shadow-xl text-center group hover:border-sky-400/40 transition-all hover:-translate-y-1"
+              >
+                <div className="w-11 h-11 rounded-xl bg-sky-400/15 flex items-center justify-center mx-auto mb-3 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                  <item.icon className="text-sky-400 group-hover:text-slate-950 transition-colors" size={22} />
+                </div>
+                <h3 className="font-heading font-bold text-base text-white">{item.title}</h3>
+                <p className="text-xs text-slate-400 mt-1 font-medium">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Admission Process */}
+        <section className="section-padding py-20 bg-[#070709] text-white border-y border-white/10" ref={ref}>
           <div className="container-custom">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-              {whyChoose.map((item, i) => (
+            <div className="text-center mb-16 max-w-2xl mx-auto">
+              <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Enrolment Roadmap</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
+                5-Step Admission Process
+              </h2>
+              <p className="text-slate-400 text-sm mt-2">
+                A streamlined, transparent pathway from online enquiry to orientation day.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              {admissionSteps.map((step, i) => (
                 <motion.div
-                  key={item.title}
+                  key={step.title}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-card p-4 md:p-6 rounded-2xl shadow-sm border border-border text-center"
+                  className="bg-white/[0.035] backdrop-blur-xl p-6 rounded-2xl border border-white/10 shadow-lg text-center relative group hover:border-sky-400/40 hover:shadow-xl transition-all"
                 >
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <item.icon className="text-primary" size={24} />
+                  <div className="w-9 h-9 rounded-full bg-gradient-to-r from-sky-400 to-sky-300 text-slate-950 flex items-center justify-center mx-auto mb-4 font-extrabold text-sm shadow-md">
+                    0{step.step}
                   </div>
-                  <h3 className="font-bold text-sm md:text-base">{item.title}</h3>
-                  <p className="text-xs md:text-sm text-muted-foreground">{item.desc}</p>
+                  <div className="w-12 h-12 rounded-xl bg-sky-400/15 flex items-center justify-center mx-auto mb-3 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                    <step.icon className="text-sky-400 group-hover:text-slate-950 transition-colors" size={24} />
+                  </div>
+                  <h3 className="font-heading font-bold text-base text-white mb-1.5">{step.title}</h3>
+                  <p className="text-xs text-slate-400 leading-relaxed">{step.desc}</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Admission Process */}
-        <section className="section-padding" ref={ref}>
-          <div className="container-custom">
-            <div className="text-center mb-12">
-              <span className="text-secondary font-semibold text-sm uppercase tracking-wider">How To Apply</span>
-              <h2 className="text-2xl md:text-4xl font-display font-bold mt-2">Admission Process</h2>
-              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-sm md:text-base">
-                Our admission process is designed to be simple and transparent. Follow these steps to enroll your child.
-              </p>
-            </div>
-
-            <div className="relative">
-              <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-primary/20 transform -translate-y-1/2" />
-              <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                {admissionSteps.map((step, i) => (
-                  <motion.div
-                    key={step.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: i * 0.1 }}
-                    className="relative bg-card p-6 rounded-2xl shadow-sm border border-border text-center"
-                  >
-                    <div className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-lg relative z-10">
-                      {step.step}
-                    </div>
-                    <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <step.icon className="text-primary" size={28} />
-                    </div>
-                    <h3 className="font-bold text-sm md:text-base mb-2">{step.title}</h3>
-                    <p className="text-xs md:text-sm text-muted-foreground">{step.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Form & Documents */}
-        <section className="py-16 bg-muted">
+        <section className="py-20 bg-[#0A0A0C] text-white">
           <div className="container-custom">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+            <div className="grid lg:grid-cols-12 gap-10">
               {/* Application Form */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 0, x: -40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-card rounded-2xl p-6 md:p-8 shadow-lg border border-border"
+                className="lg:col-span-7 bg-[#121217] backdrop-blur-2xl rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-white/10"
               >
-                <h3 className="text-xl md:text-2xl font-display font-bold mb-6">Admission Enquiry Form</h3>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-3">
+                  Online Registration
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white mb-2">
+                  Admission Enquiry Form
+                </h3>
+                <p className="text-slate-400 text-xs sm:text-sm mb-8">
+                  Submit candidate details below. Our admissions desk will get in touch within 24 business hours.
+                </p>
+
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm font-medium mb-1 block flex justify-between">
-                        <span>Student Name *</span>
-                        {formErrors.student_name && <span className="text-destructive text-xs">{formErrors.student_name}</span>}
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 block">
+                        Student Full Name *
                       </label>
                       <Input
-                        placeholder="Enter student name"
+                        placeholder="Candidate's name"
                         value={formData.student_name}
-                        className={formErrors.student_name ? "border-destructive focus-visible:ring-destructive" : ""}
+                        className={`rounded-xl bg-white/5 border-white/15 text-white placeholder:text-slate-500 focus-visible:ring-sky-400 ${formErrors.student_name ? "border-destructive focus-visible:ring-destructive" : ""}`}
                         onChange={(e) => {
                           const value = e.target.value;
                           if (/^[a-zA-Z\s]*$/.test(value)) {
@@ -333,18 +348,18 @@ const Admissions = () => {
                             if (formErrors.student_name) setFormErrors({ ...formErrors, student_name: "" });
                           }
                         }}
-                        
                       />
+                      {formErrors.student_name && <p className="text-destructive text-xs mt-1">{formErrors.student_name}</p>}
                     </div>
+
                     <div>
-                      <label className="text-sm font-medium mb-1 block flex justify-between">
-                        <span>Parent/Guardian Name *</span>
-                        {formErrors.parent_name && <span className="text-destructive text-xs">{formErrors.parent_name}</span>}
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 block">
+                        Parent / Guardian Name *
                       </label>
                       <Input
-                        placeholder="Enter parent name"
+                        placeholder="Parent/Guardian's name"
                         value={formData.parent_name}
-                        className={formErrors.parent_name ? "border-destructive focus-visible:ring-destructive" : ""}
+                        className={`rounded-xl bg-white/5 border-white/15 text-white placeholder:text-slate-500 focus-visible:ring-sky-400 ${formErrors.parent_name ? "border-destructive focus-visible:ring-destructive" : ""}`}
                         onChange={(e) => {
                           const value = e.target.value;
                           if (/^[a-zA-Z\s]*$/.test(value)) {
@@ -352,38 +367,38 @@ const Admissions = () => {
                             if (formErrors.parent_name) setFormErrors({ ...formErrors, parent_name: "" });
                           }
                         }}
-                        
                       />
+                      {formErrors.parent_name && <p className="text-destructive text-xs mt-1">{formErrors.parent_name}</p>}
                     </div>
                   </div>
+
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm font-medium mb-1 block flex justify-between">
-                        <span>Email Address *</span>
-                        {formErrors.email && <span className="text-destructive text-xs">{formErrors.email}</span>}
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 block">
+                        Email Address *
                       </label>
                       <Input
                         type="email"
-                        placeholder="Enter email"
+                        placeholder="contact@parent.com"
                         value={formData.email}
-                        className={formErrors.email ? "border-destructive focus-visible:ring-destructive" : ""}
+                        className={`rounded-xl bg-white/5 border-white/15 text-white placeholder:text-slate-500 focus-visible:ring-sky-400 ${formErrors.email ? "border-destructive focus-visible:ring-destructive" : ""}`}
                         onChange={(e) => {
                           setFormData({ ...formData, email: e.target.value });
                           if (formErrors.email) setFormErrors({ ...formErrors, email: "" });
                         }}
-                        
                       />
+                      {formErrors.email && <p className="text-destructive text-xs mt-1">{formErrors.email}</p>}
                     </div>
+
                     <div>
-                      <label className="text-sm font-medium mb-1 block flex justify-between">
-                        <span>Phone Number *</span>
-                        {formErrors.phone && <span className="text-destructive text-xs">{formErrors.phone}</span>}
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 block">
+                        Phone Number *
                       </label>
                       <Input
                         type="tel"
-                        placeholder="Enter phone number"
+                        placeholder="+91 98765 43210"
                         value={formData.phone}
-                        className={formErrors.phone ? "border-destructive focus-visible:ring-destructive" : ""}
+                        className={`rounded-xl bg-white/5 border-white/15 text-white placeholder:text-slate-500 focus-visible:ring-sky-400 ${formErrors.phone ? "border-destructive focus-visible:ring-destructive" : ""}`}
                         onChange={(e) => {
                           const value = e.target.value;
                           if (/^[0-9\s+]*$/.test(value)) {
@@ -391,78 +406,112 @@ const Admissions = () => {
                             if (formErrors.phone) setFormErrors({ ...formErrors, phone: "" });
                           }
                         }}
-                        
                       />
+                      {formErrors.phone && <p className="text-destructive text-xs mt-1">{formErrors.phone}</p>}
                     </div>
                   </div>
+
                   <div>
-                    <label className="text-sm font-medium mb-1 block flex justify-between">
-                      <span>Class Applying For *</span>
-                      {formErrors.class_applied && <span className="text-destructive text-xs">{formErrors.class_applied}</span>}
+                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 block">
+                      Class Seeking Admission *
                     </label>
                     <select
-                      className={`w-full rounded-lg border bg-background px-3 py-2 ${formErrors.class_applied ? "border-destructive focus-visible:ring-destructive" : "border-input"}`}
+                      className={`w-full rounded-xl border bg-[#1A1A22] border-white/15 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400 ${formErrors.class_applied ? "border-destructive" : "border-input"}`}
                       value={formData.class_applied}
                       onChange={(e) => {
                         setFormData({ ...formData, class_applied: e.target.value });
                         if (formErrors.class_applied) setFormErrors({ ...formErrors, class_applied: "" });
                       }}
-                      
                     >
-                      <option value="">Select Class</option>
-                      {["Nursery", "LKG", "UKG", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI (Science)", "XI (Commerce)", "XI (Arts)", "XII (Science)", "XII (Commerce)", "XII (Arts)"].map(c => (
+                      <option value="">Select Grade / Class</option>
+                      {["Nursery", "LKG", "UKG", "Grade I", "Grade II", "Grade III", "Grade IV", "Grade V", "Grade VI", "Grade VII", "Grade VIII", "Grade IX", "Grade X", "Grade XI (Science - Medical)", "Grade XI (Science - Non Medical)", "Grade XI (Commerce)", "Grade XI (Humanities)", "Grade XII (Science)", "Grade XII (Commerce)", "Grade XII (Humanities)"].map(c => (
                         <option key={c} value={c}>{c}</option>
                       ))}
                     </select>
+                    {formErrors.class_applied && <p className="text-destructive text-xs mt-1">{formErrors.class_applied}</p>}
                   </div>
+
                   <div>
-                    <label className="text-sm font-medium mb-1 block">Additional Information</label>
+                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 block">
+                      Additional Information / Queries (Optional)
+                    </label>
                     <Textarea
-                      placeholder="Any specific requirements or questions..."
-                      rows={4}
+                      placeholder="Any specific educational background, transport requirements, or questions..."
+                      rows={3}
+                      className="rounded-xl bg-white/5 border-white/15 text-white placeholder:text-slate-500 focus-visible:ring-sky-400"
                       value={formData.additional_info}
                       onChange={(e) => setFormData({ ...formData, additional_info: e.target.value })}
                     />
                   </div>
-                  <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
-                    {isSubmitting ? "Submitting..." : "Submit Application"}
+
+                  <Button 
+                    type="submit" 
+                    className="w-full rounded-xl py-6 bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 font-black text-sm uppercase tracking-wider hover:opacity-95 shadow-lg shadow-sky-400/25 transition-all cursor-pointer" 
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Submitting Application..." : "Submit Admission Enquiry"}
                     <ArrowRight size={18} className="ml-2" />
                   </Button>
                 </form>
               </motion.div>
 
-              {/* Required Documents */}
+              {/* Required Documents & Helpdesk */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 0, x: 40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
+                className="lg:col-span-5 space-y-6"
               >
-                <div className="bg-card rounded-2xl p-6 md:p-8 shadow-lg border border-border mb-6">
-                  <h3 className="text-xl md:text-2xl font-display font-bold mb-6">Required Documents</h3>
-                  <ul className="space-y-3">
+                <div className="bg-[#121217] backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 text-white">
+                  <div className="flex items-center gap-2 mb-4">
+                    <FileText className="w-5 h-5 text-sky-400" />
+                    <h3 className="text-xl font-heading font-bold text-white">
+                      Mandatory Documentation
+                    </h3>
+                  </div>
+                  <p className="text-slate-400 text-xs mb-4">
+                    Please prepare these documents for physical verification during the interview:
+                  </p>
+                  <ul className="space-y-2.5">
                     {requiredDocs.map((doc, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle className="text-secondary shrink-0 mt-0.5" size={18} />
-                        <span className="text-sm md:text-base">{doc}</span>
+                      <li key={i} className="flex items-start gap-2.5">
+                        <CheckCircle className="text-sky-400 shrink-0 mt-0.5" size={16} />
+                        <span className="text-xs sm:text-sm text-slate-300 font-medium">{doc}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="bg-primary text-primary-foreground rounded-2xl p-6 md:p-8">
-                  <h3 className="text-xl font-display font-bold mb-4">Need Help?</h3>
-                  <p className="text-primary-foreground/90 text-sm mb-4">
-                    Our admission team is here to assist you with any queries.
+                <div className="bg-gradient-to-br from-[#121217] to-[#181820] text-white rounded-3xl p-6 sm:p-8 border border-sky-400/30 shadow-xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
+                  <div className="inline-block px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-[10px] font-bold uppercase tracking-wider mb-3 border border-sky-400/20">
+                    Admissions Helpdesk
+                  </div>
+                  <h3 className="text-xl font-heading font-bold text-white mb-2">Need Guidance?</h3>
+                  <p className="text-slate-300 text-xs sm:text-sm mb-6 leading-relaxed">
+                    Our dedicated admissions counselors are available Monday through Saturday to answer any curriculum or enrollment questions.
                   </p>
-                  <div className="space-y-3">
-                    <a href="tel:+919813288030" className="flex items-center gap-3 text-sm hover:text-secondary transition-colors">
-                      <Phone size={18} /> +91 98132 88030
+                  
+                  <div className="space-y-3.5">
+                    <a href="tel:+919813288030" className="flex items-center gap-3 text-sm text-slate-200 hover:text-sky-400 transition-colors group">
+                      <div className="w-8 h-8 rounded-lg bg-sky-400/15 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                        <Phone size={15} />
+                      </div>
+                      <span className="font-semibold">+91 98132 88030 / +91 94161 62777</span>
                     </a>
-                    <a href="mailto:american.indo2@gmail.com" className="flex items-center gap-3 text-sm hover:text-secondary transition-colors">
-                      <Mail size={18} /> american.indo2@gmail.com
+                    
+                    <a href="mailto:american.indo2@gmail.com" className="flex items-center gap-3 text-sm text-slate-200 hover:text-sky-400 transition-colors group">
+                      <div className="w-8 h-8 rounded-lg bg-sky-400/15 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                        <Mail size={15} />
+                      </div>
+                      <span>american.indo2@gmail.com</span>
                     </a>
-                    <div className="flex items-center gap-3 text-sm">
-                      <Clock size={18} /> Mon - Sat: 8:00 AM - 4:00 PM
+
+                    <div className="flex items-center gap-3 text-sm text-slate-300">
+                      <div className="w-8 h-8 rounded-lg bg-sky-400/15 flex items-center justify-center text-sky-400">
+                        <Clock size={15} />
+                      </div>
+                      <span>Mon – Sat: 8:00 AM – 3:30 PM IST</span>
                     </div>
                   </div>
                 </div>
@@ -471,68 +520,36 @@ const Admissions = () => {
           </div>
         </section>
 
-        {/* Fee Structure - Commented out for now */}
-        {/*
-      <section className="section-padding">
-        <div className="container-custom">
-          <div className="text-center mb-12">
-            <span className="text-secondary font-semibold text-sm uppercase tracking-wider">Transparent Pricing</span>
-            <h2 className="text-2xl md:text-4xl font-display font-bold mt-2">Fee Structure 2026-27</h2>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full bg-card rounded-2xl overflow-hidden shadow-sm border border-border">
-              <thead className="bg-primary text-primary-foreground">
-                <tr>
-                  <th className="text-left p-4 font-semibold text-sm md:text-base">Class</th>
-                  <th className="text-left p-4 font-semibold text-sm md:text-base">Admission Fee</th>
-                  <th className="text-left p-4 font-semibold text-sm md:text-base">Tuition Fee</th>
-                  <th className="text-left p-4 font-semibold text-sm md:text-base">Annual Charges</th>
-                </tr>
-              </thead>
-              <tbody>
-                {feeStructure.map((fee, i) => (
-                  <tr key={fee.class} className={i % 2 === 0 ? "bg-muted/50" : ""}>
-                    <td className="p-4 font-medium text-sm md:text-base">{fee.class}</td>
-                    <td className="p-4 text-sm md:text-base">{fee.admission}</td>
-                    <td className="p-4 text-sm md:text-base">{fee.tuition}</td>
-                    <td className="p-4 text-sm md:text-base">{fee.annual}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-muted-foreground text-sm mt-4 text-center">
-            * Fee structure is subject to revision. Transport and other optional fees are additional.
-          </p>
-        </div>
-      </section>
-      */}
-
         {/* CTA */}
-        <section className="py-16 bg-primary text-primary-foreground">
-          <div className="container-custom text-center">
-            <h2 className="text-2xl md:text-4xl font-display font-bold mb-4">Ready to Join Our Family?</h2>
-            <p className="text-primary-foreground/90 mb-8 max-w-2xl mx-auto text-sm md:text-base">
-              Take the first step towards a bright future for your child. Our admission team is ready to assist you.
+        <section className="py-20 bg-gradient-to-br from-[#070709] via-[#0A0A0C] to-[#121217] text-white relative overflow-hidden border-t border-white/10">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+          <div className="container-custom text-center relative z-10 max-w-3xl mx-auto">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-4">
+              Join Our Community
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-white mb-4">
+              Invest in a Legacy of Character & <span className="ice-gradient-text">Excellence</span>
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base mb-8 max-w-xl mx-auto leading-relaxed">
+              Experience why hundreds of parents in Jhajjar entrust their children's foundational schooling to Indo American School.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-wrap gap-4 justify-center">
               <Button
                 asChild
                 size="lg"
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                className="rounded-full bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 hover:opacity-95 font-black text-xs uppercase tracking-wider px-8 shadow-xl shadow-sky-400/25 transition-all"
               >
                 <Link to="/facilities">
-                  <Users size={18} className="mr-2" /> View Our Facilities
+                  <Users size={16} className="mr-2" /> Explore Campus Facilities
                 </Link>
               </Button>
               <Button
                 asChild
                 size="lg"
-                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                className="rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs uppercase tracking-wider px-8 transition-colors"
               >
                 <Link to="/contact">
-                  <Phone size={18} className="mr-2" /> Schedule a Visit
+                  <Phone size={16} className="mr-2" /> Schedule Campus Visit
                 </Link>
               </Button>
             </div>

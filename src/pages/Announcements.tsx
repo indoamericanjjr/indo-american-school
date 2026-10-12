@@ -1,11 +1,8 @@
 import { useState, useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Megaphone, Calendar, AlertTriangle, Info, BookOpen, Users, Bell } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Megaphone, Calendar, AlertTriangle, Info, BookOpen, Users, Bell, Home, ChevronRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
 interface Announcement {
@@ -20,6 +17,7 @@ interface Announcement {
 const Announcements = () => {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<"all" | "urgent" | "general">("all");
 
   useEffect(() => {
     fetchAnnouncements();
@@ -46,23 +44,44 @@ const Announcements = () => {
     }
   };
 
-  const getTypeColor = (type: string | null) => {
+  const getTypeAccent = (type: string | null) => {
     switch (type) {
-      case 'academic': return 'bg-blue-100 text-blue-700';
-      case 'admission': return 'bg-green-100 text-green-700';
-      case 'holiday': return 'bg-red-100 text-red-700';
-      default: return 'bg-gray-100 text-gray-700';
+      case 'academic': return 'from-blue-500/20 to-blue-600/5 border-blue-500/30';
+      case 'admission': return 'from-emerald-500/20 to-emerald-600/5 border-emerald-500/30';
+      case 'holiday': return 'from-rose-500/20 to-rose-600/5 border-rose-500/30';
+      default: return 'from-sky-500/20 to-sky-600/5 border-sky-400/30';
+    }
+  };
+
+  const getTypeIconColor = (type: string | null) => {
+    switch (type) {
+      case 'academic': return 'text-blue-400';
+      case 'admission': return 'text-emerald-400';
+      case 'holiday': return 'text-rose-400';
+      default: return 'text-sky-400';
     }
   };
 
   const urgentAnnouncements = announcements.filter(a => a.urgent);
   const generalAnnouncements = announcements.filter(a => !a.urgent);
 
+  const displayedAnnouncements = activeTab === "all"
+    ? announcements
+    : activeTab === "urgent"
+      ? urgentAnnouncements
+      : generalAnnouncements;
+
+  const tabs = [
+    { key: "all" as const, label: "All Notices", count: announcements.length },
+    { key: "urgent" as const, label: "Urgent", count: urgentAnnouncements.length },
+    { key: "general" as const, label: "General", count: generalAnnouncements.length },
+  ];
+
   if (loading) {
     return (
       <Layout>
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full"></div>
+        <div className="min-h-screen bg-[#0A0A0C] flex items-center justify-center">
+          <div className="animate-spin w-10 h-10 border-4 border-sky-400 border-t-transparent rounded-full"></div>
         </div>
       </Layout>
     );
@@ -119,275 +138,187 @@ const Announcements = () => {
       </Helmet>
 
       <Layout>
-        {/* Hero Section */}
-        <section className="relative bg-gradient-to-br from-primary via-primary/90 to-primary-dark py-24 overflow-hidden">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0aDR2MWgtNHYtMXptMC0yaDF2NGgtMXYtNHptMi0yaDF2MWgtMXYtMXptLTIgMGgxdjFoLTF2LTF6bTIgMmgxdjFoLTF2LTF6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"></div>
-          <div className="container-custom text-center text-primary-foreground relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <Badge className="mb-4 bg-accent text-accent-foreground">School Updates</Badge>
-              <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">Announcements</h1>
-              <p className="text-xl md:text-2xl text-primary-foreground/80 max-w-3xl mx-auto">
-                Stay informed with the latest news, updates, and important notices from Indo American School
+        {/* ── Hero Section ── */}
+        <section className="relative min-h-[42vh] md:min-h-[48vh] flex items-center justify-center overflow-hidden bg-[#0A0A0C] py-16">
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(56,189,248,0.12)_1px,transparent_1px)] [background-size:28px_28px] opacity-25 pointer-events-none" />
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+
+          {/* Breadcrumb */}
+          <div className="absolute top-6 left-4 md:left-8 z-10">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white/70 text-xs font-medium">
+              <Link to="/" className="flex items-center gap-1 hover:text-sky-400 transition-colors">
+                <Home size={13} />
+                <span>Home</span>
+              </Link>
+              <ChevronRight size={13} className="text-white/40" />
+              <span className="text-sky-400 font-semibold">Announcements</span>
+            </div>
+          </div>
+
+          <div className="container-custom text-center text-white relative z-10 max-w-3xl mx-auto">
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-[0.2em] font-semibold mb-4 shadow-inner">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+                Official Notices • Circulars & Updates
+              </div>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight mb-4 text-white">
+                School <span className="ice-gradient-text">Announcements</span>
+              </h1>
+              <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto font-normal leading-relaxed">
+                Stay informed with the latest news, urgent notices, and important updates from Indo American School.
               </p>
             </motion.div>
           </div>
         </section>
 
-        {/* Announcements Section */}
-        <section className="section-padding bg-background">
-          <div className="container-custom">
-            <Tabs defaultValue="all" className="space-y-8">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="all">All Announcements</TabsTrigger>
-                <TabsTrigger value="urgent">Urgent</TabsTrigger>
-                <TabsTrigger value="general">General</TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="all">
+        {/* ── Bento-strip stats ── */}
+        <section className="relative -mt-8 z-20 pb-4">
+          <div className="container-custom max-w-5xl mx-auto">
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: "Total Notices", value: announcements.length.toString(), icon: Megaphone },
+                { label: "Urgent", value: urgentAnnouncements.length.toString(), icon: AlertTriangle },
+                { label: "General", value: generalAnnouncements.length.toString(), icon: Bell },
+              ].map((s, i) => (
                 <motion.div
+                  key={s.label}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-center mb-12"
+                  transition={{ delay: 0.1 + i * 0.08 }}
+                  className="rounded-2xl bg-[#121217] backdrop-blur-xl border border-white/10 p-4 text-center"
                 >
-                  <h2 className="section-title">All Announcements</h2>
-                  <p className="section-subtitle mx-auto text-center">Complete list of all school announcements</p>
+                  <s.icon className="mx-auto mb-2 text-sky-400" size={20} />
+                  <p className="text-2xl font-heading font-extrabold text-white">{s.value}</p>
+                  <p className="text-[11px] uppercase tracking-widest text-slate-400 font-medium">{s.label}</p>
                 </motion.div>
-
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {announcements.length === 0 ? (
-                    <div className="col-span-full text-center py-12">
-                      <Megaphone className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                      <h3 className="text-xl font-semibold text-muted-foreground">No announcements yet</h3>
-                      <p className="text-muted-foreground">Check back later for updates</p>
-                    </div>
-                  ) : (
-                    announcements.map((announcement, i) => {
-                      const IconComponent = getTypeIcon(announcement.type);
-                      return (
-                        <motion.div
-                          key={announcement.id}
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: i * 0.1 }}
-                        >
-                          <Card className={`h-full hover:shadow-lg transition-all ${announcement.urgent ? 'border-red-200 bg-red-50/50' : ''}`}>
-                            <CardHeader className="pb-3">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-3">
-                                  <div className={`w-10 h-10 rounded-full ${getTypeColor(announcement.type)} flex items-center justify-center`}>
-                                    <IconComponent className="w-5 h-5" />
-                                  </div>
-                                  <div>
-                                    <CardTitle className="text-lg">{announcement.title}</CardTitle>
-                                    <div className="flex items-center gap-2 mt-1">
-                                      {announcement.type && (
-                                        <Badge variant="outline" className="text-xs capitalize">
-                                          {announcement.type}
-                                        </Badge>
-                                      )}
-                                      {announcement.urgent && (
-                                        <Badge className="bg-red-500 text-white text-xs">
-                                          <AlertTriangle className="w-3 h-3 mr-1" />
-                                          Urgent
-                                        </Badge>
-                                      )}
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </CardHeader>
-                            <CardContent>
-                              {announcement.description && (
-                                <p className="text-muted-foreground mb-4">{announcement.description}</p>
-                              )}
-                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Calendar className="w-4 h-4" />
-                                {new Date(announcement.created_at).toLocaleDateString('en-IN', {
-                                  year: 'numeric',
-                                  month: 'long',
-                                  day: 'numeric'
-                                })}
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </motion.div>
-                      );
-                    })
-                  )}
-                </div>
-              </TabsContent>
-
-              <TabsContent value="urgent">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-center mb-12"
-                >
-                  <h2 className="section-title text-red-600">Urgent Announcements</h2>
-                  <p className="section-subtitle mx-auto text-center">Important notices requiring immediate attention</p>
-                </motion.div>
-
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {urgentAnnouncements.length === 0 ? (
-                    <div className="col-span-full text-center py-12">
-                      <Info className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                      <h3 className="text-xl font-semibold text-muted-foreground">No urgent announcements</h3>
-                      <p className="text-muted-foreground">All clear for now</p>
-                    </div>
-                  ) : (
-                    urgentAnnouncements.map((announcement, i) => {
-                      const IconComponent = getTypeIcon(announcement.type);
-                      return (
-                        <motion.div
-                          key={announcement.id}
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: i * 0.1 }}
-                        >
-                          <Card className="h-full border-red-200 bg-red-50/50 hover:shadow-lg transition-all">
-                            <CardHeader className="pb-3">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-3">
-                                  <div className="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center">
-                                    <AlertTriangle className="w-5 h-5" />
-                                  </div>
-                                  <div>
-                                    <CardTitle className="text-lg text-red-900">{announcement.title}</CardTitle>
-                                    <div className="flex items-center gap-2 mt-1">
-                                      {announcement.type && (
-                                        <Badge variant="outline" className="text-xs capitalize border-red-300 text-red-700">
-                                          {announcement.type}
-                                        </Badge>
-                                      )}
-                                      <Badge className="bg-red-500 text-white text-xs">
-                                        <AlertTriangle className="w-3 h-3 mr-1" />
-                                        Urgent
-                                      </Badge>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </CardHeader>
-                            <CardContent>
-                              {announcement.description && (
-                                <p className="text-red-800 mb-4">{announcement.description}</p>
-                              )}
-                              <div className="flex items-center gap-2 text-sm text-red-700">
-                                <Calendar className="w-4 h-4" />
-                                {new Date(announcement.created_at).toLocaleDateString('en-IN', {
-                                  year: 'numeric',
-                                  month: 'long',
-                                  day: 'numeric'
-                                })}
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </motion.div>
-                      );
-                    })
-                  )}
-                </div>
-              </TabsContent>
-
-              <TabsContent value="general">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-center mb-12"
-                >
-                  <h2 className="section-title">General Announcements</h2>
-                  <p className="section-subtitle mx-auto text-center">Regular updates and information</p>
-                </motion.div>
-
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {generalAnnouncements.length === 0 ? (
-                    <div className="col-span-full text-center py-12">
-                      <Megaphone className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                      <h3 className="text-xl font-semibold text-muted-foreground">No general announcements</h3>
-                      <p className="text-muted-foreground">Check back later for updates</p>
-                    </div>
-                  ) : (
-                    generalAnnouncements.map((announcement, i) => {
-                      const IconComponent = getTypeIcon(announcement.type);
-                      return (
-                        <motion.div
-                          key={announcement.id}
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: i * 0.1 }}
-                        >
-                          <Card className="h-full hover:shadow-lg transition-all">
-                            <CardHeader className="pb-3">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-3">
-                                  <div className={`w-10 h-10 rounded-full ${getTypeColor(announcement.type)} flex items-center justify-center`}>
-                                    <IconComponent className="w-5 h-5" />
-                                  </div>
-                                  <div>
-                                    <CardTitle className="text-lg">{announcement.title}</CardTitle>
-                                    <div className="flex items-center gap-2 mt-1">
-                                      {announcement.type && (
-                                        <Badge variant="outline" className="text-xs capitalize">
-                                          {announcement.type}
-                                        </Badge>
-                                      )}
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </CardHeader>
-                            <CardContent>
-                              {announcement.description && (
-                                <p className="text-muted-foreground mb-4">{announcement.description}</p>
-                              )}
-                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Calendar className="w-4 h-4" />
-                                {new Date(announcement.created_at).toLocaleDateString('en-IN', {
-                                  year: 'numeric',
-                                  month: 'long',
-                                  day: 'numeric'
-                                })}
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </motion.div>
-                      );
-                    })
-                  )}
-                </div>
-              </TabsContent>
-            </Tabs>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-16 bg-gradient-to-r from-accent to-accent/80">
-          <div className="container-custom text-center">
+        {/* ── Tab Navigation + Announcements Grid ── */}
+        <section className="py-16 bg-[#070709] border-t border-white/10">
+          <div className="container-custom max-w-6xl mx-auto">
+            {/* Tabs */}
+            <div className="flex items-center justify-center gap-2 mb-12">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                    activeTab === tab.key
+                      ? "bg-gradient-to-r from-sky-400 to-sky-300 text-slate-950 font-bold shadow-lg shadow-sky-400/25"
+                      : "bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/10"
+                  }`}
+                >
+                  {tab.label}
+                  <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full ${
+                    activeTab === tab.key ? "bg-slate-950/20 text-slate-950 font-bold" : "bg-white/10 text-slate-400"
+                  }`}>
+                    {tab.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Announcements Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {displayedAnnouncements.length === 0 ? (
+                <div className="col-span-full text-center py-20">
+                  <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white/5 flex items-center justify-center">
+                    <Megaphone className="text-slate-500" size={32} />
+                  </div>
+                  <h3 className="text-xl font-heading font-bold text-white mb-2">No Announcements Yet</h3>
+                  <p className="text-slate-400 text-sm">Check back later for updates and notices.</p>
+                </div>
+              ) : (
+                displayedAnnouncements.map((announcement, i) => {
+                  const IconComponent = getTypeIcon(announcement.type);
+                  return (
+                    <motion.div
+                      key={announcement.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.06 }}
+                      className={`group relative rounded-2xl bg-gradient-to-b ${getTypeAccent(announcement.type)} backdrop-blur-xl border p-6 hover:scale-[1.02] transition-all duration-300 ${
+                        announcement.urgent ? 'ring-1 ring-rose-500/40' : ''
+                      }`}
+                    >
+                      {/* Urgent badge */}
+                      {announcement.urgent && (
+                        <div className="absolute -top-2.5 right-4 px-3 py-0.5 bg-rose-500 text-white text-[10px] uppercase tracking-widest font-bold rounded-full flex items-center gap-1.5 shadow-lg shadow-rose-500/30">
+                          <AlertTriangle size={10} />
+                          Urgent
+                        </div>
+                      )}
+
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className={`w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0 ${getTypeIconColor(announcement.type)}`}>
+                          <IconComponent size={20} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-heading font-bold text-white text-base leading-snug mb-1 line-clamp-2 group-hover:text-sky-400 transition-colors">
+                            {announcement.title}
+                          </h3>
+                          {announcement.type && (
+                            <span className="inline-block px-2 py-0.5 rounded-full bg-white/5 text-[10px] uppercase tracking-wider text-slate-400 font-semibold capitalize">
+                              {announcement.type}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {announcement.description && (
+                        <p className="text-sm text-slate-300/80 leading-relaxed mb-4 line-clamp-3">
+                          {announcement.description}
+                        </p>
+                      )}
+
+                      <div className="flex items-center gap-2 text-xs text-slate-400 pt-3 border-t border-white/5">
+                        <Calendar size={13} />
+                        {new Date(announcement.created_at).toLocaleDateString('en-IN', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric'
+                        })}
+                      </div>
+                    </motion.div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* ── CTA ── */}
+        <section className="py-16 bg-gradient-to-br from-[#070709] via-[#0A0A0C] to-[#121217] border-t border-white/10">
+          <div className="container-custom text-center max-w-2xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-accent-foreground mb-4">
-                Stay Connected
+              <Sparkles className="mx-auto mb-4 text-sky-400" size={28} />
+              <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-white mb-3">
+                Stay <span className="ice-gradient-text">Connected</span>
               </h2>
-              <p className="text-xl text-accent-foreground/80 mb-8 max-w-2xl mx-auto">
-                Never miss an important announcement. Follow us for real-time updates.
+              <p className="text-slate-400 text-sm mb-8 max-w-lg mx-auto">
+                Never miss an important announcement. Follow us for real-time updates and school circulars.
               </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Button size="lg" className="bg-background text-foreground hover:bg-background/90" asChild>
-                  <a href="/contact">Contact School</a>
-                </Button>
-                <Button size="lg" variant="outline" className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10" asChild>
-                  <a href="/events">View Events</a>
-                </Button>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link
+                  to="/contact"
+                  className="px-8 py-3.5 rounded-full bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-sky-400/25 hover:opacity-95 hover:scale-105 transition-all"
+                >
+                  Contact School
+                </Link>
+                <Link
+                  to="/events"
+                  className="px-8 py-3.5 rounded-full bg-white/5 border border-white/10 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/10 transition-all"
+                >
+                  View Events
+                </Link>
               </div>
             </motion.div>
           </div>
@@ -398,4 +329,3 @@ const Announcements = () => {
 };
 
 export default Announcements;
-

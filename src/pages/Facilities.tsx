@@ -209,69 +209,79 @@ const Facilities = () => {
 
       <Layout>
         {/* Hero Section */}
-        <section className="relative bg-gradient-to-br from-primary via-primary/90 to-primary-dark py-24 overflow-hidden">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0aDR2MWgtNHYtMXptMC0yaDF2NGgtMXYtNHptMi0yaDF2MWgtMXYtMXptLTIgMGgxdjFoLTF2LTF6bTIgMmgxdjFoLTF2LTF6Ii8+PC9nPjwvZz48L3N2Zz48L3N2Zz4=')] opacity-30"></div>
+        <section className="relative min-h-[50vh] md:min-h-[56vh] flex items-center justify-center overflow-hidden bg-[#0A0A0C] py-20">
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(56,189,248,0.12)_1px,transparent_1px)] [background-size:28px_28px] opacity-25 pointer-events-none" />
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
 
           {/* Breadcrumb */}
-          <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
-            <div className="flex items-center gap-2 text-primary-foreground/80 text-sm">
-              <Link to="/" className="flex items-center gap-1 hover:text-secondary transition-colors">
-                <Home size={14} />
+          <div className="absolute top-6 left-4 md:left-8 z-10">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white/70 text-xs font-medium">
+              <Link to="/" className="flex items-center gap-1 hover:text-sky-400 transition-colors">
+                <Home size={13} />
                 <span>Home</span>
               </Link>
-              <ChevronRight size={14} />
-              <span className="text-primary-foreground font-medium">Facilities</span>
+              <ChevronRight size={13} className="text-white/40" />
+              <span className="text-sky-400 font-semibold">Facilities</span>
             </div>
           </div>
 
-          <div className="container-custom text-center text-primary-foreground relative z-10">
+          <div className="container-custom text-center text-white relative z-10 max-w-4xl mx-auto py-8">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
             >
-              <Badge className="mb-4 bg-accent text-accent-foreground">World-Class Infrastructure</Badge>
-              <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">Our Facilities</h1>
-              <p className="text-xl md:text-2xl text-primary-foreground/80 max-w-3xl mx-auto">
-                Modern infrastructure designed to provide the best learning environment for every student
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-[0.2em] font-semibold mb-5 shadow-inner">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+                5-Acre Lush Green Campus • State-of-the-Art Infrastructure
+              </div>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight mb-5 text-white">
+                World-Class <span className="ice-gradient-text">Campus</span> & Facilities
+              </h1>
+              <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
+                Purpose-built spaces designed to ignite curiosity, foster innovation, and cultivate all-round physical and intellectual mastery.
               </p>
             </motion.div>
           </div>
         </section>
 
-        {/* Stats Bar */}
-        <section className="py-8 bg-accent">
-          <div className="container-custom">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {infrastructureStats.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="text-center py-4"
-                >
-                  <stat.icon className="w-8 h-8 mx-auto mb-2 text-accent-foreground/80" />
-                  <p className="text-3xl font-bold text-accent-foreground">{stat.value}</p>
-                  <p className="text-sm text-accent-foreground/70">{stat.label}</p>
-                </motion.div>
-              ))}
-            </div>
+        {/* Stats Bento Strip */}
+        <section className="relative z-20 -mt-10 mb-8 container-custom">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+            {infrastructureStats.map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.08 }}
+                className="bg-[#121217]/90 backdrop-blur-xl p-4 rounded-2xl border border-white/10 shadow-lg text-center group hover:border-sky-400/40 transition-all hover:-translate-y-1"
+              >
+                <div className="w-10 h-10 rounded-xl bg-sky-400/15 flex items-center justify-center mx-auto mb-2 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                  <stat.icon className="w-5 h-5 text-sky-400 group-hover:text-slate-950 transition-colors" />
+                </div>
+                <p className="text-xl sm:text-2xl font-extrabold font-heading text-white tracking-tight">{stat.value}</p>
+                <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mt-0.5">{stat.label}</p>
+              </motion.div>
+            ))}
           </div>
         </section>
 
         {/* Main Facilities */}
-        <section className="section-padding bg-background">
+        <section className="section-padding py-20 bg-[#070709] text-white border-y border-white/10">
           <div className="container-custom">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-16 max-w-2xl mx-auto"
             >
-              <h2 className="section-title">Academic Facilities</h2>
-              <p className="section-subtitle mx-auto text-center">State-of-the-art facilities for comprehensive education</p>
+              <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Academic Infrastructure</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
+                Cutting-Edge Learning Spaces
+              </h2>
+              <p className="text-slate-400 text-sm mt-2">
+                From high-precision laboratories to expansive sports grounds, explore our learning ecosystem.
+              </p>
             </motion.div>
 
             <div className="space-y-16">
@@ -281,42 +291,56 @@ const Facilities = () => {
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className={`grid lg:grid-cols-2 gap-8 items-center ${i % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
+                  className="bg-white/[0.035] backdrop-blur-xl rounded-3xl border border-white/10 hover:border-sky-400/40 p-6 sm:p-8 lg:p-10 shadow-xl transition-all"
                 >
-                  <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
-                    <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                      <img
-                        src={`${facility.image}?width=800&quality=80&format=webp`}
-                        alt={facility.title}
-                        loading="lazy"
-                        className="w-full h-80 object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                      <div className="absolute bottom-4 left-4">
-                        <Badge className="bg-primary text-primary-foreground">{facility.title}</Badge>
+                  <div className={`grid lg:grid-cols-12 gap-8 items-center ${i % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}>
+                    <div className={`lg:col-span-6 ${i % 2 === 1 ? 'lg:col-start-7' : ''}`}>
+                      <div className="relative rounded-2xl overflow-hidden shadow-lg border-2 border-white/10 group">
+                        <img
+                          src={`${facility.image}?width=900&quality=85&format=webp`}
+                          alt={facility.title}
+                          loading="lazy"
+                          className="w-full h-[280px] sm:h-[340px] object-cover group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                        <div className="absolute bottom-4 left-4">
+                          <span className="px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-gradient-to-r from-sky-400 to-sky-300 text-slate-950 shadow-md">
+                            {facility.title}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <facility.icon className="w-7 h-7 text-primary" />
+
+                    <div className={`lg:col-span-6 ${i % 2 === 1 ? 'lg:col-start-1' : ''}`}>
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-12 h-12 rounded-xl bg-sky-400/15 flex items-center justify-center shrink-0">
+                          <facility.icon className="w-6 h-6 text-sky-400" />
+                        </div>
+                        <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white">
+                          {facility.title}
+                        </h3>
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-display font-bold">{facility.title}</h3>
+                      
+                      <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                        {facility.description}
+                      </p>
+
+                      <div className="space-y-2.5 pt-4 border-t border-white/10">
+                        <h4 className="text-xs uppercase tracking-wider font-bold text-white mb-2">Key Features:</h4>
+                        <div className="grid sm:grid-cols-2 gap-2.5">
+                          {facility.features.map((feature, j) => (
+                            <div key={j} className="flex items-start gap-2.5">
+                              <div className="w-5 h-5 rounded-full bg-sky-400/20 flex items-center justify-center shrink-0 mt-0.5 text-sky-400 text-xs font-bold">
+                                ✓
+                              </div>
+                              <span className="text-xs sm:text-sm text-slate-300 font-medium leading-tight">
+                                {feature}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-muted-foreground mb-6">{facility.description}</p>
-                    <ul className="space-y-3">
-                      {facility.features.map((feature, j) => (
-                        <li key={j} className="flex items-start gap-3">
-                          <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
-                            <svg className="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                            </svg>
-                          </div>
-                          <span className="text-foreground">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </motion.div>
               ))}
@@ -325,34 +349,41 @@ const Facilities = () => {
         </section>
 
         {/* Smart Classrooms */}
-        <section className="section-padding bg-muted/50">
+        <section className="section-padding py-20 bg-[#0A0A0C] text-white">
           <div className="container-custom">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-14 max-w-2xl mx-auto"
             >
-              <h2 className="section-title">Smart Classrooms</h2>
-              <p className="section-subtitle mx-auto text-center">Technology-enabled learning spaces for modern education</p>
+              <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Digital Learning</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
+                Interactive Smart Classrooms
+              </h2>
+              <p className="text-slate-400 text-sm mt-2">
+                Merging multimedia pedagogy with interactive displays for 21st-century immersive learning.
+              </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {classroomFeatures.map((feature, i) => (
                 <motion.div
                   key={feature.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
+                  transition={{ delay: i * 0.08 }}
                 >
-                  <Card className="h-full text-center hover:shadow-lg transition-shadow">
-                    <CardContent className="pt-8">
-                      <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                        <feature.icon className="w-8 h-8 text-primary" />
+                  <Card className="h-full bg-[#121217] backdrop-blur-xl border border-white/10 hover:border-sky-400/40 hover:shadow-xl transition-all rounded-2xl group text-white">
+                    <CardContent className="p-7">
+                      <div className="w-12 h-12 rounded-xl bg-sky-400/15 flex items-center justify-center mb-4 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                        <feature.icon className="w-6 h-6 text-sky-400 group-hover:text-slate-950 transition-colors" />
                       </div>
-                      <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                      <p className="text-muted-foreground">{feature.description}</p>
+                      <h3 className="text-lg font-heading font-bold text-white mb-2 group-hover:text-sky-400 transition-colors">
+                        {feature.title}
+                      </h3>
+                      <p className="text-slate-300 text-sm leading-relaxed">{feature.description}</p>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -362,31 +393,35 @@ const Facilities = () => {
         </section>
 
         {/* Special Rooms */}
-        <section className="section-padding bg-primary text-primary-foreground">
-          <div className="container-custom">
+        <section className="section-padding py-20 bg-[#070709] text-white relative overflow-hidden border-t border-white/10">
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(56,189,248,0.1)_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none" />
+          <div className="container-custom relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-14 max-w-2xl mx-auto"
             >
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Specialized Rooms</h2>
-              <p className="text-xl text-primary-foreground/80">Purpose-built spaces for specialized learning</p>
+              <span className="text-sky-400 text-xs uppercase tracking-widest font-semibold">Specialized Facilities</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-bold mt-2 text-white">Specialized Learning Arenas</h2>
+              <p className="text-slate-400 text-sm mt-2">Dedicated rooms for hands-on exploration and extracurricular excellence.</p>
             </motion.div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {specialRooms.map((room, i) => (
                 <motion.div
                   key={room.name}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
-                  className="bg-background/10 backdrop-blur-sm rounded-xl p-6 text-center hover:bg-background/20 transition-colors"
+                  className="bg-white/[0.035] backdrop-blur-xl border border-white/10 rounded-2xl p-5 text-center hover:border-sky-400/40 hover:-translate-y-1 transition-all"
                 >
-                  <room.icon className="w-10 h-10 mx-auto mb-3 text-accent" />
-                  <h3 className="font-semibold mb-1">{room.name}</h3>
-                  <p className="text-sm text-primary-foreground/70">{room.desc}</p>
+                  <div className="w-12 h-12 rounded-xl bg-sky-400/15 flex items-center justify-center mx-auto mb-3 text-sky-400">
+                    <room.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-heading font-bold text-base text-white mb-1">{room.name}</h3>
+                  <p className="text-xs text-slate-300 leading-snug">{room.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -394,55 +429,63 @@ const Facilities = () => {
         </section>
 
         {/* Support Facilities */}
-        <section className="section-padding bg-background">
+        <section className="section-padding py-20 bg-[#0A0A0C] text-white border-t border-white/10">
           <div className="container-custom">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-14 max-w-2xl mx-auto"
             >
-              <h2 className="section-title">Support Services</h2>
-              <p className="section-subtitle mx-auto text-center">Ensuring safety, health, and convenience for all students</p>
+              <span className="text-sky-400 font-semibold text-xs uppercase tracking-widest">Campus Logistics</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
+                Support & Student Care
+              </h2>
+              <p className="text-slate-400 text-sm mt-2">Comprehensive health, safety, and transit networks serving the student body.</p>
             </motion.div>
 
             <Tabs defaultValue="Transport" className="w-full">
-              <TabsList className="flex flex-wrap justify-center gap-2 mb-8 bg-transparent h-auto">
+              <TabsList className="flex flex-wrap justify-center gap-2 mb-10 bg-transparent h-auto p-0">
                 {supportFacilities.map((facility) => (
                   <TabsTrigger
                     key={facility.category}
                     value={facility.category}
-                    className="px-6 py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full flex items-center gap-2"
+                    className="px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-sky-400 data-[state=active]:to-sky-300 data-[state=active]:text-slate-950 border border-white/10 text-slate-300 hover:text-white flex items-center gap-2"
                   >
                     <facility.icon className="w-4 h-4" />
                     {facility.category}
                   </TabsTrigger>
                 ))}
               </TabsList>
+              
               {supportFacilities.map((facility) => (
                 <TabsContent key={facility.category} value={facility.category}>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                   >
-                    <Card className="max-w-3xl mx-auto">
-                      <CardHeader className="text-center">
-                        <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                          <facility.icon className="w-10 h-10 text-primary" />
+                    <Card className="max-w-3xl mx-auto bg-[#121217] backdrop-blur-xl border border-white/10 rounded-3xl shadow-xl p-6 sm:p-8 text-white">
+                      <CardHeader className="text-center pb-6">
+                        <div className="w-16 h-16 rounded-2xl bg-sky-400/15 flex items-center justify-center mx-auto mb-3">
+                          <facility.icon className="w-8 h-8 text-sky-400" />
                         </div>
-                        <CardTitle className="text-2xl">{facility.category} Facility</CardTitle>
-                        <CardDescription>Comprehensive {facility.category.toLowerCase()} services for all students</CardDescription>
+                        <CardTitle className="text-2xl font-heading font-bold text-white">
+                          {facility.category} Infrastructure
+                        </CardTitle>
+                        <CardDescription className="text-xs uppercase tracking-wider font-semibold text-sky-400">
+                          Comprehensive {facility.category.toLowerCase()} services across Jhajjar district
+                        </CardDescription>
                       </CardHeader>
                       <CardContent>
-                        <ul className="grid md:grid-cols-2 gap-4">
+                        <ul className="grid sm:grid-cols-2 gap-3.5">
                           {facility.items.map((item, i) => (
                             <li key={i} className="flex items-start gap-3">
-                              <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
-                                <svg className="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                </svg>
+                              <div className="w-5 h-5 rounded-full bg-sky-400/20 flex items-center justify-center shrink-0 mt-0.5 text-sky-400 text-xs font-bold">
+                                ✓
                               </div>
-                              <span className="text-muted-foreground">{item}</span>
+                              <span className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+                                {item}
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -456,29 +499,33 @@ const Facilities = () => {
         </section>
 
         {/* Virtual Tour CTA */}
-        <section className="py-16 bg-gradient-to-r from-accent to-accent/80">
-          <div className="container-custom text-center">
+        <section className="py-20 bg-gradient-to-br from-[#070709] via-[#0A0A0C] to-[#121217] text-white relative overflow-hidden border-t border-white/10">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+          <div className="container-custom text-center relative z-10 max-w-3xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-accent-foreground mb-4">
-                Want to See Our Facilities in Person?
+              <span className="inline-block px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-4">
+                Schedule An Experience
+              </span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white mb-4">
+                Experience Our Campus <span className="ice-gradient-text">Firsthand</span>
               </h2>
-              <p className="text-xl text-accent-foreground/80 mb-8 max-w-2xl mx-auto">
-                Schedule a campus tour and experience our world-class infrastructure firsthand
+              <p className="text-slate-300 text-sm sm:text-base mb-8 max-w-xl mx-auto">
+                Schedule a guided campus walkthrough with our admissions advisors and see our laboratories, libraries, and athletic grounds in person.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-background text-foreground px-8 py-4 rounded-full font-semibold hover:bg-background/90 transition-colors"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 text-slate-950 px-8 py-3.5 rounded-full font-black text-xs uppercase tracking-wider shadow-lg shadow-sky-400/25 hover:opacity-95 hover:scale-105 transition-all"
                 >
-                  Schedule Campus Tour
+                  Schedule Campus Walkthrough
                 </a>
                 <a
                   href="/gallery"
-                  className="inline-flex items-center gap-2 bg-transparent border-2 border-accent-foreground text-accent-foreground px-8 py-4 rounded-full font-semibold hover:bg-accent-foreground/10 transition-colors"
+                  className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white px-8 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider transition-colors"
                 >
                   View Photo Gallery
                 </a>

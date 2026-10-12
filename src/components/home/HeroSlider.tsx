@@ -19,7 +19,7 @@ const slideData = [
     title: "Welcome to Indo American School",
     subtitle: "Excellence in Education",
     description: "Empowering young minds with knowledge, values, and skills for a brighter tomorrow. Join our family of achievers and leaders.",
-    accent: "23+ Years of Trust",
+    accent: "24+ Years of Trust",
     altDescription: "Students gathering in front of the modern Indo American School building",
   },
   {
@@ -29,7 +29,7 @@ const slideData = [
     title: "World-Class Education",
     subtitle: "Learn from the Best",
     description: "Our dedicated faculty brings years of experience and passion to every classroom, ensuring personalized attention for each student.",
-    accent: "200+ Expert Teachers",
+    accent: "35+ Expert Teachers",
     altDescription: "Dedicated teachers instructing students in a well-lit classroom environment",
   },
   {
@@ -39,7 +39,7 @@ const slideData = [
     title: "Sports & Athletics",
     subtitle: "Building Champions",
     description: "State-of-the-art sports facilities and professional coaching to nurture athletic talents and promote healthy competition.",
-    accent: "50+ Sports Awards",
+    accent: "10+ Sports Awards",
     altDescription: "Students participating in track and field athletics in the school sports ground",
   },
   {
@@ -59,7 +59,7 @@ const slideData = [
     title: "Cultural Excellence",
     subtitle: "Celebrating Diversity",
     description: "Rich cultural programs and activities that celebrate our heritage while embracing global perspectives.",
-    accent: "100+ Events/Year",
+    accent: "40+ Events/Year",
     altDescription: "Students performing cultural dances in colorful traditional attire",
   },
   {
@@ -69,7 +69,7 @@ const slideData = [
     title: "Library & Resources",
     subtitle: "Knowledge Hub",
     description: "Extensive library with thousands of books, digital resources, and quiet study spaces for academic excellence.",
-    accent: "10,000+ Books",
+    accent: "3,000+ Books",
     altDescription: "Extensive school library filled with books and students studying quietly",
   },
 ];
@@ -78,7 +78,7 @@ const HeroSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [apiSlides, setApiSlides] = useState<{id: number; title: string; subtitle: string; description: string; accent: string; image_url: string}[] | null>(null);
+  const [apiSlides, setApiSlides] = useState<{ id: number; title: string; subtitle: string; description: string; accent: string; image_url: string }[] | null>(null);
   const isMobile = useIsMobile();
   const { getImage } = useSiteImages();
 
@@ -91,7 +91,7 @@ const HeroSlider = () => {
           setApiSlides(data);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   // Use API slides if available, otherwise fall back to static slideData
@@ -151,7 +151,7 @@ const HeroSlider = () => {
   }, []);
 
   const getMobileBackgroundPosition = () => {
-    switch(currentSlide) {
+    switch (currentSlide) {
       case 0: return 'center 20%'; // heroNew
       case 1: return '75% 25%'; // worldEducation
       case 2: return 'center 30%'; // sports
@@ -192,111 +192,116 @@ const HeroSlider = () => {
           />
           {!isMobile && (
             <>
-              {/* Wider banner blue wash with smooth merge toward the right */}
-              <div className="absolute inset-y-0 left-0 w-4/5 bg-gradient-to-r from-school-blue/70 via-school-blue/45 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 h-40 md:h-48 bg-gradient-to-t from-school-blue/70 via-school-blue/25 to-transparent" />
+              {/* Wider banner carbon noir wash with smooth merge toward the right */}
+              <div className="absolute inset-y-0 left-0 w-full lg:w-4/5 bg-gradient-to-r from-[#0A0A0C]/95 via-[#0A0A0C]/80 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-44 md:h-56 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/70 to-transparent" />
             </>
           )}
         </motion.div>
       </AnimatePresence>
 
-      {/* Animated Pattern Overlay */}
-      <div className="absolute inset-0 opacity-10 pattern-dots" />
-
-      {/* Floating Decorative Elements (hide on small screens) */}
+      {/* Ambient Prismatic Radial Highlights */}
       {!isMobile && (
         <>
           <motion.div
-            className="absolute top-20 right-20 w-72 h-72 bg-secondary/20 rounded-full blur-3xl"
-            animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.3, 0.2] }}
-            transition={{ duration: 8, repeat: Infinity }}
-            style={{ willChange: 'transform, opacity' }}
+            className="absolute top-16 right-24 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"
+            animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.3, 0.15] }}
+            transition={{ duration: 7, repeat: Infinity }}
           />
           <motion.div
-            className="absolute bottom-40 left-10 w-48 h-48 bg-school-blue-light/20 rounded-full blur-3xl"
-            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
-            transition={{ duration: 6, repeat: Infinity, delay: 2 }}
-            style={{ willChange: 'transform, opacity' }}
+            className="absolute bottom-28 left-16 w-60 h-60 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"
+            animate={{ scale: [1, 1.25, 1], opacity: [0.1, 0.25, 0.1] }}
+            transition={{ duration: 5, repeat: Infinity, delay: 1.5 }}
           />
         </>
       )}
 
       {/* Main Content */}
-      <div className={`relative h-full container-custom flex ${isMobile ? 'items-end justify-center pb-24' : 'items-center'} md:items-center`}>
+      <div className={`relative h-full container-custom flex ${isMobile ? 'items-end justify-center pb-20' : 'items-center'} z-10`}>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.45 }}
             className={`max-w-3xl w-full ${isMobile ? 'text-center flex flex-col items-center px-4 max-w-md mx-auto' : 'text-left'}`}
           >
             {/* Accent Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className={`inline-flex items-center gap-1.5 md:gap-2 bg-secondary/90 backdrop-blur-sm rounded-full text-secondary-foreground font-bold shadow-glow ${isMobile ? 'px-4 py-1.5 text-[11px] mb-4 border border-white/20' : 'px-5 py-2.5 text-sm mb-8'}`}
+              transition={{ delay: 0.15, duration: 0.5 }}
+              className={`inline-flex items-center gap-2 rounded-full font-bold uppercase tracking-wider ${isMobile
+                ? 'px-3.5 py-1 text-[11px] mb-3 bg-sky-400/15 text-sky-300 border border-sky-400/30 backdrop-blur-md'
+                : 'px-4 py-1.5 text-xs mb-5 bg-sky-400/10 text-sky-300 border border-sky-400/30 backdrop-blur-lg'
+                }`}
             >
-              <Sparkles size={isMobile ? 12 : 16} className="animate-pulse" />
-              <span className="uppercase tracking-wide">{slides[currentSlide].accent}</span>
+              <Sparkles size={isMobile ? 12 : 14} className="text-sky-400 animate-pulse" />
+              <span>{slides[currentSlide].accent}</span>
             </motion.div>
 
             {/* Subtitle */}
             <motion.p
-              initial={{ opacity: 0, x: isMobile ? 0 : -30, y: isMobile ? 10 : 0 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className={`text-secondary font-semibold uppercase tracking-widest ${isMobile ? 'text-[11px] mb-2 drop-shadow-md' : 'text-lg md:text-xl mb-4'}`}
+              initial={{ opacity: 0, x: isMobile ? 0 : -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.25, duration: 0.5 }}
+              className={`font-bold uppercase tracking-widest text-sky-400/90 ${isMobile ? 'text-xs mb-1.5' : 'text-sm md:text-base mb-3'}`}
             >
               {slides[currentSlide].subtitle}
             </motion.p>
 
             {/* Title */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-              className={`font-display font-bold text-white leading-[1.15] md:leading-[1.1] text-shadow-xl ${isMobile ? 'text-3xl sm:text-4xl mb-3' : 'text-3xl sm:text-5xl md:text-6xl lg:text-7xl mb-4 md:mb-6'}`}
+              transition={{ delay: 0.35, duration: 0.7, ease: "easeOut" }}
+              className={`font-heading font-black text-white leading-[1.08] tracking-tight ${isMobile ? 'text-3xl sm:text-4xl mb-3' : 'text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-5'
+                }`}
             >
               {slides[currentSlide].title}
             </motion.h1>
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-              className={`text-white/95 leading-relaxed text-shadow-md ${isMobile ? 'text-[13px] mb-6 font-medium max-w-[95%]' : 'text-base md:text-xl mb-8 md:mb-10 text-primary-foreground/90 max-w-2xl'}`}
+              transition={{ delay: 0.45, duration: 0.5 }}
+              className={`text-slate-300 leading-relaxed font-normal ${isMobile ? 'text-xs mb-5 max-w-sm' : 'text-base md:text-lg mb-8 max-w-2xl text-slate-200/90'
+                }`}
             >
               {slides[currentSlide].description}
             </motion.p>
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className={`flex flex-row gap-3 w-full ${isMobile ? 'justify-center mt-2' : 'items-center sm:items-start gap-4'}`}
+              transition={{ delay: 0.55, duration: 0.5 }}
+              className={`flex flex-row gap-3 w-full ${isMobile ? 'justify-center' : 'items-center sm:items-start'}`}
             >
               <Button
                 asChild
                 size={isMobile ? "default" : "lg"}
-                className={`bg-gradient-to-r from-secondary to-yellow-500 hover:from-secondary hover:to-secondary text-secondary-foreground font-bold rounded-full shadow-glow hover:shadow-glow-lg transition-all duration-300 group ${isMobile ? 'w-full max-w-[220px] px-4 h-12 text-sm' : 'w-[85%] sm:w-auto text-sm md:text-lg px-6 md:px-8 py-5 md:py-6'}`}
+                className={`bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 hover:from-white hover:to-sky-300 text-slate-950 font-black rounded-full shadow-lg shadow-sky-400/25 hover:shadow-sky-400/40 transition-all duration-300 group ${isMobile ? 'w-full max-w-[200px] h-11 text-xs' : 'text-sm md:text-base px-8 py-6'
+                  }`}
               >
-                <Link to="/admissions" className="flex items-center justify-center gap-1">
-                  Apply Now
-                  <ArrowRight size={isMobile ? 14 : 18} className="group-hover:translate-x-1 transition-transform" />
+                <Link to="/admissions" className="flex items-center justify-center gap-2">
+                  <span>Admissions 2026-27</span>
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
+
               <Button
                 asChild
                 size={isMobile ? "default" : "lg"}
                 variant="outline"
-                className={`border border-white/40 text-white hover:bg-white hover:text-primary font-bold rounded-full bg-white/10 backdrop-blur-sm transition-all duration-300 ${isMobile ? 'w-full max-w-[220px] px-4 h-12 text-sm' : 'w-fit sm:w-auto text-sm md:text-lg px-8 md:px-8 py-5 md:py-6'}`}
+                className={`border border-white/20 text-white hover:bg-white/10 hover:border-white/50 font-bold rounded-full bg-white/5 backdrop-blur-md transition-all duration-300 ${isMobile ? 'w-full max-w-[140px] h-11 text-xs' : 'text-sm md:text-base px-7 py-6'
+                  }`}
               >
-                <Link to="/about" className="flex items-center justify-center">Discover</Link>
+                <Link to="/about" className="flex items-center justify-center">
+                  Discover IAS
+                </Link>
               </Button>
             </motion.div>
           </motion.div>
@@ -310,109 +315,109 @@ const HeroSlider = () => {
             transition={{ delay: 1, duration: 0.8 }}
             className="hidden xl:block absolute right-8 top-1/2 -translate-y-1/2"
           >
-          <div className="flex flex-col gap-4">
-            {[
-              { id: 'phone', icon: Phone, href: "tel:+919813288030", delay: 1.2 },
-              { id: 'instagram', icon: Instagram, href: "https://www.instagram.com/indo_american_school_jhajjar/", delay: 1.3 },
-              { id: 'mail', icon: Mail, href: "mailto:info@indoamerican.edu.in", delay: 1.4 },
-            ].map((stat) => (
-              <motion.a
-                key={stat.id}
-                href={stat.href}
-                {...(stat.icon === Instagram ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: stat.delay }}
-                className="bg-white/10 backdrop-blur-md border border-white/20 rounded-full w-16 h-16 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl"
-              >
-                <stat.icon size={24} className="text-white" />
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
+            <div className="flex flex-col gap-4">
+              {[
+                { id: 'phone', icon: Phone, href: "tel:+919813288030", delay: 1.2 },
+                { id: 'instagram', icon: Instagram, href: "https://www.instagram.com/indo_american_school_jhajjar/", delay: 1.3 },
+                { id: 'mail', icon: Mail, href: "mailto:info@indoamerican.edu.in", delay: 1.4 },
+              ].map((stat) => (
+                <motion.a
+                  key={stat.id}
+                  href={stat.href}
+                  {...(stat.icon === Instagram ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: stat.delay }}
+                  className="bg-white/10 backdrop-blur-md border border-white/20 rounded-full w-16 h-16 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl"
+                >
+                  <stat.icon size={24} className="text-white" />
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
         )}
 
-      {/* Navigation Arrows (Desktop) */}
-      {!isMobile && (
-        <>
-          <button
-            onClick={prevSlide}
-            className="hidden md:flex absolute -left-4 md:-left-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 md:w-14 md:h-14 bg-white/10 hover:bg-white/30 rounded-full items-center justify-center text-white backdrop-blur-md transition-all duration-300 border border-white/20 group"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft size={24} className="group-hover:-translate-x-0.5 transition-transform" />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="hidden md:flex absolute -right-4 md:-right-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 md:w-14 md:h-14 bg-white/10 hover:bg-white/30 rounded-full items-center justify-center text-white backdrop-blur-md transition-all duration-300 border border-white/20 group"
-            aria-label="Next slide"
-          >
-            <ChevronRight size={24} className="group-hover:translate-x-0.5 transition-transform" />
-          </button>
-        </>
-      )}
-
-      {/* Bottom Controls */}
-      <div className={`absolute left-1/2 -translate-x-1/2 flex items-center ${isMobile ? 'bottom-6 gap-4 bg-school-blue/30 backdrop-blur-md px-5 py-2.5 rounded-full border border-white/10' : 'bottom-8 gap-6'}`}>
-        {/* Play/Pause */}
-        <button
-          onClick={() => setIsPlaying(!isPlaying)}
-          className={`${isMobile ? 'w-6 h-6 shrink-0 text-white flex items-center justify-center border-r border-white/20 pr-3' : 'w-11 h-11 bg-white/10 hover:bg-white/30 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-all duration-300 border border-white/20'}`}
-          aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-        >
-          {isPlaying ? <Pause size={isMobile ? 12 : 16} /> : <Play size={isMobile ? 12 : 16} className={isMobile ? "ml-0.5" : ""} />}
-        </button>
-
-        {/* Slide Indicators */}
-        <div className="flex gap-1.5 md:gap-2 items-center">
-          {slides.map((slide, index) => (
+        {/* Navigation Arrows (Desktop) */}
+        {!isMobile && (
+          <>
             <button
-              key={slide.id}
-              onClick={() => setCurrentSlide(index)}
-              className="group relative flex items-center justify-center py-2 shrink-0"
-              aria-label={`Go to slide ${index + 1}`}
+              onClick={prevSlide}
+              className="hidden md:flex absolute -left-4 md:-left-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 md:w-14 md:h-14 bg-white/10 hover:bg-white/30 rounded-full items-center justify-center text-white backdrop-blur-md transition-all duration-300 border border-white/20 group"
+              aria-label="Previous slide"
             >
-              <div className={`rounded-full transition-all duration-500 ${currentSlide === index
-                ? (isMobile ? "w-6 h-1.5 bg-secondary" : "w-10 h-1.5 bg-secondary shadow-glow")
-                : (isMobile ? "w-1.5 h-1.5 bg-white/40" : "w-3 h-1.5 bg-white/40 group-hover:bg-white/60")
-                }`} />
+              <ChevronLeft size={24} className="group-hover:-translate-x-0.5 transition-transform" />
             </button>
-          ))}
+            <button
+              onClick={nextSlide}
+              className="hidden md:flex absolute -right-4 md:-right-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 md:w-14 md:h-14 bg-white/10 hover:bg-white/30 rounded-full items-center justify-center text-white backdrop-blur-md transition-all duration-300 border border-white/20 group"
+              aria-label="Next slide"
+            >
+              <ChevronRight size={24} className="group-hover:translate-x-0.5 transition-transform" />
+            </button>
+          </>
+        )}
+
+        {/* Bottom Controls */}
+        <div className={`absolute left-1/2 -translate-x-1/2 flex items-center ${isMobile ? 'bottom-6 gap-4 bg-[#0A0A0C]/80 backdrop-blur-md px-5 py-2.5 rounded-full border border-white/15' : 'bottom-8 gap-6'}`}>
+          {/* Play/Pause */}
+          <button
+            onClick={() => setIsPlaying(!isPlaying)}
+            className={`${isMobile ? 'w-6 h-6 shrink-0 text-white flex items-center justify-center border-r border-white/20 pr-3' : 'w-11 h-11 bg-white/10 hover:bg-white/30 rounded-full flex items-center justify-center text-white backdrop-blur-md transition-all duration-300 border border-white/20'}`}
+            aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
+          >
+            {isPlaying ? <Pause size={isMobile ? 12 : 16} /> : <Play size={isMobile ? 12 : 16} className={isMobile ? "ml-0.5" : ""} />}
+          </button>
+
+          {/* Slide Indicators */}
+          <div className="flex gap-1.5 md:gap-2 items-center">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.id}
+                onClick={() => setCurrentSlide(index)}
+                className="group relative flex items-center justify-center py-2 shrink-0"
+                aria-label={`Go to slide ${index + 1}`}
+              >
+                <div className={`rounded-full transition-all duration-500 ${currentSlide === index
+                  ? (isMobile ? "w-6 h-1.5 bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" : "w-10 h-1.5 bg-sky-400 shadow-[0_0_14px_rgba(56,189,248,0.9)]")
+                  : (isMobile ? "w-1.5 h-1.5 bg-white/40" : "w-3 h-1.5 bg-white/40 group-hover:bg-white/60")
+                  }`} />
+              </button>
+            ))}
+          </div>
+
+          {/* Slide Counter (Desktop Only) */}
+          {!isMobile && (
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-3 py-1.5 text-white/80 text-xs font-medium">
+              <span className="text-sky-400 font-bold">{String(currentSlide + 1)}</span>
+              <span className="mx-1">/</span>
+              <span>{slides.length}</span>
+            </div>
+          )}
         </div>
 
-        {/* Slide Counter (Desktop Only) */}
+        {/* Scroll Indicator (Desktop Only) */}
         {!isMobile && (
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-3 py-1.5 text-white/80 text-xs font-medium">
-            <span className="text-secondary font-bold">{String(currentSlide + 1)}</span>
-            <span className="mx-1">/</span>
-            <span>{slides.length}</span>
-          </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2, duration: 1 }}
+            className="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50"
+          >
+            <span className="text-xs uppercase tracking-widest font-semibold text-slate-400">Scroll</span>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-5 h-8 border-2 border-white/30 rounded-full flex justify-center pt-1.5"
+            >
+              <div className="w-1 h-2 bg-sky-400 rounded-full shadow-[0_0_6px_rgba(56,189,248,0.8)]" />
+            </motion.div>
+          </motion.div>
         )}
       </div>
 
-      {/* Scroll Indicator (Desktop Only) */}
-      {!isMobile && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50"
-        >
-          <span className="text-xs uppercase tracking-widest">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-5 h-8 border-2 border-white/30 rounded-full flex justify-center pt-1.5"
-          >
-            <div className="w-1 h-2 bg-white/50 rounded-full" />
-          </motion.div>
-        </motion.div>
-      )}
-    </div>
-
-    {/* Subtle bottom fade; dark -> transparent so white page shows through */}
-    <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background via-background/60 to-transparent pointer-events-none" />
-  </section>
+      {/* Subtle bottom fade into carbon noir */}
+      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/60 to-transparent pointer-events-none" />
+    </section>
   );
 };
 
