@@ -28,11 +28,30 @@ const bcrypt = require('bcryptjs');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const { body, validationResult } = require('express-validator');
+const authStore = require('./authStore');
 
 const app = express();
 const PORT = process.env.PORT || 3004;
 
 console.log(`Backend: Starting server on port ${PORT}`);
+
+// Authentication middleware
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (!token) {
+    return res.status(401).json({ error: 'Access token required' });
+  }
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+    if (err) {
+      return res.status(403).json({ error: 'Invalid or expired token' });
+    }
+    req.user = user;
+    next();
+  });
+};
 
 // Security middleware
 if (process.env.NODE_ENV === 'production') {
@@ -462,35 +481,113 @@ app.get('/uploads/:filename', async (req, res) => {
   return res.send(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#1a365d"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="18">Indo American School</text></svg>`);
 });
 
-// Admin login route
+// Admin Authentication & Account Security Routes
 app.post('/api/admin/login', async (req, res) => {
-  console.log('Login request received:', req.body, req.headers);
-
   const { username, password } = req.body;
 
   if (!username || !password) {
-    return res.status(400).json({ error: 'Username and password required' });
+    return res.status(400).json({ error: 'Username and password are required' });
   }
 
-  // normalize for case-insensitive comparison
-  const providedUser = username.trim().toLowerCase();
-  const expectedUser = (process.env.ADMIN_USERNAME || '').trim().toLowerCase();
-
-  console.log('Login attempt:', { providedUser, expectedUser, hasHash: !!process.env.ADMIN_PASSWORD_HASH });
-
   try {
-    const isMatch = await bcrypt.compare(password, process.env.ADMIN_PASSWORD_HASH);
-    console.log('Password match:', isMatch);
+    const isMatch = await authStore.verifyCredentials(username, password);
 
-    if (providedUser === expectedUser && isMatch) {
-      const token = jwt.sign({ username: process.env.ADMIN_USERNAME || providedUser, role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '24h' });
-      res.json({ token });
+    if (isMatch) {
+      const profile = authStore.getAdminProfile();
+      const token = jwt.sign(
+        { username: profile.username, role: 'admin' },
+        process.env.JWT_SECRET,
+        { expiresIn: '24h' }
+      );
+      return res.json({ token, username: profile.username });
     } else {
-      res.status(401).json({ error: 'Invalid credentials' });
+      return res.status(401).json({ error: 'Invalid credentials. Please verify your username and password.' });
     }
   } catch (err) {
     console.error('Login error:', err);
-    res.status(500).json({ error: 'Authentication service error' });
+    return res.status(500).json({ error: 'Authentication service error' });
+  }
+});
+
+// Admin Profile route (authenticated)
+app.get('/api/admin/profile', authenticateToken, (req, res) => {
+  return res.json(authStore.getAdminProfile());
+});
+
+// Change Password route (authenticated)
+app.post('/api/admin/change-password', authenticateToken, async (req, res) => {
+  const { currentPassword, newPassword, confirmPassword } = req.body;
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ error: 'Current password and new password are required' });
+  }
+
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({ error: 'New password and confirm password do not match' });
+  }
+
+  try {
+    const result = await authStore.changePassword(currentPassword, newPassword);
+    return res.json(result);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+});
+
+// Request Password Reset Code (public, rate-limited)
+app.post('/api/admin/forgot-password', async (req, res) => {
+  const { emailOrUsername } = req.body;
+
+  if (!emailOrUsername) {
+    return res.status(400).json({ error: 'Please enter your admin username or email address' });
+  }
+
+  try {
+    const result = await authStore.createPasswordResetCode(emailOrUsername);
+    return res.json(result);
+  } catch (err) {
+    console.error('Forgot password error:', err);
+    return res.status(500).json({ error: 'Failed to process password recovery request' });
+  }
+});
+
+// Reset Password with 6-digit Code (public)
+app.post('/api/admin/reset-password', async (req, res) => {
+  const { code, newPassword, confirmPassword } = req.body;
+
+  if (!code || !newPassword) {
+    return res.status(400).json({ error: 'Verification code and new password are required' });
+  }
+
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({ error: 'New password and confirmation do not match' });
+  }
+
+  try {
+    const result = await authStore.resetPasswordWithCode(code, newPassword);
+    return res.json(result);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+});
+
+// Emergency Reset with Master Recovery Key (public)
+app.post('/api/admin/reset-with-recovery-key', async (req, res) => {
+  const { recoveryKey, newPassword, confirmPassword } = req.body;
+
+  if (!recoveryKey || !newPassword) {
+    return res.status(400).json({ error: 'Recovery key and new password are required' });
+  }
+
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({ error: 'New password and confirmation do not match' });
+  }
+
+  try {
+    const result = await authStore.resetPasswordWithRecoveryKey(recoveryKey, newPassword);
+    return res.json(result);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
   }
 });
 
@@ -968,23 +1065,7 @@ async function uploadToCloudinary(buffer, filename, mimetype, folder) {
   });
 }
 
-// Authentication middleware
-const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
 
-  if (!token) {
-    return res.status(401).json({ error: 'Access token required' });
-  }
-
-  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
-    if (err) {
-      return res.status(403).json({ error: 'Invalid or expired token' });
-    }
-    req.user = user;
-    next();
-  });
-};
 
 // ERP router and login removed
 app.set('db', db);

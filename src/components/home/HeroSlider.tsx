@@ -16,7 +16,7 @@ const slideData = [
     id: 1,
     fallbackImage: heroNew,
     slotKey: 'hero_slide_1',
-    title: "Welcome to Indo American School",
+    title: "Inspiring Minds, Empowering Future Leaders",
     subtitle: "Excellence in Education",
     description: "Empowering young minds with knowledge, values, and skills for a brighter tomorrow. Join our family of achievers and leaders.",
     accent: "24+ Years of Trust",
@@ -164,54 +164,54 @@ const HeroSlider = () => {
 
   return (
     <section
-      className={`relative overflow-hidden ${isMobile ? 'h-[65svh] min-h-[360px] max-h-[520px]' : 'h-[100svh] min-h-[600px] max-h-[900px]'}`}
+      className={`relative overflow-hidden bg-[#0A0A0C] ${isMobile ? 'h-[65svh] min-h-[360px] max-h-[520px]' : 'h-[100svh] min-h-[600px] max-h-[900px]'}`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       {/* Background Slides */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentSlide}
-          initial={{ opacity: 0, scale: 1.1, filter: "blur(2px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          exit={{ opacity: 0, scale: 0.98, filter: "blur(1px)" }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute inset-0"
-          style={{ willChange: 'transform, opacity, filter' }}
-        >
+      <div className="absolute inset-0 bg-[#0A0A0C] overflow-hidden">
+        <AnimatePresence initial={false}>
           <motion.div
-            role="img"
-            aria-label={slides[currentSlide].altDescription}
-            className="absolute inset-0 bg-cover md:bg-center"
-            style={{
-              backgroundImage: `url(${slides[currentSlide].image})`,
-              backgroundPosition: isMobile ? getMobileBackgroundPosition() : 'center',
-              y: yParallax,
-              scale: 1.1 // Slightly scale up to prevent edges showing during parallax
-            }}
-          />
-          {!isMobile && (
-            <>
-              {/* Wider banner carbon noir wash with smooth merge toward the right */}
-              <div className="absolute inset-y-0 left-0 w-full lg:w-4/5 bg-gradient-to-r from-[#0A0A0C]/95 via-[#0A0A0C]/80 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 h-44 md:h-56 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/70 to-transparent" />
-            </>
-          )}
-        </motion.div>
-      </AnimatePresence>
+            key={currentSlide}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            className="absolute inset-0 overflow-hidden"
+            style={{ willChange: 'opacity' }}
+          >
+            <motion.div
+              role="img"
+              aria-label={slides[currentSlide].altDescription}
+              className="absolute -inset-2 bg-cover md:bg-center transform-gpu will-change-transform"
+              style={{
+                backgroundImage: `url(${slides[currentSlide].image})`,
+                backgroundPosition: isMobile ? getMobileBackgroundPosition() : 'center',
+                y: yParallax,
+                scale: 1.08 // Ensure edges never show during parallax or subpixel rendering
+              }}
+            />
+            {isMobile ? (
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/90 via-[#0A0A0C]/50 to-[#0A0A0C]/30 pointer-events-none" />
+            ) : (
+              <>
+                {/* Wider banner carbon noir wash with smooth merge toward the right */}
+                <div className="absolute inset-y-0 left-0 w-full lg:w-4/5 bg-gradient-to-r from-[#0A0A0C]/95 via-[#0A0A0C]/80 to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-44 md:h-56 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/70 to-transparent pointer-events-none" />
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
       {/* Ambient Prismatic Radial Highlights */}
       {!isMobile && (
         <>
-          <motion.div
-            className="absolute top-16 right-24 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"
-            animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.3, 0.15] }}
-            transition={{ duration: 7, repeat: Infinity }}
+          <div
+            className="absolute top-16 right-24 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl pointer-events-none transform-gpu animate-pulse"
           />
-          <motion.div
-            className="absolute bottom-28 left-16 w-60 h-60 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"
-            animate={{ scale: [1, 1.25, 1], opacity: [0.1, 0.25, 0.1] }}
-            transition={{ duration: 5, repeat: Infinity, delay: 1.5 }}
+          <div
+            className="absolute bottom-28 left-16 w-60 h-60 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none transform-gpu animate-pulse"
           />
         </>
       )}
@@ -229,34 +229,34 @@ const HeroSlider = () => {
           >
             {/* Accent Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15, duration: 0.5 }}
-              className={`inline-flex items-center gap-2 rounded-full font-bold uppercase tracking-wider ${isMobile
-                ? 'px-3.5 py-1 text-[11px] mb-3 bg-sky-400/15 text-sky-300 border border-sky-400/30 backdrop-blur-md'
-                : 'px-4 py-1.5 text-xs mb-5 bg-sky-400/10 text-sky-300 border border-sky-400/30 backdrop-blur-lg'
+              transition={{ delay: 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className={`inline-flex items-center gap-2.5 rounded-full font-bold uppercase tracking-[0.14em] select-none ${isMobile
+                ? 'px-3.5 py-1 text-[11px] mb-3 bg-sky-400/15 text-sky-300 border border-sky-400/30 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]'
+                : 'px-5 py-2 text-xs mb-5 bg-sky-400/12 text-sky-300 border border-sky-400/35 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]'
                 }`}
             >
-              <Sparkles size={isMobile ? 12 : 14} className="text-sky-400 animate-pulse" />
-              <span>{slides[currentSlide].accent}</span>
+              <Sparkles size={isMobile ? 12 : 14} className="text-sky-400 shrink-0 animate-pulse" />
+              <span className="leading-none pt-0.5">{slides[currentSlide].accent}</span>
             </motion.div>
 
             {/* Subtitle */}
             <motion.p
-              initial={{ opacity: 0, x: isMobile ? 0 : -20 }}
+              initial={{ opacity: 0, x: isMobile ? 0 : -16 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.25, duration: 0.5 }}
-              className={`font-bold uppercase tracking-widest text-sky-400/90 ${isMobile ? 'text-xs mb-1.5' : 'text-sm md:text-base mb-3'}`}
+              transition={{ delay: 0.22, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className={`font-extrabold uppercase tracking-[0.2em] text-sky-400 ${isMobile ? 'text-[11px] mb-2' : 'text-xs sm:text-sm md:text-base mb-3.5'}`}
             >
               {slides[currentSlide].subtitle}
             </motion.p>
 
             {/* Title */}
             <motion.h1
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.7, ease: "easeOut" }}
-              className={`font-heading font-black text-white leading-[1.08] tracking-tight ${isMobile ? 'text-3xl sm:text-4xl mb-3' : 'text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-5'
+              transition={{ delay: 0.3, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className={`font-heading font-extrabold text-white leading-[1.06] tracking-[-0.035em] ${isMobile ? 'text-3xl sm:text-4xl mb-3' : 'text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-6'
                 }`}
             >
               {slides[currentSlide].title}
@@ -264,10 +264,10 @@ const HeroSlider = () => {
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.5 }}
-              className={`text-slate-300 leading-relaxed font-normal ${isMobile ? 'text-xs mb-5 max-w-sm' : 'text-base md:text-lg mb-8 max-w-2xl text-slate-200/90'
+              transition={{ delay: 0.4, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className={`text-slate-200/90 leading-[1.7] font-normal ${isMobile ? 'text-xs mb-5 max-w-sm' : 'text-base md:text-lg mb-8 max-w-2xl text-slate-200/95'
                 }`}
             >
               {slides[currentSlide].description}
@@ -275,20 +275,20 @@ const HeroSlider = () => {
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.5 }}
-              className={`flex flex-row gap-3 w-full ${isMobile ? 'justify-center' : 'items-center sm:items-start'}`}
+              transition={{ delay: 0.48, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className={`flex flex-row gap-3.5 w-full ${isMobile ? 'justify-center' : 'items-center sm:items-start'}`}
             >
               <Button
                 asChild
                 size={isMobile ? "default" : "lg"}
-                className={`bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 hover:from-white hover:to-sky-300 text-slate-950 font-black rounded-full shadow-lg shadow-sky-400/25 hover:shadow-sky-400/40 transition-all duration-300 group ${isMobile ? 'w-full max-w-[200px] h-11 text-xs' : 'text-sm md:text-base px-8 py-6'
+                className={`rounded-full shadow-[0_4px_25px_rgba(56,189,248,0.3)] hover:shadow-[0_8px_35px_rgba(56,189,248,0.5)] group ${isMobile ? 'w-full max-w-[200px] h-11 text-xs' : 'text-sm md:text-base px-8 h-12 md:h-13'
                   }`}
               >
                 <Link to="/admissions" className="flex items-center justify-center gap-2">
                   <span>Admissions 2026-27</span>
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight size={16} className="group-hover:translate-x-1.5 transition-transform duration-300 ease-spring" />
                 </Link>
               </Button>
 
@@ -296,7 +296,7 @@ const HeroSlider = () => {
                 asChild
                 size={isMobile ? "default" : "lg"}
                 variant="outline"
-                className={`border border-white/20 text-white hover:bg-white/10 hover:border-white/50 font-bold rounded-full bg-white/5 backdrop-blur-md transition-all duration-300 ${isMobile ? 'w-full max-w-[140px] h-11 text-xs' : 'text-sm md:text-base px-7 py-6'
+                className={`rounded-full border border-white/20 hover:border-white/45 text-white hover:text-white bg-white/[0.05] hover:bg-white/[0.12] backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] ${isMobile ? 'w-full max-w-[140px] h-11 text-xs' : 'text-sm md:text-base px-7 h-12 md:h-13'
                   }`}
               >
                 <Link to="/about" className="flex items-center justify-center">

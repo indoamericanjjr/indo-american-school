@@ -5,7 +5,8 @@ import { useEffect } from "react";
 import {
   BookOpen, GraduationCap, Award, Users, Clock, Calendar,
   Beaker, Calculator, Globe, Palette, Music, Code,
-  Trophy, Medal, Star, Target, CheckCircle, ArrowRight
+  Trophy, Medal, Star, Target, CheckCircle, ArrowRight,
+  Sun, Utensils, Bell, Bus
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -111,12 +112,12 @@ const Academics = () => {
   ];
 
   const dailySchedule = [
-    { time: "7:30 AM - 7:45 AM", activity: "Prayer", description: "Morning prayers and meditation" },
-    { time: "7:45 AM - 12:00 PM", activity: "Lecture 1-4", description: "Core academic subjects" },
-    { time: "12:00 PM - 1:00 PM", activity: "Lunch Break", description: "Lunch and recreation" },
-    { time: "1:00 PM - 3:30 PM", activity: "Lecture 5-8", description: "Academic sessions continue" },
-    { time: "3:30 PM - 3:45 PM", activity: "Holiday", description: "Short break and preparation for dispersal" },
-    { time: "3:45 PM - 4:00 PM", activity: "Dispersal", description: "School buses depart" },
+    { time: "7:30 AM - 7:45 AM", activity: "Morning Assembly & Prayer", description: "Morning prayers, news reading, and mindfulness meditation", icon: Sun },
+    { time: "7:45 AM - 12:00 PM", activity: "Academic Periods 1 – 4", description: "Core academic coursework, STEM labs & conceptual discussions", icon: BookOpen },
+    { time: "12:00 PM - 1:00 PM", activity: "Lunch & Recreation", description: "Healthy meals, peer interaction, and recreation break", icon: Utensils },
+    { time: "1:00 PM - 3:30 PM", activity: "Academic Periods 5 – 8", description: "Practical experiments, language enrichment & sports training", icon: GraduationCap },
+    { time: "3:30 PM - 3:45 PM", activity: "Review & Wrap-Up", description: "Diary entries, homework briefing, and orderly pack-up", icon: Bell },
+    { time: "3:45 PM - 4:00 PM", activity: "Safe Dispersal", description: "GPS-monitored fleet departures and parent pickups", icon: Bus },
   ];
 
   useEffect(() => {
@@ -386,18 +387,18 @@ const Academics = () => {
               >
                 <Card className="h-full bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-sky-400/40 hover:shadow-xl transition-all group rounded-2xl">
                   <CardHeader>
-                    <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center mb-4 group-hover:bg-sky-400 transition-colors">
-                      <program.icon className="w-6 h-6 text-sky-400 group-hover:text-slate-950 transition-colors" />
+                    <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center mb-3.5 group-hover:bg-sky-400 transition-colors">
+                      <program.icon className="w-5 h-5 text-sky-400 group-hover:text-slate-950 transition-colors" />
                     </div>
-                    <CardTitle className="text-xl font-heading font-bold text-white group-hover:text-sky-300 transition-colors">
+                    <CardTitle className="text-lg font-heading font-bold text-white group-hover:text-sky-300 transition-colors leading-snug">
                       {program.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-slate-300 text-sm leading-relaxed mb-4">{program.description}</p>
+                    <p className="text-slate-300/90 text-sm leading-relaxed mb-4 font-normal">{program.description}</p>
                     <ul className="space-y-2 pt-2 border-t border-white/10">
                       {program.features.map((feature, j) => (
-                        <li key={j} className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                        <li key={j} className="flex items-center gap-2 text-[13px] font-medium text-slate-300">
                           <ArrowRight className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                           {feature}
                         </li>
@@ -423,7 +424,7 @@ const Academics = () => {
           >
             <span className="text-sky-400 text-xs uppercase tracking-widest font-semibold">Honors & Accolades</span>
             <h2 className="text-3xl md:text-4xl font-heading font-bold mt-2 text-white">Our Academic Achievements</h2>
-            <p className="text-slate-300 text-sm mt-2">Celebrating our scholars whose hard work and relentless dedication make us proud.</p>
+            <p className="text-slate-300 text-sm mt-2 font-normal">Celebrating our scholars whose hard work and relentless dedication make us proud.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -434,18 +435,18 @@ const Academics = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="glass-card bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-sky-400/40 transition-all hover:-translate-y-1"
+                className="glass-card bg-white/[0.03] border border-white/10 rounded-2xl p-5 sm:p-6 hover:border-sky-400/40 transition-all hover:-translate-y-1"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0 text-sky-400">
-                    <achievement.icon className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0 text-sky-400 mt-0.5">
+                    <achievement.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-400/25 mb-2">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-400/25 mb-1.5">
                       {achievement.year}
                     </span>
-                    <h3 className="font-heading font-bold text-lg text-white mb-1">{achievement.title}</h3>
-                    <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">{achievement.description}</p>
+                    <h3 className="font-heading font-semibold text-base text-white mb-1 leading-snug">{achievement.title}</h3>
+                    <p className="text-slate-400 text-xs sm:text-[13px] leading-relaxed font-normal">{achievement.description}</p>
                   </div>
                 </div>
               </motion.div>
@@ -467,12 +468,12 @@ const Academics = () => {
             <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-white mt-2">
               Daily School Schedule
             </h2>
-            <p className="text-slate-300 text-sm mt-2">A balanced rhythm of rigorous academics, athletic exercise, and rejuvenation.</p>
+            <p className="text-slate-300 text-sm mt-2 font-normal">A balanced rhythm of rigorous academics, athletic exercise, and rejuvenation.</p>
           </motion.div>
 
           <div className="max-w-3xl mx-auto">
             <div className="relative">
-              <div className="absolute left-7 top-0 bottom-0 w-0.5 bg-white/10"></div>
+              <div className="absolute left-6 top-3 bottom-3 w-px bg-white/10"></div>
               {dailySchedule.map((item, i) => (
                 <motion.div
                   key={i}
@@ -480,19 +481,19 @@ const Academics = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="relative flex items-start gap-5 pb-7 last:pb-0"
+                  className="relative flex items-start gap-4 sm:gap-5 pb-6 last:pb-0"
                 >
-                  <div className="relative z-10 w-14 h-14 rounded-2xl bg-[#121217] text-sky-400 border border-sky-400/30 flex items-center justify-center shrink-0 shadow-lg">
-                    <Clock className="w-6 h-6" />
+                  <div className="relative z-10 w-12 h-12 rounded-xl bg-[#121217] text-sky-400 border border-sky-400/30 flex items-center justify-center shrink-0 shadow-lg">
+                    <item.icon className="w-5 h-5" />
                   </div>
-                  <div className="bg-white/[0.03] backdrop-blur-xl rounded-2xl p-5 shadow-lg border border-white/10 flex-1 hover:border-sky-400/40 transition-colors text-white">
+                  <div className="bg-white/[0.03] backdrop-blur-xl rounded-2xl p-4.5 sm:p-5 shadow-lg border border-white/10 flex-1 hover:border-sky-400/40 hover:bg-white/[0.05] transition-all text-white">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <h3 className="font-heading font-bold text-base text-white">{item.activity}</h3>
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-400/25">
+                      <h3 className="font-heading font-semibold text-base text-white">{item.activity}</h3>
+                      <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-400/25">
                         {item.time}
                       </span>
                     </div>
-                    <p className="text-slate-400 text-xs sm:text-sm">{item.description}</p>
+                    <p className="text-slate-400 text-xs sm:text-[13px] leading-relaxed font-normal">{item.description}</p>
                   </div>
                 </motion.div>
               ))}

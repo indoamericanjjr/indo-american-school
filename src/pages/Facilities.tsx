@@ -316,7 +316,7 @@ const Facilities = () => {
                         <div className="w-12 h-12 rounded-xl bg-sky-400/15 flex items-center justify-center shrink-0">
                           <facility.icon className="w-6 h-6 text-sky-400" />
                         </div>
-                        <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white">
+                        <h3 className="text-xl sm:text-2xl font-heading font-bold text-white">
                           {facility.title}
                         </h3>
                       </div>

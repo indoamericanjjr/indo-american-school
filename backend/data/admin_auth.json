@@ -1,0 +1,9 @@
+{
+  "username": "IAS",
+  "passwordHash": "$2b$12$6wLkk51FCT1Y7sdqFptBiekISHWhXbfHVYmNeKilu/IkqCn22sCtW",
+  "email": "american.indo2@gmail.com",
+  "recoveryKeyHash": "37da40416c11fde54d2cf5686aff096286c991d68a9b5fc94791ba2d11a903ee",
+  "resetCodeHash": "ee4ab477e888ec89338a2a94e7df5593751a8104d5baacee2b3b2660f3e1e959",
+  "resetCodeExpiry": 1791917033005,
+  "updatedAt": "2026-10-13T18:28:53.005Z"
+}

@@ -16,7 +16,7 @@ interface GalleryImage {
 
 const GallerySection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, amount: 0.15 });
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -103,8 +103,8 @@ const GallerySection = () => {
               galleryImages.slice(0, 5).map((image, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.35, delay: index * 0.05 }}
                   className={`relative group cursor-pointer overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl hover:shadow-2xl transition-all border border-white/10 hover:border-sky-400/40 ${
                     index === 0 ? "col-span-2 row-span-2" : ""

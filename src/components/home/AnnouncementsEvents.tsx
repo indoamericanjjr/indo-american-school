@@ -64,7 +64,7 @@ const AnnouncementMarquee = memo(({ announcements, events }: { announcements: An
 
 const AnnouncementsEvents = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, amount: 0.15 });
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
 
@@ -136,7 +136,7 @@ const AnnouncementsEvents = () => {
                               {new Date(announcement.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
                             </span>
                           </div>
-                          <h3 className="font-heading font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors mb-1.5 leading-snug">
+                          <h3 className="font-heading font-semibold text-sm sm:text-[15px] text-white group-hover:text-sky-300 transition-colors mb-1.5 leading-snug">
                             {announcement.title}
                           </h3>
                           <p className="text-xs sm:text-sm text-slate-400 line-clamp-2 leading-relaxed">{announcement.description}</p>
@@ -209,7 +209,7 @@ const AnnouncementsEvents = () => {
                           )}
                         </div>
 
-                        <h3 className="font-heading font-bold text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors mb-1.5 leading-snug">
+                        <h3 className="font-heading font-semibold text-sm sm:text-[15px] text-white group-hover:text-sky-300 transition-colors mb-1.5 leading-snug">
                           {event.title}
                         </h3>
                         {event.venue && (

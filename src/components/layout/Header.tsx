@@ -221,7 +221,7 @@ const Header = () => {
                         aria-haspopup={link.subLinks ? "menu" : undefined}
                         aria-expanded={link.subLinks ? activeDropdown === link.name : undefined}
                         className={`relative px-3.5 py-2 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center gap-1 group ${location.pathname === link.path
-                          ? "text-sky-400 bg-white/[0.08] shadow-sm"
+                          ? "text-sky-400 bg-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]"
                           : "text-slate-200 hover:text-sky-400 hover:bg-white/5"
                           }`}
                       >
@@ -236,7 +236,7 @@ const Header = () => {
                           <motion.div
                             layoutId="activeNav"
                             className="absolute bottom-0 left-3 right-3 h-0.5 bg-gradient-to-r from-sky-400 to-sky-200 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]"
-                            transition={{ duration: 0.3 }}
+                            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                           />
                         )}
                       </Link>
@@ -246,18 +246,18 @@ const Header = () => {
                     <AnimatePresence>
                       {link.subLinks && activeDropdown === link.name && (
                         <motion.div
-                          initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                          initial={{ opacity: 0, y: 10, scale: 0.97 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                          transition={{ duration: 0.18, ease: "easeOut" }}
-                          className="absolute top-[115%] left-0 bg-[#0E0F14]/95 backdrop-blur-2xl shadow-2xl rounded-2xl overflow-hidden min-w-[260px] border border-white/10 z-50 p-2.5 text-white"
+                          exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute top-[115%] left-0 bg-[#0E0F14]/95 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.12)] rounded-2xl overflow-hidden min-w-[260px] border border-white/10 z-50 p-2 text-white"
                         >
                           <div className="flex flex-col gap-1">
                             {link.subLinks.map((subLink) => (
                               <Link
                                 key={subLink.name}
                                 to={subLink.path}
-                                className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl hover:bg-white/10 text-slate-300 hover:text-sky-400 transition-all group"
+                                className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl hover:bg-white/10 text-slate-300 hover:text-sky-400 transition-all duration-200 ease-spring group"
                               >
                                 <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
                                   <span className="w-1.5 h-1.5 rounded-full bg-sky-400 group-hover:bg-slate-950 transition-colors" />
@@ -280,7 +280,7 @@ const Header = () => {
                 {/* Admission 2026-27 Prismatic Button */}
                 <Button
                   asChild
-                  className="hidden sm:inline-flex bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 hover:from-white hover:to-sky-300 text-slate-950 font-black rounded-full px-5 py-2 shadow-lg shadow-sky-400/20 hover:shadow-sky-400/35 transition-all duration-300 hover:scale-105 text-xs uppercase tracking-wider"
+                  className="hidden sm:inline-flex rounded-full px-5 py-2 h-9 text-xs font-bold uppercase tracking-wider"
                 >
                   <Link to="/admissions">
                     Admissions 2026-27

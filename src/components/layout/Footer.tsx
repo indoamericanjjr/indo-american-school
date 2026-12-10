@@ -1,11 +1,8 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Youtube, ArrowUp, Heart } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Youtube, Heart } from "lucide-react";
 import logo from "@/assets/optimized/indo-logo.webp";
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <footer className="bg-[#08080A] text-slate-200 relative overflow-hidden border-t border-white/10">
@@ -191,14 +188,6 @@ const Footer = () => {
               Staff Portal
             </Link>
           </div>
-
-          <button
-            onClick={scrollToTop}
-            aria-label="Scroll to top of page"
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-sky-400 hover:text-slate-950 border border-white/10 flex items-center justify-center transition-all duration-300"
-          >
-            <ArrowUp size={14} />
-          </button>
         </div>
       </div>
     </footer>

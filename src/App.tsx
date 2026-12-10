@@ -2,7 +2,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { toast } from "@/hooks/use-toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ThemeProvider } from "next-themes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -36,6 +35,8 @@ import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 
 
+import OccasionMotionPlayer from "@/components/festive/OccasionMotionPlayer";
+
 const queryClient = new QueryClient();
 
 const AnimatedRoutes = () => {
@@ -62,15 +63,19 @@ const AnimatedRoutes = () => {
 
 const App = () => {
   const [showSplash, setShowSplash] = useState(true);
-  const [showAchievementModal, setShowAchievementModal] = useState(false);
+  const [showFestiveModal, setShowFestiveModal] = useState(false);
 
-  // Show achievements notification on full load
+  // Show festive Dussehra celebration on load (respecting "don't show again today")
   useEffect(() => {
     if (!showSplash) {
-      const timer = setTimeout(() => {
-        setShowAchievementModal(true);
-      }, 500); // Small delay after splash screen
-      return () => clearTimeout(timer);
+      const todayStr = new Date().toISOString().split("T")[0];
+      const dismissedDate = localStorage.getItem("ias_dussehra_dismissed_date");
+      if (dismissedDate !== todayStr) {
+        const timer = setTimeout(() => {
+          setShowFestiveModal(true);
+        }, 500); // Smooth entrance after splash screen
+        return () => clearTimeout(timer);
+      }
     }
   }, [showSplash]);
 
@@ -108,38 +113,13 @@ const App = () => {
                 <BrowserRouter>
                   <CommandPalette />
                   <AnimatedRoutes />
+                  <OccasionMotionPlayer
+                    isOpen={showFestiveModal}
+                    onClose={() => setShowFestiveModal(false)}
+                  />
                 </BrowserRouter>
               </div>
             )}
-
-            <Dialog open={showAchievementModal} onOpenChange={setShowAchievementModal}>
-              <DialogContent className="max-w-[98vw] w-[95vw] sm:max-w-fit sm:w-auto p-0 sm:p-1 bg-transparent border-none shadow-none overflow-visible [&>button]:bg-white [&>button]:text-black [&>button]:opacity-100 [&>button]:shadow-xl [&>button]:rounded-full [&>button]:w-8 [&>button]:h-8 [&>button]:flex [&>button]:items-center [&>button]:justify-center [&>button]:-top-4 [&>button]:-right-4 [&>button:hover]:bg-slate-200 [&>button:hover]:opacity-100 z-[100]">
-                <DialogHeader className="sr-only">
-                  <DialogTitle>School Achievements</DialogTitle>
-                  <DialogDescription>Student performance and latest achievements flyer.</DialogDescription>
-                </DialogHeader>
-                
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.85, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
-                  className="relative flex justify-center items-center rounded-xl md:rounded-2xl overflow-hidden shadow-2xl ring-4 ring-white/30 backdrop-blur-sm"
-                >
-                  <img
-                    src="/professional_enhanced_school_result.png"
-                    onError={(e) => {
-                      // Fallback in case the name differs
-                      const target = e.target as HTMLImageElement;
-                      if (!target.src.includes('?fallback')) {
-                         target.src = '/indo-notification-result.jpeg?fallback=true';
-                      }
-                    }}
-                    alt="Latest achievements notification"
-                    className="w-full sm:max-w-[600px] h-auto max-h-[90vh] object-contain bg-white/90 block rounded-xl md:rounded-2xl"
-                  />
-                </motion.div>
-              </DialogContent>
-            </Dialog>
 
           </TooltipProvider>
         </ThemeProvider>

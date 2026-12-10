@@ -36,7 +36,7 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, amount: 0.15 });
 
   return (
     <section ref={ref} className="py-20 md:py-28 bg-[#0A0A0C] relative overflow-hidden text-white border-y border-white/10">
@@ -82,7 +82,7 @@ const TestimonialsSection = () => {
                       {testimonial.name[0]}
                     </div>
                     <div>
-                      <h4 className="font-heading font-bold text-white text-sm sm:text-base">{testimonial.name}</h4>
+                      <h4 className="font-heading font-semibold text-white text-sm sm:text-[15px]">{testimonial.name}</h4>
                       <p className="text-[11px] sm:text-xs text-sky-400/90 font-medium">{testimonial.role}</p>
                     </div>
                   </div>

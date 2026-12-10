@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,7 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Bell, Calendar, Image, MessageSquare, Users, LogOut, Plus, Trash2, Edit, Download, Eye, FileText, Mail, EyeOff, Shield, BarChart3, Settings, Home, User, Menu, X, Upload } from "lucide-react";
+import { Bell, Calendar, Image, MessageSquare, Users, LogOut, Plus, Trash2, Edit, Download, Eye, FileText, Mail, EyeOff, Shield, BarChart3, Settings, Home, User, Menu, X, Upload, Key, Lock, CheckCircle2, AlertCircle, ArrowLeft, RefreshCw, ExternalLink } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 
@@ -102,6 +103,30 @@ const Admin = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { toast } = useToast();
 
+  // Security & Password states
+  const [showPassword, setShowPassword] = useState(false);
+  const [adminProfile, setAdminProfile] = useState<{ username: string; email: string; updatedAt: string } | null>(null);
+
+  // Forgot Password / Recovery dialog state
+  const [forgotModalOpen, setForgotModalOpen] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState<'otp' | 'key'>('otp');
+  const [recoveryStep, setRecoveryStep] = useState<'request' | 'verify'>('request');
+  const [recoveryIdentifier, setRecoveryIdentifier] = useState('IAS');
+  const [recoveryCode, setRecoveryCode] = useState('');
+  const [recoveryKey, setRecoveryKey] = useState('');
+  const [recoveryNewPassword, setRecoveryNewPassword] = useState('');
+  const [recoveryConfirmPassword, setRecoveryConfirmPassword] = useState('');
+  const [recoveryLoading, setRecoveryLoading] = useState(false);
+  const [showRecoveryPassword, setShowRecoveryPassword] = useState(false);
+
+  // Authenticated Change Password state
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [changePasswordLoading, setChangePasswordLoading] = useState(false);
+
   // Data states
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
@@ -150,6 +175,7 @@ const Admin = () => {
     if (token) {
       setIsLoggedIn(true);
       fetchAllData();
+      fetchAdminProfile();
     }
     setLoading(false);
   }, []);
@@ -239,6 +265,22 @@ const Admin = () => {
     }
   };
 
+  const fetchAdminProfile = async () => {
+    try {
+      const token = sessionStorage.getItem("adminToken");
+      if (!token) return;
+      const res = await fetch('/api/admin/profile', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setAdminProfile(data);
+      }
+    } catch {
+      // ignore
+    }
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -252,19 +294,184 @@ const Admin = () => {
         sessionStorage.setItem("adminToken", data.token);
         setIsLoggedIn(true);
         fetchAllData();
-        toast({ title: "Login Successful", description: "Welcome to Admin Panel" });
+        fetchAdminProfile();
+        toast({ title: "Login Successful", description: "Welcome to Indo American School Admin Panel" });
       } else {
         toast({ title: "Login Failed", description: data.error || "Invalid credentials", variant: "destructive" });
       }
     } catch (error) {
-      toast({ title: "Login Failed", description: "Network error", variant: "destructive" });
+      toast({ title: "Login Failed", description: "Network error connecting to backend.", variant: "destructive" });
+    }
+  };
+
+  // Request 6-digit recovery OTP code
+  const handleRequestResetCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!recoveryIdentifier.trim()) {
+      toast({ title: "Input Required", description: "Please enter your username or registered email.", variant: "destructive" });
+      return;
+    }
+    setRecoveryLoading(true);
+    try {
+      const res = await fetch('/api/admin/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emailOrUsername: recoveryIdentifier.trim() }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        toast({ title: "Recovery Code Dispatched", description: data.message });
+        setRecoveryStep('verify');
+      } else {
+        toast({ title: "Request Failed", description: data.error || "Unable to send recovery code", variant: "destructive" });
+      }
+    } catch {
+      toast({ title: "Network Error", description: "Could not reach password recovery service.", variant: "destructive" });
+    } finally {
+      setRecoveryLoading(false);
+    }
+  };
+
+  // Verify 6-digit OTP code and set new password
+  const handleVerifyAndReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!recoveryCode.trim() || !recoveryNewPassword) {
+      toast({ title: "Input Required", description: "Please enter the recovery code and your new password.", variant: "destructive" });
+      return;
+    }
+    if (recoveryNewPassword.length < 8) {
+      toast({ title: "Password Too Short", description: "New password must be at least 8 characters long.", variant: "destructive" });
+      return;
+    }
+    if (recoveryNewPassword !== recoveryConfirmPassword) {
+      toast({ title: "Password Mismatch", description: "New password and confirmation do not match.", variant: "destructive" });
+      return;
+    }
+    setRecoveryLoading(true);
+    try {
+      const res = await fetch('/api/admin/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: recoveryCode.trim(),
+          newPassword: recoveryNewPassword,
+          confirmPassword: recoveryConfirmPassword,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        toast({ title: "Password Reset Successful", description: "Your new password is now active. Please sign in." });
+        setForgotModalOpen(false);
+        setRecoveryStep('request');
+        setRecoveryCode('');
+        setRecoveryNewPassword('');
+        setRecoveryConfirmPassword('');
+        setPassword(recoveryNewPassword);
+      } else {
+        toast({ title: "Reset Failed", description: data.error || "Invalid code or request", variant: "destructive" });
+      }
+    } catch {
+      toast({ title: "Network Error", description: "Could not reach reset service.", variant: "destructive" });
+    } finally {
+      setRecoveryLoading(false);
+    }
+  };
+
+  // Emergency Master Key Reset
+  const handleEmergencyKeyReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!recoveryKey.trim() || !recoveryNewPassword) {
+      toast({ title: "Input Required", description: "Please enter the recovery key and your new password.", variant: "destructive" });
+      return;
+    }
+    if (recoveryNewPassword.length < 8) {
+      toast({ title: "Password Too Short", description: "New password must be at least 8 characters long.", variant: "destructive" });
+      return;
+    }
+    if (recoveryNewPassword !== recoveryConfirmPassword) {
+      toast({ title: "Password Mismatch", description: "New password and confirmation do not match.", variant: "destructive" });
+      return;
+    }
+    setRecoveryLoading(true);
+    try {
+      const res = await fetch('/api/admin/reset-with-recovery-key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recoveryKey: recoveryKey.trim(),
+          newPassword: recoveryNewPassword,
+          confirmPassword: recoveryConfirmPassword,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        toast({ title: "Emergency Reset Succeeded", description: "Password reset with emergency master key. Please sign in." });
+        setForgotModalOpen(false);
+        setRecoveryKey('');
+        setRecoveryNewPassword('');
+        setRecoveryConfirmPassword('');
+        setPassword(recoveryNewPassword);
+      } else {
+        toast({ title: "Reset Failed", description: data.error || "Invalid recovery key", variant: "destructive" });
+      }
+    } catch {
+      toast({ title: "Network Error", description: "Could not reach reset service.", variant: "destructive" });
+    } finally {
+      setRecoveryLoading(false);
+    }
+  };
+
+  // Change Password while logged in
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentPassword || !newPassword) {
+      toast({ title: "Input Required", description: "Please enter both current and new passwords.", variant: "destructive" });
+      return;
+    }
+    if (newPassword.length < 8) {
+      toast({ title: "Password Too Short", description: "New password must be at least 8 characters long.", variant: "destructive" });
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      toast({ title: "Password Mismatch", description: "New password and confirmation do not match.", variant: "destructive" });
+      return;
+    }
+    setChangePasswordLoading(true);
+    try {
+      const token = sessionStorage.getItem("adminToken");
+      const res = await fetch('/api/admin/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          currentPassword,
+          newPassword,
+          confirmPassword: confirmNewPassword
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        toast({ title: "Password Updated", description: "Your administrator password has been updated successfully." });
+        setCurrentPassword('');
+        setNewPassword('');
+        setConfirmNewPassword('');
+        fetchAdminProfile();
+      } else {
+        toast({ title: "Change Failed", description: data.error || "Current password incorrect", variant: "destructive" });
+      }
+    } catch {
+      toast({ title: "Network Error", description: "Could not update password.", variant: "destructive" });
+    } finally {
+      setChangePasswordLoading(false);
     }
   };
 
   const handleLogout = () => {
     sessionStorage.removeItem("adminToken");
     setIsLoggedIn(false);
-    toast({ title: "Logged Out" });
+    toast({ title: "Logged Out", description: "You have been logged out of the admin panel." });
   };
 
   // Generic CRUD functions
@@ -374,82 +581,300 @@ const Admin = () => {
 
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5 flex flex-col items-center justify-center p-4">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTM2IDM0aDR2MWgtNHYtMXptMC0yaDF2NGgtMXYtNHptMi0yaDF2MWgtMXYtMXptLTIgMGgxdjFoLTF2LTF6bTIgMmgxdjFoLTF2LTF6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20"></div>
+      <div className="min-h-screen bg-[#0A0A0C] text-slate-100 flex flex-col items-center justify-center p-4 relative overflow-hidden selection:bg-sky-500/30 selection:text-white">
+        {/* Ambient Radial Highlights */}
+        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.03] pointer-events-none" />
 
-        <Card className="w-full max-w-md shadow-2xl border-0 bg-card/95 backdrop-blur-sm relative z-10">
-          <CardHeader className="text-center pb-2">
-            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-              <Shield className="w-8 h-8 text-primary-foreground" />
+        <div className="w-full max-w-md relative z-10">
+          <div className="bg-[#121217]/95 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 sm:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.1)]">
+            {/* Header */}
+            <div className="text-center mb-8">
+              <div className="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(56,189,248,0.25)]">
+                <Shield className="w-8 h-8" />
+              </div>
+              <h1 className="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
+                Admin <span className="ice-gradient-text font-black">Portal</span>
+              </h1>
+              <p className="text-slate-400 text-xs sm:text-sm mt-1.5 font-normal">
+                Indo American School Management System
+              </p>
             </div>
-            <CardTitle className="text-2xl font-display font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Admin Portal
-            </CardTitle>
-            <p className="text-muted-foreground text-sm mt-2">
-              Indo American School Management System
-            </p>
-          </CardHeader>
-          <CardContent className="pt-6">
-            <form onSubmit={handleLogin} className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="username" className="text-sm font-medium flex items-center gap-2">
-                  <User size={16} />
+
+            {/* Login Form */}
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div className="space-y-1.5">
+                <Label htmlFor="username" className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                  <User size={14} className="text-sky-400" />
                   Username
                 </Label>
                 <Input
                   id="username"
-                  placeholder="Enter admin username"
+                  placeholder="e.g. IAS"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
-                  className="h-11"
+                  autoComplete="username"
+                  className="h-12 bg-white/[0.04] border-white/15 text-white placeholder:text-slate-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 rounded-xl px-4 text-sm"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="password" className="text-sm font-medium flex items-center gap-2">
-                  <Shield size={16} />
-                  Password
-                </Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="h-11"
-                />
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password" className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                    <Lock size={14} className="text-sky-400" />
+                    Password
+                  </Label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setForgotModalOpen(true);
+                      setRecoveryStep('request');
+                      setRecoveryMode('otp');
+                      setRecoveryCode('');
+                      setRecoveryNewPassword('');
+                      setRecoveryConfirmPassword('');
+                    }}
+                    className="text-xs text-sky-400 hover:text-sky-300 hover:underline transition-colors font-semibold"
+                  >
+                    Forgot Password?
+                  </button>
+                </div>
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    autoComplete="current-password"
+                    className="h-12 bg-white/[0.04] border-white/15 text-white placeholder:text-slate-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400/30 rounded-xl pl-4 pr-11 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </div>
-              <Button type="submit" className="w-full h-11 text-base font-medium shadow-lg">
+
+              <Button
+                type="submit"
+                className="w-full h-12 bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 hover:opacity-95 text-slate-950 font-black tracking-wider text-sm rounded-xl shadow-lg shadow-sky-500/25 hover:scale-[1.01] transition-all"
+              >
                 <Shield className="w-4 h-4 mr-2" />
                 Access Admin Panel
               </Button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-border/50">
-              <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                  System Online
-                </div>
-                <div>v2.1.0</div>
+            {/* Bottom Links */}
+            <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <Link to="/" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
+                <Home size={14} />
+                <span>Return to Website</span>
+              </Link>
+              <div className="flex items-center gap-1.5 text-slate-400">
+                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>256-Bit SSL Encrypted</span>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
 
-        {/* Footer */}
-        <div className="mt-12 text-center space-y-3">
-          <p className="text-xs text-muted-foreground font-medium">
-            © 2026 Indo American School. All rights reserved.
-          </p>
+          <div className="mt-6 text-center">
+            <p className="text-xs text-slate-500">
+              © 2026 Indo American School. All rights reserved.
+            </p>
+          </div>
         </div>
+
+        {/* Password Recovery Dialog */}
+        <Dialog open={forgotModalOpen} onOpenChange={setForgotModalOpen}>
+          <DialogContent className="sm:max-w-md bg-[#121217] border border-white/15 text-slate-100 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl">
+            <DialogHeader className="text-left pb-2">
+              <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-400/20 text-sky-400 flex items-center justify-center mb-3">
+                <Key className="w-6 h-6" />
+              </div>
+              <DialogTitle className="font-heading font-bold text-xl text-white">
+                Password Recovery
+              </DialogTitle>
+              <p className="text-slate-400 text-xs mt-1">
+                Securely reset your administrator credentials.
+              </p>
+            </DialogHeader>
+
+            {/* Mode Switch Tabs */}
+            <div className="grid grid-cols-2 p-1 bg-white/[0.04] border border-white/10 rounded-xl mb-4 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => { setRecoveryMode('otp'); setRecoveryStep('request'); }}
+                className={`py-2 rounded-lg transition-all ${recoveryMode === 'otp' ? 'bg-sky-500 text-slate-950 font-bold shadow-md' : 'text-slate-400 hover:text-white'}`}
+              >
+                Email OTP Code
+              </button>
+              <button
+                type="button"
+                onClick={() => setRecoveryMode('key')}
+                className={`py-2 rounded-lg transition-all ${recoveryMode === 'key' ? 'bg-sky-500 text-slate-950 font-bold shadow-md' : 'text-slate-400 hover:text-white'}`}
+              >
+                Emergency Master Key
+              </button>
+            </div>
+
+            {recoveryMode === 'otp' ? (
+              recoveryStep === 'request' ? (
+                <form onSubmit={handleRequestResetCode} className="space-y-4">
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Enter your admin username (e.g. <span className="text-sky-400 font-semibold">IAS</span>) or registered email address. We will generate a 6-digit one-time code valid for 15 minutes.
+                  </p>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300">Username or Email</Label>
+                    <Input
+                      placeholder="e.g. IAS or american.indo2@gmail.com"
+                      value={recoveryIdentifier}
+                      onChange={(e) => setRecoveryIdentifier(e.target.value)}
+                      required
+                      className="h-11 bg-white/[0.04] border-white/15 text-white rounded-xl text-sm"
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    disabled={recoveryLoading}
+                    className="w-full h-11 bg-gradient-to-r from-sky-400 to-sky-500 text-slate-950 font-bold rounded-xl shadow-md"
+                  >
+                    {recoveryLoading ? "Dispatching Code..." : "Send Recovery Code"}
+                  </Button>
+                </form>
+              ) : (
+                <form onSubmit={handleVerifyAndReset} className="space-y-4">
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Enter the 6-digit verification code dispatched for <span className="text-sky-400 font-semibold">{recoveryIdentifier}</span> and set your new password.
+                  </p>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300">6-Digit Recovery Code</Label>
+                    <Input
+                      placeholder="e.g. 123456"
+                      value={recoveryCode}
+                      onChange={(e) => setRecoveryCode(e.target.value)}
+                      required
+                      maxLength={6}
+                      className="h-11 bg-white/[0.04] border-white/15 text-white tracking-widest text-center text-lg font-mono font-bold rounded-xl"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300">New Password (Min 8 Characters)</Label>
+                    <div className="relative">
+                      <Input
+                        type={showRecoveryPassword ? "text" : "password"}
+                        placeholder="Enter secure new password"
+                        value={recoveryNewPassword}
+                        onChange={(e) => setRecoveryNewPassword(e.target.value)}
+                        required
+                        className="h-11 bg-white/[0.04] border-white/15 text-white pr-10 rounded-xl text-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowRecoveryPassword(!showRecoveryPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                      >
+                        {showRecoveryPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300">Confirm New Password</Label>
+                    <Input
+                      type="password"
+                      placeholder="Re-enter new password"
+                      value={recoveryConfirmPassword}
+                      onChange={(e) => setRecoveryConfirmPassword(e.target.value)}
+                      required
+                      className="h-11 bg-white/[0.04] border-white/15 text-white rounded-xl text-sm"
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    disabled={recoveryLoading}
+                    className="w-full h-11 bg-gradient-to-r from-sky-400 to-sky-500 text-slate-950 font-bold rounded-xl shadow-md"
+                  >
+                    {recoveryLoading ? "Resetting Password..." : "Confirm & Set New Password"}
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => setRecoveryStep('request')}
+                    className="text-xs text-slate-400 hover:text-white block mx-auto text-center pt-1"
+                  >
+                    ← Request a new code
+                  </button>
+                </form>
+              )
+            ) : (
+              <form onSubmit={handleEmergencyKeyReset} className="space-y-4">
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  If email access is unavailable, enter your master emergency recovery key to instantly restore administrator access.
+                </p>
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300">Master Emergency Key</Label>
+                  <Input
+                    placeholder="e.g. IAS-RECOVERY-2026-KEY"
+                    value={recoveryKey}
+                    onChange={(e) => setRecoveryKey(e.target.value)}
+                    required
+                    className="h-11 bg-white/[0.04] border-white/15 text-white font-mono rounded-xl text-sm"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300">New Password (Min 8 Characters)</Label>
+                  <div className="relative">
+                    <Input
+                      type={showRecoveryPassword ? "text" : "password"}
+                      placeholder="Enter secure new password"
+                      value={recoveryNewPassword}
+                      onChange={(e) => setRecoveryNewPassword(e.target.value)}
+                      required
+                      className="h-11 bg-white/[0.04] border-white/15 text-white pr-10 rounded-xl text-sm"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowRecoveryPassword(!showRecoveryPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                    >
+                      {showRecoveryPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-semibold uppercase tracking-wider text-slate-300">Confirm New Password</Label>
+                  <Input
+                    type="password"
+                    placeholder="Re-enter new password"
+                    value={recoveryConfirmPassword}
+                    onChange={(e) => setRecoveryConfirmPassword(e.target.value)}
+                    required
+                    className="h-11 bg-white/[0.04] border-white/15 text-white rounded-xl text-sm"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  disabled={recoveryLoading}
+                  className="w-full h-11 bg-gradient-to-r from-sky-400 to-sky-500 text-slate-950 font-bold rounded-xl shadow-md"
+                >
+                  {recoveryLoading ? "Resetting Password..." : "Reset With Master Key"}
+                </Button>
+              </form>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-muted/30">
+    <div className="min-h-screen bg-[#0A0A0C] text-slate-200">
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div
@@ -459,17 +884,17 @@ const Admin = () => {
       )}
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-card border-r border-border shadow-lg transform transition-transform duration-200 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#0D0D12] border-r border-white/10 shadow-2xl transform transition-transform duration-200 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}>
         <div className="flex flex-col h-full">
           {/* Logo/Brand */}
-          <div className="flex items-center gap-3 px-6 py-4 border-b border-border">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <Shield className="w-5 h-5 text-primary-foreground" />
+          <div className="flex items-center gap-3 px-6 py-4 border-b border-white/10">
+            <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-sky-500 rounded-lg flex items-center justify-center shadow-lg shadow-sky-500/20">
+              <Shield className="w-5 h-5 text-slate-950" />
             </div>
             <div>
-              <h2 className="font-display font-bold text-lg">Admin Panel</h2>
-              <p className="text-xs text-muted-foreground">Indo American School</p>
+              <h2 className="font-heading font-bold text-lg text-white">Admin Panel</h2>
+              <p className="text-xs text-slate-400">Indo American School</p>
             </div>
           </div>
 
@@ -478,7 +903,7 @@ const Admin = () => {
             <div className="space-y-1">
               <button
                 onClick={() => { setActiveSection("dashboard"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "dashboard" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "dashboard" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <BarChart3 size={18} />
@@ -487,7 +912,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("announcements"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "announcements" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "announcements" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <Bell size={18} />
@@ -496,7 +921,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("events"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "events" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "events" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <Calendar size={18} />
@@ -505,7 +930,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("pastEvents"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "pastEvents" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "pastEvents" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <Calendar size={18} />
@@ -514,7 +939,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("enquiries"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "enquiries" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "enquiries" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <Users size={18} />
@@ -523,7 +948,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("teacherApplications"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "teacherApplications" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "teacherApplications" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <FileText size={18} />
@@ -532,7 +957,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("messages"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "messages" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "messages" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <Mail size={18} />
@@ -541,7 +966,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("gallery"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "gallery" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "gallery" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <Image size={18} />
@@ -550,7 +975,7 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("documents"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "documents" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "documents" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <FileText size={18} />
@@ -559,56 +984,78 @@ const Admin = () => {
 
               <button
                 onClick={() => { setActiveSection("siteImages"); setIsMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === "siteImages" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "siteImages" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
                   }`}
               >
                 <Settings size={18} />
                 Site Images
               </button>
+
+              <div className="my-3 border-t border-white/5" />
+
+              <button
+                onClick={() => { setActiveSection("security"); setIsMobileMenuOpen(false); }}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${activeSection === "security" ? "bg-sky-400/10 text-sky-400 border border-sky-400/20" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                  }`}
+              >
+                <Key size={18} />
+                Security & Account
+              </button>
             </div>
           </nav>
 
           {/* User Info & Logout */}
-          <div className="p-4 border-t border-border">
+          <div className="p-4 border-t border-white/10">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
-                <User size={16} className="text-primary" />
+              <div className="w-8 h-8 bg-sky-400/10 rounded-full flex items-center justify-center">
+                <User size={16} className="text-sky-400" />
               </div>
               <div>
-                <p className="text-sm font-medium">Administrator</p>
-                <p className="text-xs text-muted-foreground">Logged in</p>
+                <p className="text-sm font-medium text-white">{adminProfile?.username || 'Administrator'}</p>
+                <p className="text-xs text-slate-500">Logged in</p>
               </div>
             </div>
-            <Button
-              variant="outline"
-              onClick={handleLogout}
-              className="w-full justify-start"
-              size="sm"
-            >
-              <LogOut size={16} className="mr-2" />
-              Logout
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                onClick={() => { setActiveSection("security"); setIsMobileMenuOpen(false); }}
+                className="flex-1 justify-center border-white/10 text-slate-400 hover:text-white hover:bg-white/5 text-xs h-8"
+                size="sm"
+              >
+                <Key size={14} className="mr-1.5" />
+                Password
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleLogout}
+                className="flex-1 justify-center border-white/10 text-slate-400 hover:text-red-400 hover:bg-red-400/5 text-xs h-8"
+                size="sm"
+              >
+                <LogOut size={14} className="mr-1.5" />
+                Logout
+              </Button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="lg:ml-64 min-h-screen">
+      <div className="lg:ml-64">
         {/* Header */}
-        <header className="bg-card border-b border-border px-4 lg:px-6 py-4 shadow-sm">
+        <header className="bg-[#0D0D12]/90 backdrop-blur-xl border-b border-white/10 px-4 lg:px-6 py-4 sticky top-0 z-30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               {/* Mobile Menu Button */}
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden"
+                className="lg:hidden text-slate-400 hover:text-white hover:bg-white/5"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
               </Button>
               <div>
-                <h1 className="text-xl lg:text-2xl font-display font-bold text-foreground">
+                <h1 className="text-xl lg:text-2xl font-heading font-bold text-white">
                   {activeSection === "dashboard" ? "Dashboard" :
                     activeSection === "announcements" ? "Announcements Management" :
                       activeSection === "events" ? "Events Management" :
@@ -618,15 +1065,16 @@ const Admin = () => {
                               activeSection === "messages" ? "Contact Messages" :
                         activeSection === "gallery" ? "Gallery Management" :
                                   activeSection === "documents" ? "Documents Management" :
-                                    activeSection === "siteImages" ? "Site Images Management" : "Dashboard"}
+                                    activeSection === "siteImages" ? "Site Images Management" :
+                                      activeSection === "security" ? "Security & Account" : "Dashboard"}
                 </h1>
-                <p className="text-muted-foreground text-xs lg:text-sm">Welcome back, Administrator</p>
+                <p className="text-slate-500 text-xs lg:text-sm">Welcome back, {adminProfile?.username || 'Administrator'}</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-medium">{new Date().toLocaleDateString()}</p>
-                <p className="text-xs text-muted-foreground">{new Date().toLocaleTimeString()}</p>
+                <p className="text-sm font-medium text-slate-300">{new Date().toLocaleDateString()}</p>
+                <p className="text-xs text-slate-500">{new Date().toLocaleTimeString()}</p>
               </div>
             </div>
           </div>
@@ -638,67 +1086,70 @@ const Admin = () => {
             <>
               {/* Stats Overview */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-6 lg:mb-8">
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-4 lg:p-6">
+                <div className="bg-[#121217] border border-white/10 rounded-2xl p-4 lg:p-6 hover:border-white/20 transition-all duration-300">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-medium text-muted-foreground">Announcements</p>
-                        <p className="text-2xl font-bold">{announcements.length}</p>
+                        <p className="text-sm font-medium text-slate-400">Announcements</p>
+                        <p className="text-2xl font-bold text-white">{announcements.length}</p>
                       </div>
-                      <Bell className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
+                      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-sky-400/10 rounded-xl flex items-center justify-center">
+                        <Bell className="w-5 h-5 lg:w-6 lg:h-6 text-sky-400" />
+                      </div>
                     </div>
-                  </CardContent>
-                </Card>
+                </div>
 
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-4 lg:p-6">
+                <div className="bg-[#121217] border border-white/10 rounded-2xl p-4 lg:p-6 hover:border-white/20 transition-all duration-300">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-medium text-muted-foreground">Events</p>
-                        <p className="text-2xl font-bold">{events.length}</p>
+                        <p className="text-sm font-medium text-slate-400">Events</p>
+                        <p className="text-2xl font-bold text-white">{events.length}</p>
                       </div>
-                      <Calendar className="w-6 h-6 lg:w-8 lg:h-8 text-secondary" />
+                      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-emerald-400/10 rounded-xl flex items-center justify-center">
+                        <Calendar className="w-5 h-5 lg:w-6 lg:h-6 text-emerald-400" />
+                      </div>
                     </div>
-                  </CardContent>
-                </Card>
+                </div>
 
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-4 lg:p-6">
+                <div className="bg-[#121217] border border-white/10 rounded-2xl p-4 lg:p-6 hover:border-white/20 transition-all duration-300">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-medium text-muted-foreground">Enquiries</p>
-                        <p className="text-2xl font-bold">{enquiries.length}</p>
+                        <p className="text-sm font-medium text-slate-400">Enquiries</p>
+                        <p className="text-2xl font-bold text-white">{enquiries.length}</p>
                       </div>
-                      <Users className="w-6 h-6 lg:w-8 lg:h-8 text-accent" />
+                      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-amber-400/10 rounded-xl flex items-center justify-center">
+                        <Users className="w-5 h-5 lg:w-6 lg:h-6 text-amber-400" />
+                      </div>
                     </div>
-                  </CardContent>
-                </Card>
+                </div>
 
-                <Card className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-4 lg:p-6">
+                <div className="bg-[#121217] border border-white/10 rounded-2xl p-4 lg:p-6 hover:border-white/20 transition-all duration-300">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-medium text-muted-foreground">Messages</p>
-                        <p className="text-2xl font-bold">{messages.length}</p>
+                        <p className="text-sm font-medium text-slate-400">Messages</p>
+                        <p className="text-2xl font-bold text-white">{messages.length}</p>
                       </div>
-                      <Mail className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
+                      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-purple-400/10 rounded-xl flex items-center justify-center">
+                        <Mail className="w-5 h-5 lg:w-6 lg:h-6 text-purple-400" />
+                      </div>
                     </div>
-                  </CardContent>
-                </Card>
+                </div>
               </div>
             </>
           )}
 
           {activeSection === "announcements" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Bell size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <Bell size={20} className="text-sky-400" />
                   Announcements
                 </CardTitle>
-                <Button onClick={() => setDialogOpen("announcement")} size="sm">
-                  <Plus size={16} className="mr-2" />
-                  Add New
+                <Button
+                  onClick={() => setDialogOpen("announcement")}
+                  className="h-9 px-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add New</span>
                 </Button>
               </CardHeader>
               <CardContent>
@@ -745,12 +1196,12 @@ const Admin = () => {
                             </TableCell>
                             <TableCell className="min-w-[120px]">{safeFormat(announcement.created_at, "MMM dd, yyyy")}</TableCell>
                             <TableCell className="min-w-[120px]">
-                              <div className="flex gap-2">
-                                <Button variant="outline" size="sm" onClick={() => { setEditingAnnouncement(announcement); setDialogOpen("announcement"); }}>
-                                  <Edit size={14} />
+                              <div className="flex items-center gap-1.5">
+                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => { setEditingAnnouncement(announcement); setDialogOpen("announcement"); }}>
+                                  <Edit className="w-3.5 h-3.5" />
                                 </Button>
-                                <Button variant="destructive" size="sm" onClick={() => deleteItem(`/api/announcements/${announcement.id}`, "Announcement deleted")}>
-                                  <Trash2 size={14} />
+                                <Button variant="destructive" size="icon" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => deleteItem(`/api/announcements/${announcement.id}`, "Announcement deleted")}>
+                                  <Trash2 className="w-3.5 h-3.5" />
                                 </Button>
                               </div>
                             </TableCell>
@@ -765,15 +1216,18 @@ const Admin = () => {
           )}
 
           {activeSection === "events" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Calendar size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <Calendar size={20} className="text-sky-400" />
                   Events
                 </CardTitle>
-                <Button onClick={() => setDialogOpen("event")} size="sm">
-                  <Plus size={16} className="mr-2" />
-                  Add New
+                <Button
+                  onClick={() => setDialogOpen("event")}
+                  className="h-9 px-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add New</span>
                 </Button>
               </CardHeader>
               <CardContent>
@@ -814,12 +1268,12 @@ const Admin = () => {
                             <TableCell className="min-w-[100px]">{event.time}</TableCell>
                             <TableCell className="min-w-[120px]">{event.venue}</TableCell>
                             <TableCell className="min-w-[120px]">
-                              <div className="flex gap-2">
-                                <Button variant="outline" size="sm" onClick={() => { setEditingEvent(event); setDialogOpen("event"); }}>
-                                  <Edit size={14} />
+                              <div className="flex items-center gap-1.5">
+                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => { setEditingEvent(event); setDialogOpen("event"); }}>
+                                  <Edit className="w-3.5 h-3.5" />
                                 </Button>
-                                <Button variant="destructive" size="sm" onClick={() => deleteItem(`/api/events/${event.id}`, "Event deleted")}>
-                                  <Trash2 size={14} />
+                                <Button variant="destructive" size="icon" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => deleteItem(`/api/events/${event.id}`, "Event deleted")}>
+                                  <Trash2 className="w-3.5 h-3.5" />
                                 </Button>
                               </div>
                             </TableCell>
@@ -834,15 +1288,18 @@ const Admin = () => {
           )}
 
           {activeSection === "pastEvents" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Calendar size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <Calendar size={20} className="text-sky-400" />
                   Past Events
                 </CardTitle>
-                <Button onClick={() => setDialogOpen("pastEvent")} size="sm">
-                  <Plus size={16} className="mr-2" />
-                  Add New
+                <Button
+                  onClick={() => setDialogOpen("pastEvent")}
+                  className="h-9 px-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add New</span>
                 </Button>
               </CardHeader>
               <CardContent>
@@ -884,12 +1341,12 @@ const Admin = () => {
                           <TableCell>{event.venue}</TableCell>
                           <TableCell>{event.photos?.length || 0} photos</TableCell>
                           <TableCell>
-                            <div className="flex gap-2">
-                              <Button variant="outline" size="sm" onClick={() => { setEditingEvent(event); setDialogOpen("pastEvent"); }}>
-                                <Edit size={14} />
+                            <div className="flex items-center gap-1.5">
+                              <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => { setEditingEvent(event); setDialogOpen("pastEvent"); }}>
+                                <Edit className="w-3.5 h-3.5" />
                               </Button>
-                              <Button variant="destructive" size="sm" onClick={() => deleteItem(`/api/past-events/${event.id}`, "Past event deleted")}>
-                                <Trash2 size={14} />
+                              <Button variant="destructive" size="icon" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => deleteItem(`/api/past-events/${event.id}`, "Past event deleted")}>
+                                <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </div>
                           </TableCell>
@@ -903,10 +1360,10 @@ const Admin = () => {
           )}
 
           {activeSection === "enquiries" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Users size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <Users size={20} className="text-sky-400" />
                   Admission Enquiries
                 </CardTitle>
               </CardHeader>
@@ -945,7 +1402,7 @@ const Admin = () => {
                             <TableCell className="font-medium min-w-[140px]">{enquiry.student_name}</TableCell>
                             <TableCell className="min-w-[140px]">{enquiry.parent_name}</TableCell>
                             <TableCell className="min-w-[200px]">
-                              <a href={`mailto:${enquiry.email}`} className="text-blue-600 hover:underline">{enquiry.email}</a>
+                              <a href={`mailto:${enquiry.email}`} className="text-sky-400 hover:underline">{enquiry.email}</a>
                             </TableCell>
                             <TableCell className="min-w-[120px]">{enquiry.phone}</TableCell>
                             <TableCell className="min-w-[120px]">{enquiry.class_applied}</TableCell>
@@ -967,12 +1424,12 @@ const Admin = () => {
                             </TableCell>
                             <TableCell>{safeFormat(enquiry.created_at, "MMM dd, yyyy HH:mm")}</TableCell>
                             <TableCell>
-                              <div className="flex gap-2">
-                                <Button variant="outline" size="sm" onClick={() => alert(`Additional Info: ${enquiry.additional_info || 'None'}`)}>
-                                  <Eye className="w-4 h-4" />
+                              <div className="flex items-center gap-1.5">
+                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => alert(`Additional Info: ${enquiry.additional_info || 'None'}`)}>
+                                  <Eye className="w-3.5 h-3.5" />
                                 </Button>
-                                <Button variant="destructive" size="sm" onClick={() => deleteItem(`/api/admission-enquiries/${enquiry.id}`, "Enquiry deleted")}>
-                                  <Trash2 className="w-4 h-4" />
+                                <Button variant="destructive" size="icon" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => deleteItem(`/api/admission-enquiries/${enquiry.id}`, "Enquiry deleted")}>
+                                  <Trash2 className="w-3.5 h-3.5" />
                                 </Button>
                               </div>
                             </TableCell>
@@ -987,10 +1444,10 @@ const Admin = () => {
           )}
 
           {activeSection === "teacherApplications" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <FileText size={20} className="text-sky-400" />
                   Teacher Applications
                 </CardTitle>
               </CardHeader>
@@ -1027,7 +1484,7 @@ const Admin = () => {
                         <TableRow key={application.id}>
                           <TableCell className="font-medium">{application.name}</TableCell>
                           <TableCell>
-                            <a href={`mailto:${application.email}`} className="text-blue-600 hover:underline">{application.email}</a>
+                            <a href={`mailto:${application.email}`} className="text-sky-400 hover:underline">{application.email}</a>
                           </TableCell>
                           <TableCell>{application.phone}</TableCell>
                           <TableCell>{application.post}</TableCell>
@@ -1050,21 +1507,21 @@ const Admin = () => {
                           </TableCell>
                           <TableCell>{safeFormat(application.created_at, "MMM dd, yyyy HH:mm")}</TableCell>
                           <TableCell>
-                            <div className="flex gap-2">
-                              <Button variant="outline" size="sm" onClick={() => alert(`Post: ${application.post}\nSubject: ${application.subject}`)}>
-                                <Eye className="w-4 h-4" />
+                            <div className="flex items-center gap-1.5">
+                              <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => alert(`Post: ${application.post}\nSubject: ${application.subject}`)}>
+                                <Eye className="w-3.5 h-3.5" />
                               </Button>
                               {application.resume_url && (
-                                <Button variant="outline" size="sm" onClick={() => {
+                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => {
                                   const rUrl = application.resume_url;
                                   const target = rUrl.startsWith('http') ? rUrl : `/uploads/${rUrl.split('/').pop()}`;
                                   setPdfViewer({ url: target, title: `${(application as any).full_name || application.name || 'Applicant'}'s Resume` });
                                 }}>
-                                  <Eye className="w-4 h-4" />
+                                  <FileText className="w-3.5 h-3.5 text-sky-400" />
                                 </Button>
                               )}
-                              <Button variant="destructive" size="sm" onClick={() => deleteItem(`/api/teacher-applications/${application.id}`, "Application deleted")}>
-                                <Trash2 className="w-4 h-4" />
+                              <Button variant="destructive" size="icon" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => deleteItem(`/api/teacher-applications/${application.id}`, "Application deleted")}>
+                                <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </div>
                           </TableCell>
@@ -1078,10 +1535,10 @@ const Admin = () => {
           )}
 
           {activeSection === "messages" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Mail size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <Mail size={20} className="text-sky-400" />
                   Contact Messages
                 </CardTitle>
               </CardHeader>
@@ -1118,7 +1575,7 @@ const Admin = () => {
                         <TableRow key={message.id}>
                           <TableCell className="font-medium">{message.name}</TableCell>
                           <TableCell>
-                            <a href={`mailto:${message.email}`} className="text-blue-600 hover:underline">{message.email}</a>
+                            <a href={`mailto:${message.email}`} className="text-sky-400 hover:underline">{message.email}</a>
                           </TableCell>
                           <TableCell>{message.phone || '-'}</TableCell>
                           <TableCell>{message.subject || 'No Subject'}</TableCell>
@@ -1132,14 +1589,14 @@ const Admin = () => {
                             </Badge>
                           </TableCell>
                           <TableCell>
-                            <div className="flex gap-2">
+                            <div className="flex items-center gap-1.5">
                               {!message.read && (
-                                <Button variant="outline" size="sm" onClick={() => updateItem(`/api/contact-messages/${message.id}`, { read: true }, "Marked as read")}>
-                                  <Eye className="w-4 h-4" />
+                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => updateItem(`/api/contact-messages/${message.id}`, { read: true }, "Marked as read")}>
+                                  <Eye className="w-3.5 h-3.5" />
                                 </Button>
                               )}
-                              <Button variant="destructive" size="sm" onClick={() => deleteItem(`/api/contact-messages/${message.id}`, "Message deleted")}>
-                                <Trash2 size={14} />
+                              <Button variant="destructive" size="icon" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => deleteItem(`/api/contact-messages/${message.id}`, "Message deleted")}>
+                                <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </div>
                           </TableCell>
@@ -1153,15 +1610,18 @@ const Admin = () => {
           )}
 
           {activeSection === "gallery" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Image size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <Image size={20} className="text-sky-400" />
                   Gallery Management
                 </CardTitle>
-                <Button onClick={() => setDialogOpen("gallery")} size="sm">
-                  <Plus size={16} className="mr-2" />
-                  Add Images
+                <Button
+                  onClick={() => setDialogOpen("gallery")}
+                  className="h-9 px-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Images</span>
                 </Button>
               </CardHeader>
               <CardContent>
@@ -1181,15 +1641,25 @@ const Admin = () => {
                 ) : (
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {gallery.map((image) => (
-                      <div key={image.id} className="relative group">
-                        <img src={`${image.image_url}?width=300&height=300&quality=80&format=webp`} alt={image.title} className="w-full h-48 object-cover rounded-md" loading="lazy" />
-                        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-200 rounded-md flex items-center justify-center">
-                          <Button variant="destructive" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => deleteItem(`/api/gallery/${image.id}`, "Image deleted")}>
-                            <Trash2 size={16} />
-                          </Button>
+                      <div key={image.id} className="relative group rounded-xl overflow-hidden border border-white/10 bg-[#0D0D12] hover:border-white/20 transition-all flex flex-col justify-between">
+                        <div className="relative aspect-video sm:h-48 w-full overflow-hidden bg-black/40">
+                          <img src={`${image.image_url}?width=400&height=300&quality=80&format=webp`} alt={image.title || 'Gallery image'} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+                          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-200 backdrop-blur-[2px] flex items-center justify-center p-3">
+                            <Button 
+                              variant="destructive" 
+                              size="sm" 
+                              className="h-9 px-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs shadow-xl shadow-red-950/60 hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer" 
+                              onClick={() => deleteItem(`/api/gallery/${image.id}`, "Image deleted")}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              <span>Delete</span>
+                            </Button>
+                          </div>
                         </div>
                         {image.title && (
-                          <p className="text-sm text-center mt-2 truncate" title={image.title}>{image.title}</p>
+                          <div className="p-2.5 bg-[#121217] border-t border-white/5">
+                            <p className="text-xs font-medium text-slate-300 text-center truncate" title={image.title}>{image.title}</p>
+                          </div>
                         )}
                       </div>
                     ))}
@@ -1200,15 +1670,18 @@ const Admin = () => {
           )}
 
           {activeSection === "documents" && (
-            <Card>
+            <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <FileText size={20} />
+                <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                  <FileText size={20} className="text-sky-400" />
                   Documents Management
                 </CardTitle>
-                <Button onClick={() => setDialogOpen("document")} size="sm">
-                  <Plus size={16} className="mr-2" />
-                  Add New
+                <Button
+                  onClick={() => setDialogOpen("document")}
+                  className="h-9 px-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add New</span>
                 </Button>
               </CardHeader>
               <CardContent>
@@ -1254,12 +1727,12 @@ const Admin = () => {
                           </TableCell>
                           <TableCell>{doc.lastUpdated}</TableCell>
                           <TableCell>
-                            <div className="flex gap-2">
-                              <Button variant="outline" size="sm" onClick={() => { setEditingDocument(doc); setDialogOpen("document"); }}>
-                                <Edit size={14} />
+                            <div className="flex items-center gap-1.5">
+                              <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all cursor-pointer" onClick={() => { setEditingDocument(doc); setDialogOpen("document"); }}>
+                                <Edit className="w-3.5 h-3.5" />
                               </Button>
-                              <Button variant="destructive" size="sm" onClick={() => deleteItem(`/api/documents/${doc.id}`, "Document deleted")}>
-                                <Trash2 size={14} />
+                              <Button variant="destructive" size="icon" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => deleteItem(`/api/documents/${doc.id}`, "Document deleted")}>
+                                <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </div>
                           </TableCell>
@@ -1275,20 +1748,23 @@ const Admin = () => {
           {activeSection === "siteImages" && (
             <div className="space-y-6">
               {/* ===== HERO SLIDES MANAGEMENT ===== */}
-              <Card>
+              <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <Image size={20} />
+                    <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                      <Image size={20} className="text-sky-400" />
                       Hero Slides
                     </CardTitle>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-sm text-slate-400 mt-1">
                       Add, edit, or delete homepage hero slider images. Upload from your device.
                     </p>
                   </div>
-                  <Button size="sm" onClick={() => { setEditingHeroSlide(null); setNewHeroSlide({ title: '', subtitle: '', description: '', accent: '', sort_order: '0', image: null }); setDialogOpen('heroSlide'); }}>
-                    <Plus size={16} className="mr-2" />
-                    Add Slide
+                  <Button
+                    onClick={() => { setEditingHeroSlide(null); setNewHeroSlide({ title: '', subtitle: '', description: '', accent: '', sort_order: '0', image: null }); setDialogOpen('heroSlide'); }}
+                    className="h-9 px-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Slide</span>
                   </Button>
                 </CardHeader>
                 <CardContent>
@@ -1301,7 +1777,7 @@ const Admin = () => {
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {heroSlides.map((slide) => (
-                        <div key={slide.id} className="border border-border rounded-xl overflow-hidden bg-card hover:shadow-md transition-shadow">
+                        <div key={slide.id} className="border border-white/10 rounded-xl overflow-hidden bg-[#0D0D12] hover:border-sky-400/30 transition-all">
                           <div className="aspect-video bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
                             <img src={slide.image_url} alt={slide.title} className="w-full h-full object-cover" />
                             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
@@ -1312,20 +1788,21 @@ const Admin = () => {
                           <div className="p-3">
                             {slide.accent && <Badge variant="secondary" className="text-[10px] mb-2">{slide.accent}</Badge>}
                             <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{slide.description}</p>
-                            <div className="flex gap-2">
-                              <Button size="sm" variant="outline" className="flex-1 text-xs" onClick={() => {
+                            <div className="flex items-center gap-2">
+                              <Button size="sm" variant="outline" className="flex-1 h-8 rounded-lg text-xs font-medium border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer" onClick={() => {
                                 setEditingHeroSlide(slide);
                                 setNewHeroSlide({ title: slide.title, subtitle: slide.subtitle || '', description: slide.description || '', accent: slide.accent || '', sort_order: String(slide.sort_order || 0), image: null });
                                 setDialogOpen('heroSlide');
                               }}>
-                                <Edit size={12} className="mr-1" /> Edit
+                                <Edit className="w-3.5 h-3.5" />
+                                <span>Edit</span>
                               </Button>
-                              <Button size="sm" variant="destructive" className="text-xs" onClick={() => {
+                              <Button size="icon" variant="destructive" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => {
                                 if (confirm('Delete this hero slide?')) {
                                   deleteItem(`/api/hero-slides/${slide.id}`, 'Hero slide deleted');
                                 }
                               }}>
-                                <Trash2 size={12} />
+                                <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </div>
                           </div>
@@ -1337,18 +1814,20 @@ const Admin = () => {
               </Card>
 
               {/* ===== ABOUT / SITE IMAGES MANAGEMENT ===== */}
-              <Card>
+              <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <Settings size={20} />
+                    <CardTitle className="flex items-center gap-2 font-heading font-bold text-white text-lg">
+                      <Settings size={20} className="text-sky-400" />
                       Section Images
                     </CardTitle>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-sm text-slate-400 mt-1">
                       Manage about section and other site images. Upload, replace, or delete.
                     </p>
                   </div>
-                  <Button size="sm" variant="outline" onClick={() => {
+                  <Button
+                    className="h-9 px-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                    onClick={() => {
                     const label = prompt('Image label (e.g. "About Image 4")');
                     if (!label) return;
                     const category = prompt('Category (e.g. "About Section")', 'About Section');
@@ -1383,8 +1862,8 @@ const Admin = () => {
                     };
                     input.click();
                   }}>
-                    <Plus size={16} className="mr-2" />
-                    Add Image
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Image</span>
                   </Button>
                 </CardHeader>
                 <CardContent>
@@ -1409,7 +1888,7 @@ const Admin = () => {
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                               {siteImages.filter(img => img.category === category).map(img => (
-                                <div key={img.slot_key} className="border border-border rounded-xl overflow-hidden bg-card hover:shadow-md transition-shadow">
+                                <div key={img.slot_key} className="border border-white/10 rounded-xl overflow-hidden bg-[#0D0D12] hover:border-sky-400/30 transition-all">
                                   <div className="aspect-video bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
                                     {img.image_url ? (
                                       <img src={img.image_url} alt={img.label} className="w-full h-full object-cover" />
@@ -1463,15 +1942,15 @@ const Admin = () => {
                                           input.click();
                                         }}
                                       >
-                                        <Upload size={12} className="mr-1" />
+                                        <Upload size={12} />
                                         {img.image_url ? 'Replace' : 'Upload'}
                                       </Button>
-                                      <Button size="sm" variant="destructive" className="text-xs" onClick={() => {
+                                      <Button size="icon" variant="destructive" className="h-8 w-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all shadow-sm cursor-pointer" onClick={() => {
                                         if (confirm(`Delete "${img.label}"?`)) {
                                           deleteItem(`/api/site-images/${img.slot_key}`, 'Image deleted');
                                         }
                                       }}>
-                                        <Trash2 size={12} />
+                                        <Trash2 className="w-3.5 h-3.5" />
                                       </Button>
                                     </div>
                                   </div>
@@ -1487,11 +1966,177 @@ const Admin = () => {
               </Card>
             </div>
           )}
+
+          {activeSection === "security" && (
+            <div className="space-y-6 animate-in fade-in-50 duration-300">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Profile & Auth Status Card */}
+                <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl flex flex-col justify-between">
+                  <CardHeader className="pb-4 border-b border-white/5">
+                    <CardTitle className="text-lg font-heading font-bold text-white flex items-center gap-2">
+                      <User className="w-5 h-5 text-sky-400" />
+                      Administrator Profile
+                    </CardTitle>
+                    <p className="text-xs text-slate-400">Current authentication credentials and storage status.</p>
+                  </CardHeader>
+                  <CardContent className="pt-6 space-y-5 flex-1">
+                    <div className="space-y-4">
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
+                        <div>
+                          <span className="text-xs uppercase tracking-wider text-slate-400 block font-semibold">Username</span>
+                          <span className="text-base font-bold text-white font-mono mt-0.5 block">
+                            {adminProfile?.username || username || 'IAS'}
+                          </span>
+                        </div>
+                        <Badge className="bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">
+                          Primary Admin
+                        </Badge>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
+                        <div>
+                          <span className="text-xs uppercase tracking-wider text-slate-400 block font-semibold">Registered Recovery Email</span>
+                          <span className="text-sm font-medium text-slate-200 mt-0.5 block">
+                            {adminProfile?.email || 'american.indo2@gmail.com'}
+                          </span>
+                        </div>
+                        <Badge variant="outline" className="text-xs border-white/10 text-slate-400">
+                          Verified
+                        </Badge>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
+                        <div>
+                          <span className="text-xs uppercase tracking-wider text-slate-400 block font-semibold">Credential Storage & Hash</span>
+                          <span className="text-xs text-emerald-400 flex items-center gap-1.5 mt-1 font-mono">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Bcrypt 12-round salted hash
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-mono text-slate-500">
+                          {adminProfile?.updatedAt ? `Updated: ${format(new Date(adminProfile.updatedAt), 'MMM dd, yyyy HH:mm')}` : 'Backend managed'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-sky-500/5 border border-sky-500/10 space-y-2">
+                      <div className="flex items-center gap-2 text-sky-400 text-xs font-semibold uppercase tracking-wider">
+                        <Lock className="w-3.5 h-3.5" />
+                        Disaster Recovery Key
+                      </div>
+                      <p className="text-xs text-slate-400 leading-relaxed">
+                        In case of emergency where the email OTP cannot be accessed, the emergency recovery key configured in your backend allows instant credential reset from the login screen.
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Change Password Card */}
+                <Card className="bg-[#121217] border-white/10 text-slate-200 rounded-2xl shadow-xl">
+                  <CardHeader className="pb-4 border-b border-white/5">
+                    <CardTitle className="text-lg font-heading font-bold text-white flex items-center gap-2">
+                      <Key className="w-5 h-5 text-sky-400" />
+                      Update Password
+                    </CardTitle>
+                    <p className="text-xs text-slate-400">Enter your current password and choose a new, secure one.</p>
+                  </CardHeader>
+                  <CardContent className="pt-6">
+                    <form onSubmit={handleChangePassword} className="space-y-4">
+                      <div>
+                        <Label className="text-xs font-medium text-slate-300">Current Password</Label>
+                        <div className="relative mt-1">
+                          <Input
+                            type={showCurrentPassword ? "text" : "password"}
+                            value={currentPassword}
+                            onChange={(e) => setCurrentPassword(e.target.value)}
+                            placeholder="Enter current password"
+                            className="bg-black/40 border-white/10 text-white placeholder:text-slate-600 pr-10 focus:border-sky-400/50"
+                            required
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                          >
+                            {showCurrentPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label className="text-xs font-medium text-slate-300">New Password</Label>
+                        <div className="relative mt-1">
+                          <Input
+                            type={showNewPassword ? "text" : "password"}
+                            value={newPassword}
+                            onChange={(e) => setNewPassword(e.target.value)}
+                            placeholder="Minimum 8 characters"
+                            className="bg-black/40 border-white/10 text-white placeholder:text-slate-600 pr-10 focus:border-sky-400/50"
+                            required
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowNewPassword(!showNewPassword)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                          >
+                            {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label className="text-xs font-medium text-slate-300">Confirm New Password</Label>
+                        <div className="relative mt-1">
+                          <Input
+                            type="password"
+                            value={confirmNewPassword}
+                            onChange={(e) => setConfirmNewPassword(e.target.value)}
+                            placeholder="Re-type new password"
+                            className="bg-black/40 border-white/10 text-white placeholder:text-slate-600 focus:border-sky-400/50"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-lg bg-white/[0.02] border border-white/5 space-y-1.5 text-xs text-slate-400">
+                        <div className="flex items-center gap-1.5">
+                          <div className={`w-1.5 h-1.5 rounded-full ${newPassword.length >= 8 ? 'bg-emerald-400' : 'bg-slate-600'}`} />
+                          <span>At least 8 characters</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <div className={`w-1.5 h-1.5 rounded-full ${newPassword && newPassword === confirmNewPassword ? 'bg-emerald-400' : 'bg-slate-600'}`} />
+                          <span>Passwords match</span>
+                        </div>
+                      </div>
+
+                      <Button
+                        type="submit"
+                        disabled={changePasswordLoading || !currentPassword || !newPassword || newPassword !== confirmNewPassword}
+                        className="w-full bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 text-slate-950 font-semibold shadow-lg shadow-sky-500/20 transition-all cursor-pointer h-10"
+                      >
+                        {changePasswordLoading ? (
+                          <div className="flex items-center gap-2">
+                            <RefreshCw className="w-4 h-4 animate-spin" />
+                            Updating Password...
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <Key className="w-4 h-4" />
+                            Update Password
+                          </div>
+                        )}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
         </main>
 
         {/* Hero Slide Add/Edit Dialog */}
         <Dialog open={dialogOpen === "heroSlide"} onOpenChange={() => { setDialogOpen(null); setEditingHeroSlide(null); }}>
-          <DialogContent className="sm:max-w-lg">
+          <DialogContent className="sm:max-w-lg bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>{editingHeroSlide ? 'Edit Hero Slide' : 'Add Hero Slide'}</DialogTitle>
             </DialogHeader>
@@ -1570,7 +2215,7 @@ const Admin = () => {
 
         {/* Modals/Dialogs */}
         <Dialog open={dialogOpen === "announcement"} onOpenChange={() => { setDialogOpen(null); setEditingAnnouncement(null); }}>
-          <DialogContent>
+          <DialogContent className="bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>{editingAnnouncement ? "Edit Announcement" : "Add Announcement"}</DialogTitle>
             </DialogHeader>
@@ -1604,7 +2249,7 @@ const Admin = () => {
           </DialogContent>
         </Dialog>
         <Dialog open={dialogOpen === "event"} onOpenChange={() => { setDialogOpen(null); setEditingEvent(null); }}>
-          <DialogContent>
+          <DialogContent className="bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>{editingEvent ? "Edit Event" : "Add Event"}</DialogTitle>
             </DialogHeader>
@@ -1648,7 +2293,7 @@ const Admin = () => {
           </DialogContent>
         </Dialog>
         <Dialog open={dialogOpen === "pastEvent"} onOpenChange={() => { setDialogOpen(null); setEditingEvent(null); }}>
-          <DialogContent>
+          <DialogContent className="bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>{editingEvent ? "Edit Past Event" : "Add Past Event"}</DialogTitle>
             </DialogHeader>
@@ -1680,7 +2325,7 @@ const Admin = () => {
           </DialogContent>
         </Dialog>
         <Dialog open={dialogOpen === "gallery"} onOpenChange={() => setDialogOpen(null)}>
-          <DialogContent>
+          <DialogContent className="bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>Add Gallery Images</DialogTitle>
             </DialogHeader>
@@ -1714,7 +2359,7 @@ const Admin = () => {
           </DialogContent>
         </Dialog>
         <Dialog open={dialogOpen === "document"} onOpenChange={() => { setDialogOpen(null); setEditingDocument(null); }}>
-          <DialogContent>
+          <DialogContent className="bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>{editingDocument ? "Edit Document" : "Add Document"}</DialogTitle>
             </DialogHeader>
@@ -1754,7 +2399,7 @@ const Admin = () => {
 
         {/* Enquiries Dialog */}
         <Dialog open={dialogOpen === "enquiries"} onOpenChange={() => setDialogOpen(null)}>
-          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>Admission Enquiries</DialogTitle>
             </DialogHeader>
@@ -1792,7 +2437,7 @@ const Admin = () => {
                         <TableCell className="font-medium">{enquiry.student_name}</TableCell>
                         <TableCell>{enquiry.parent_name}</TableCell>
                         <TableCell>
-                          <a href={`mailto:${enquiry.email}`} className="text-blue-600 hover:underline">{enquiry.email}</a>
+                          <a href={`mailto:${enquiry.email}`} className="text-sky-400 hover:underline">{enquiry.email}</a>
                         </TableCell>
                         <TableCell>{enquiry.phone}</TableCell>
                         <TableCell>{enquiry.class_applied}</TableCell>
@@ -1834,7 +2479,7 @@ const Admin = () => {
 
         {/* Teacher Applications Dialog */}
         <Dialog open={dialogOpen === "teacherApplications"} onOpenChange={() => setDialogOpen(null)}>
-          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>Teacher Applications</DialogTitle>
             </DialogHeader>
@@ -1871,7 +2516,7 @@ const Admin = () => {
                       <TableRow key={application.id}>
                         <TableCell className="font-medium">{application.name}</TableCell>
                         <TableCell>
-                          <a href={`mailto:${application.email}`} className="text-blue-600 hover:underline">{application.email}</a>
+                          <a href={`mailto:${application.email}`} className="text-sky-400 hover:underline">{application.email}</a>
                         </TableCell>
                         <TableCell>{application.phone}</TableCell>
                         <TableCell>{application.post}</TableCell>
@@ -1923,7 +2568,7 @@ const Admin = () => {
 
         {/* Messages Dialog */}
         <Dialog open={dialogOpen === "messages"} onOpenChange={() => setDialogOpen(null)}>
-          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle>Contact Messages</DialogTitle>
             </DialogHeader>
@@ -1960,7 +2605,7 @@ const Admin = () => {
                       <TableRow key={message.id}>
                         <TableCell className="font-medium">{message.name}</TableCell>
                         <TableCell>
-                          <a href={`mailto:${message.email}`} className="text-blue-600 hover:underline">{message.email}</a>
+                          <a href={`mailto:${message.email}`} className="text-sky-400 hover:underline">{message.email}</a>
                         </TableCell>
                         <TableCell>{message.phone || '-'}</TableCell>
                         <TableCell>{message.subject || 'No Subject'}</TableCell>
@@ -1996,7 +2641,7 @@ const Admin = () => {
 
         {/* Delete Confirmation Dialog */}
         <Dialog open={deleteDialog?.open || false} onOpenChange={(open) => !open && setDeleteDialog(null)}>
-          <DialogContent className="sm:max-w-md">
+          <DialogContent className="sm:max-w-md bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <Trash2 className="w-5 h-5 text-destructive" />
@@ -2028,7 +2673,7 @@ const Admin = () => {
 
         {/* PDF Viewer Dialog */}
         <Dialog open={!!pdfViewer} onOpenChange={() => setPdfViewer(null)}>
-          <DialogContent className="max-w-6xl h-[90vh] flex flex-col">
+          <DialogContent className="max-w-6xl h-[90vh] flex flex-col bg-[#121217] border border-white/10 text-slate-100 rounded-2xl shadow-2xl">
             <DialogHeader className="flex-shrink-0">
               <DialogTitle className="flex items-center justify-between">
                 <span>{pdfViewer?.title}</span>
@@ -2060,24 +2705,15 @@ const Admin = () => {
             </div>
 
             {/* Footer with helpful text */}
-            <div className="flex-shrink-0 mt-4 p-4 bg-muted/50 rounded-lg">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <FileText className="w-4 h-4" />
+            <div className="flex-shrink-0 mt-4 p-4 bg-[#0D0D12] border border-white/5 rounded-lg">
+              <div className="flex items-center gap-2 text-sm text-slate-400">
+                <FileText className="w-4 h-4 text-sky-400" />
                 <span>Use browser controls to zoom, navigate pages, and search within the PDF</span>
               </div>
             </div>
           </DialogContent>
         </Dialog>
       </div>
-
-      {/* Footer */}
-      <footer className="mt-8 py-6 border-t border-border bg-card/50">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm text-muted-foreground">
-            © 2026 Indo American School. All rights reserved.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 };

@@ -80,8 +80,8 @@ const Index = () => {
 
       <Layout>
         <HeroSlider />
-        <AboutSection />
         <AnnouncementsEvents />
+        <AboutSection />
         <FacilitiesSection />
         <GallerySection />
         <TestimonialsSection />

@@ -324,7 +324,7 @@ const Admissions = () => {
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs uppercase tracking-widest font-semibold mb-3">
                   Online Registration
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white mb-2">
+                <h3 className="text-xl sm:text-2xl font-heading font-bold text-white mb-2">
                   Admission Enquiry Form
                 </h3>
                 <p className="text-slate-400 text-xs sm:text-sm mb-8">

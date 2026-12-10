@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 
 const ContactSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, amount: 0.15 });
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -195,7 +195,7 @@ const ContactSection = () => {
                     <item.icon className="text-sky-400 w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-heading font-bold text-white text-sm">{item.title}</h4>
+                    <h4 className="font-heading font-semibold text-white text-sm">{item.title}</h4>
                     <p className="text-xs text-slate-400 mt-0.5 leading-snug">{item.content}</p>
                   </div>
                 </motion.div>
@@ -225,8 +225,8 @@ const ContactSection = () => {
             className="mt-6 lg:mt-0"
           >
             <div className="bg-[#121217] backdrop-blur-2xl rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl border border-white/10">
-              <h3 className="text-2xl font-heading font-extrabold text-white mb-1.5">Send an Official Enquiry</h3>
-              <p className="text-xs sm:text-sm text-slate-400 mb-6 md:mb-8">Fill the form below and our coordinators will reach out promptly.</p>
+              <h3 className="text-xl sm:text-2xl font-heading font-bold text-white mb-1.5">Send an Official Enquiry</h3>
+              <p className="text-xs sm:text-sm text-slate-400 mb-6 md:mb-8 font-normal">Fill the form below and our coordinators will reach out promptly.</p>
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-4">
